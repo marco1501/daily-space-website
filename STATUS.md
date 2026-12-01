@@ -9,6 +9,9 @@ Stand: 01.12.2026
 - `sitemap.md` mit Tabelle und Mermaid-Diagramm
 - Astro-Gerüst (Astro 7): leere Routen de/en, Layout mit noindex, `@astrojs/sitemap` filtert versteckte Seiten; Build läuft
 
+- Abnahme-Check Sitemap bestanden, Aufgabe 2 als `sitemap-varianten.md` dokumentiert
+- Repo öffentlich, live auf Vercel: https://project-labs-website.vercel.app (Diagramm unter `/sitemap.html`)
+
 ## Nächste Schritte
 - Weitere Arbeitsblatt-Aufgaben durchsprechen
 - Echte Domain in `astro.config.mjs` eintragen (aktuell Platzhalter)
