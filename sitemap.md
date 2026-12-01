@@ -2,6 +2,10 @@
 
 **Website-Job:** Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
+**Hauptziel:** Download der Free-Version · **Folgeziel:** Premium (angeboten auf Angebot und Danke).
+
+**Haupt-CTA:** Button „Kostenlos herunterladen“ fest in der Navigation, von jeder Seite mit einem Klick auf `/download`. Navigation: 4 Seiten + CTA = 5 Punkte (Sprachumschaltung DE/EN zählt nicht mit).
+
 Variante B · vier Hauptseiten · Sprachen Deutsch (`/de`) und Englisch (`/en`). `/` leitet auf `/de/` weiter.
 
 ## Seiten
@@ -32,6 +36,7 @@ flowchart TD
         angebot["Angebot<br/>/de/angebot/ · /en/offer/"]
         ueber["Über uns<br/>/de/ueber-uns/ · /en/about/"]
         kontakt["Kontakt<br/>/de/kontakt/ · /en/contact/"]
+        cta(["CTA: Kostenlos herunterladen"])
     end
 
     subgraph footer["Footer"]
@@ -47,14 +52,24 @@ flowchart TD
     end
 
     home --> angebot & ueber & kontakt
-    home -.-> download
-    angebot -.-> download
+    cta ==>|"1 Klick, von jeder Seite"| download
     start -.-> download
+    angebot -.->|Premium| danke
     download -.-> danke
     notfound -.-> home
 
     classDef hid stroke-dasharray: 5 5,stroke:#7A3FC8,fill:#faf7fe
     classDef main stroke:#1A6EC2,fill:#eaf2fc
     class download,danke,start,notfound hid
+    classDef ctaStyle stroke:#7A3FC8,fill:#7A3FC8,color:#fff
     class home,angebot,ueber,kontakt main
+    class cta ctaStyle
 ```
+
+## Abnahme-Check
+
+- [x] Ein Hauptziel: Download der Free-Version
+- [x] Jede Seite hat einen eigenen Job
+- [x] Haupt-CTA in höchstens zwei Klicks erreichbar (1 Klick über die Navigation)
+- [x] Navigation mit 5 Punkten (Grenze 5 bis 7)
+- [x] Pflichtseiten (Impressum, Datenschutz) und versteckte Seiten eingezeichnet
