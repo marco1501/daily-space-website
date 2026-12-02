@@ -1,6 +1,6 @@
 ﻿# CLAUDE.md · project-labs-website
 
-Marketing-Website für project.labs. Strategie-Quelle: `../Docs/Branding/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen).
+Marketing-Website für project.labs. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/project_labs-markenhandbuch.md`.
 
 ## Website-Job
 Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.

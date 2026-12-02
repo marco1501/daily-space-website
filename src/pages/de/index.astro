@@ -1,6 +1,172 @@
 ---
+// Graues Wireframe der Homepage. Inhalte siehe homepage.md.
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Home" lang="de">
-  <h1>Home</h1>
+  <header class="nav">
+    <div class="box logo">Logo · project.labs</div>
+    <nav>
+      <a href="/de/">Home</a>
+      <a href="/de/angebot/">Angebot</a>
+      <a href="/de/ueber-uns/">Über uns</a>
+      <a href="/de/kontakt/">Kontakt</a>
+      <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
+      <span class="lang">DE / EN</span>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <p class="label">1 · Hero · Was ist das, und ist es etwas für mich?</p>
+      <div class="split">
+        <div>
+          <h1>Alles an einem Ort, ohne alles zu vermischen.</h1>
+          <p>project.labs ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
+          <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
+        </div>
+        <div class="box img">Screenshot der App</div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <p class="label">2 · Problem · Kenne ich das?</p>
+      <h2>Kennst du das?</h2>
+      <p>Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.</p>
+      <blockquote>„Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“</blockquote>
+    </section>
+
+    <section id="loesung">
+      <p class="label">3 · Lösung · Was macht project.labs anders?</p>
+      <h2>Alles an einem Ort, ohne alles zu vermischen.</h2>
+      <div class="cols">
+        <div class="card">
+          <div class="box icon">Icon</div>
+          <h3>Ein Ort</h3>
+          <p>Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.</p>
+        </div>
+        <div class="card">
+          <div class="box icon">Icon</div>
+          <h3>Getrennte Bereiche</h3>
+          <p>Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.</p>
+        </div>
+        <div class="card">
+          <div class="box icon">Icon</div>
+          <h3>Deins, ohne Umbau</h3>
+          <p>Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="so-gehts">
+      <p class="label">4 · So geht's · Wie fange ich an, und wie aufwendig ist das?</p>
+      <h2>So geht's</h2>
+      <ol class="cols steps">
+        <li class="card"><strong>1</strong><p>Free-Version herunterladen.</p></li>
+        <li class="card"><strong>2</strong><p>Einen Space mit Vorlage wählen, zum Beispiel für Selbständigkeit oder Privates.</p></li>
+        <li class="card"><strong>3</strong><p>Projekt anlegen, Mail anhängen, Aufgabe daraus erzeugen.</p></li>
+      </ol>
+    </section>
+
+    <section id="beweise">
+      <p class="label">5 · Beweise · Warum sollte ich dir das glauben?</p>
+      <h2>Das kann project.labs</h2>
+      <p>Wir zeigen dir, was project.labs kann, und sagen dir ehrlich, was noch nicht feststeht.</p>
+      <ul>
+        <li>Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen</li>
+        <li>Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces</li>
+        <li>Outlook-Integration</li>
+        <li>Export als JSON, Markdown und CSV</li>
+      </ul>
+      <div class="cols">
+        <div class="box">Kundenstimme: folgt nach den Interviews</div>
+        <div class="box">Ergebnis mit Zahl: folgt nach den Interviews</div>
+      </div>
+    </section>
+
+    <section id="ueber-uns">
+      <p class="label">6 · Über uns · Wer steckt dahinter?</p>
+      <div class="split">
+        <div class="box img">Foto: folgt</div>
+        <div>
+          <h2>Über uns</h2>
+          <p>project.labs gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.</p>
+          <a href="/de/ueber-uns/">Mehr über uns</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <p class="label">7 · FAQ · Was hält mich noch vom Download ab?</p>
+      <h2>Häufige Fragen</h2>
+      <details open>
+        <summary>Noch ein Tool, das ich pflegen muss?</summary>
+        <p>Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.</p>
+      </details>
+      <details open>
+        <summary>Warum nicht einfach Notion?</summary>
+        <p>Notion baust du dir erst selbst. project.labs bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.</p>
+      </details>
+      <details open>
+        <summary>Bleibt Outlook?</summary>
+        <p>Ja. project.labs dockt an Outlook an, statt es zu ersetzen.</p>
+      </details>
+      <details open>
+        <summary>Was passiert mit meinen Daten?</summary>
+        <p>Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren.</p>
+        <div class="box">Antwort zum Speicherort: offen</div>
+      </details>
+      <details open>
+        <summary>Was kostet es?</summary>
+        <p>Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr.</p>
+        <div class="box">Preise vorläufig · Umfang von Premium: offen</div>
+      </details>
+    </section>
+
+    <section id="cta">
+      <p class="label">8 · Haupt-CTA · Was ist mein nächster Schritt?</p>
+      <h2>Probier project.labs aus.</h2>
+      <p>Die Free-Version kostet nichts.</p>
+      <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="label">9 · Footer · Wo finde ich den Rest?</p>
+    <p>Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
+    <nav>
+      <a href="/de/impressum/">Impressum</a>
+      <a href="/de/datenschutz/">Datenschutz</a>
+      <a href="/de/angebot/">Angebot</a>
+      <a href="/de/ueber-uns/">Über uns</a>
+      <a href="/de/kontakt/">Kontakt</a>
+      <span class="lang">DE / EN</span>
+    </nav>
+  </footer>
 </Base>
+
+<style is:global>
+  /* Wireframe: nur Graustufen, kein Design */
+  body { font-family: Arial, sans-serif; color: #333; background: #fff; margin: 0; line-height: 1.5; }
+  main, .nav, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 40px 0; border-bottom: 1px dashed #bbb; }
+  footer { padding-top: 24px; padding-bottom: 40px; }
+  h1, h2, h3 { color: #222; margin: 0 0 12px; }
+  .label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 12px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; border-bottom: 1px solid #ccc; }
+  nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  a { color: #555; }
+  .btn { display: inline-block; background: #ccc; color: #222; padding: 10px 18px; border: 1px solid #999; text-decoration: none; }
+  .box { background: #e4e4e4; border: 1px dashed #999; color: #777; padding: 16px; text-align: center; font-size: 14px; }
+  .img { min-height: 200px; display: flex; align-items: center; justify-content: center; }
+  .icon { width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-bottom: 8px; }
+  .logo { padding: 8px 12px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 16px 0 0; }
+  .card { border: 1px solid #ccc; padding: 16px; background: #f5f5f5; }
+  .steps strong { font-size: 24px; }
+  blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 4px solid #bbb; color: #555; }
+  details { border: 1px solid #ccc; padding: 12px 16px; margin-bottom: 8px; background: #f5f5f5; }
+  summary { font-weight: bold; cursor: pointer; }
+  .lang { color: #888; font-size: 14px; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+</style>

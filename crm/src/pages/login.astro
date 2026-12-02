@@ -1,0 +1,21 @@
+---
+const failed = Astro.url.searchParams.has('fehler');
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Anmelden · CRM</title>
+  </head>
+  <body style="font-family: Arial, sans-serif; max-width: 320px; margin: 80px auto;">
+    <h1>CRM</h1>
+    <form method="post" action="/api/login">
+      <p><label>E-Mail<br /><input type="email" name="email" required autocomplete="username" style="width:100%" /></label></p>
+      <p><label>Passwort<br /><input type="password" name="password" required autocomplete="current-password" style="width:100%" /></label></p>
+      {failed && <p style="color:#b00020">Anmeldung fehlgeschlagen.</p>}
+      <button>Anmelden</button>
+    </form>
+  </body>
+</html>

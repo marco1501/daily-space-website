@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db, STATUS, STATUS_LABEL, isUuid } from '../../lib/supabase';
+
+const { id } = Astro.params;
+if (!isUuid(id)) return Astro.redirect('/kontakte');
+
+const { data: contact } = await db
+  .from('contacts')
+  .select('id, email, name, status, source, consent_at, created_at')
+  .eq('id', id)
+  .maybeSingle();
+if (!contact) return Astro.redirect('/kontakte');
+
+const { data: notes } = await db
+  .from('notes')
+  .select('id, body, created_at')
+  .eq('contact_id', id)
+  .order('created_at', { ascending: false });
+
+const fmt = (d: string) =>
+  new Date(d).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+---
+<Base title={contact.email}>
+  <p><a href="/kontakte">← Alle Kontakte</a></p>
+  <h1>{contact.email}</h1>
+
+  <div class="card">
+    <p class="muted">
+      Quelle: {contact.source} · Eingetragen am {fmt(contact.created_at)} · Einwilligung am {fmt(contact.consent_at)}
+    </p>
+    <form method="post" action="/api/status">
+      <input type="hidden" name="id" value={contact.id} />
+      <input type="hidden" name="back" value="detail" />
+      <label>Status
+        <select name="status">
+          {STATUS.map((s) => <option value={s} selected={s === contact.status}>{STATUS_LABEL[s]}</option>)}
+        </select>
+      </label>
+      <button>Speichern</button>
+    </form>
+  </div>
+
+  <h2>Notizen</h2>
+  <form method="post" action="/api/notiz" class="card">
+    <input type="hidden" name="id" value={contact.id} />
+    <textarea name="body" rows="3" maxlength="5000" required placeholder="Neue Notiz"></textarea>
+    <p><button>Notiz speichern</button></p>
+  </form>
+
+  {notes?.length === 0 && <p class="muted">Noch keine Notizen.</p>}
+  {notes?.map((n) => (
+    <div class="card">
+      <p class="muted">{fmt(n.created_at)}</p>
+      <p style="white-space: pre-wrap">{n.body}</p>
+    </div>
+  ))}
+</Base>

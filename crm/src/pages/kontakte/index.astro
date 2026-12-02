@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { db, STATUS, STATUS_LABEL, isStatus } from '../../lib/supabase';
+
+const filter = Astro.url.searchParams.get('status');
+let query = db
+  .from('contacts')
+  .select('id, email, name, status, source, created_at')
+  .order('created_at', { ascending: false });
+if (isStatus(filter)) query = query.eq('status', filter);
+
+const { data: contacts, error } = await query;
+const fmt = (d: string) => new Date(d).toLocaleDateString('de-DE');
+---
+<Base title="Kontakte">
+  <h1>Kontakte</h1>
+  <p class="filters">
+    <a href="/kontakte">Alle</a>
+    {STATUS.map((s) => <a href={`/kontakte?status=${s}`}>{STATUS_LABEL[s]}</a>)}
+  </p>
+
+  {error && <p class="error">Kontakte konnten nicht geladen werden.</p>}
+  {!error && contacts?.length === 0 && <p class="muted">Noch keine Kontakte.</p>}
+
+  {contacts && contacts.length > 0 && (
+    <table>
+      <thead><tr><th>E-Mail</th><th>Quelle</th><th>Datum</th><th>Status</th></tr></thead>
+      <tbody>
+        {contacts.map((c) => (
+          <tr>
+            <td><a href={`/kontakte/${c.id}`}>{c.email}</a></td>
+            <td>{c.source}</td>
+            <td>{fmt(c.created_at)}</td>
+            <td>
+              <form method="post" action="/api/status">
+                <input type="hidden" name="id" value={c.id} />
+                <select name="status">
+                  {STATUS.map((s) => <option value={s} selected={s === c.status}>{STATUS_LABEL[s]}</option>)}
+                </select>
+                <button>Speichern</button>
+              </form>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Base>
