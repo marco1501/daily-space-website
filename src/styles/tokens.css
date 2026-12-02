@@ -1,0 +1,78 @@
+/* Design-Tokens · project.labs
+   Quelle: Branding/project_labs-markenhandbuch.md und Brand-Board (02.12.2026).
+   Mit "abgeleitet" markierte Werte sind Vorschläge, nicht im Markenhandbuch festgelegt. */
+
+:root {
+  /* Farben: Marke */
+  --color-blue: #1a6ec2;
+  --color-purple: #7a3fc8;
+  --gradient-brand: linear-gradient(90deg, #1a6ec2 0%, #7a3fc8 100%);
+
+  /* Farben: Akzente je Space */
+  --color-peach: #ffb38a; /* Selbständigkeit */
+  --color-rose: #e77baa; /* Privat */
+  --color-lavender: #b9a4f2;
+
+  /* Farben: Neutral */
+  --color-bg: #f6f5fb; /* gebrochenes Weiß, Seitenhintergrund */
+  --color-lavender-soft: #ede7fc; /* Kartenflächen, Tags */
+  --color-surface: #ffffff; /* weiße Karten */
+  --color-ink: #1d1b2e; /* Fast-Schwarz, Text */
+  --color-ink-muted: #5c5973; /* abgeleitet: Zweittext, Kontrast auf #f6f5fb ca. 6:1 */
+  --color-line: #d9d3ec; /* abgeleitet: dünne Kontur, nur wo nötig */
+
+  /* Schriften */
+  --font-heading: "Comfortaa", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --weight-heading: 700;
+  --weight-body: 400;
+  --weight-strong: 500;
+
+  /* Schriftgrößen (fließend zwischen Handy und Desktop, abgeleitet) */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 3.2vw, 4.25rem);
+
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  /* Abstände (4er-Raster, abgeleitet) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --container-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Radien: runde Flächen, keine Ränder um Buttons und Tags */
+  --radius-sm: 0.75rem; /* Buttons */
+  --radius-md: 1.25rem; /* Farbfelder */
+  --radius-lg: 1.75rem; /* Karten */
+  --radius-xl: 4rem; /* große Flächenübergänge, z. B. Hero-Unterkante */
+  --radius-pill: 999px; /* Tags */
+
+  /* Schatten: weich, sparsam */
+  --shadow-soft: 0 1px 2px rgb(29 27 46 / 0.04), 0 8px 24px rgb(29 27 46 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(29 27 46 / 0.05), 0 16px 36px rgb(29 27 46 / 0.1);
+
+  /* Bewegung */
+  --duration-fast: 0.25s;
+  --duration-base: 0.35s;
+  --ease-soft: cubic-bezier(0.5, 0, 0, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+  }
+}

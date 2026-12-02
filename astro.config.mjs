@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Versteckte Seiten: nicht in sitemap.xml, zusätzlich noindex im Layout.
 // Die Root-Weiterleitung "/" fliegt ebenfalls raus.
-const HIDDEN = /^\/$|\/(download|danke|thanks|start|404)\/?$/;
+const HIDDEN = /^\/$|\/(download|danke|thanks|start|404|tokentest)\/?$/;
 
 export default defineConfig({
   // Platzhalter-Domain, ersetzen sobald die echte Domain feststeht.

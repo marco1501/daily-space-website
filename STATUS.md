@@ -15,10 +15,13 @@ Stand: 02.12.2026
 - 02.12.: `homepage.md` (neun Sections mit Frage und Textentwurf) und graues Wireframe unter `src/pages/de/index.astro`; Preis vorläufig: Free 0 €, Premium 9 €/Monat oder 99 €/Jahr
 - 02.12.: `warteliste.md` (nächster Schritt: Warteliste, Formular, Button, Danke-Seite, automatische Mails)
 - 02.12.: Mini-CRM in `crm/` gebaut (Astro + Supabase, Endpunkt `/api/anfrage`, Kontaktliste mit Status und Notizen); Build und Schutz ohne Login getestet, noch nicht gegen echtes Supabase
+- 02.12.: Design-Tokens `src/styles/tokens.css` (Farben, Schriften, Abstände, Radien, Schatten, Bewegung); Testseite `/de/tokentest` mit Hero (Foto-Hintergrund mit Parallax, Lesbarkeits-Schleier), Buttons, Tags, Cards, Farbfeldern (noindex, nicht in der Sitemap); Schriften lokal über `@fontsource/comfortaa` und `@fontsource/inter`
+- 02.12.: `design-notes.md` mit Design-Sprache der Referenz Xiaomi Watch 5 (nur Gestaltung, vorläufig); Hero-Foto von Corinne Kutz (Unsplash) in `public/images/hero-laptop.jpg`, nur Platzhalter ohne sichtbare Software
 
 ## Nächste Schritte
 - CRM wartet auf Supabase: Projekt anlegen, `crm/supabase/schema.sql` im SQL Editor ausführen, eigenes Konto anlegen, `crm/.env` aus `.env.example` füllen (Details in `crm/README.md`); danach zweites Vercel-Projekt mit Root Directory `crm`
 - CRM später: Rate-Limit am Endpunkt, Double-Opt-In-Mails (Mail-Tool offen)
-- Wireframe, `homepage.md`, `warteliste.md` und CRM sind noch nicht committet
+- Design: Referenz ggf. später durch eine passendere Seite ersetzen und `design-notes.md` neu schreiben; Hero-Bild durch Foto mit sichtbarer App oder Mockup ersetzen; Tokens ins Layout `Base.astro` übernehmen, sobald die echten Seiten gebaut werden
+- Aufruf-Hinweise für Adobe-Designs: `../Branding/adobe-express-hinweise.md`
 - Weitere Arbeitsblatt-Aufgaben durchsprechen
 - Echte Domain in `astro.config.mjs` eintragen (aktuell Platzhalter)

@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+---
+<Base title="Token-Test" lang="de" noindex>
+  <div class="page">
+    <header class="bar">
+      <div class="bar__inner">
+        <span class="logo"><span>project</span><span class="logo__labs">.labs</span></span>
+        <a class="btn btn--primary btn--small" href="#">Free-Version laden</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img
+        class="hero__bg"
+        src="/images/hero-laptop.jpg"
+        alt=""
+        width="1600"
+        height="1067"
+        fetchpriority="high"
+      />
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="container hero__layout">
+      <div class="hero__inner">
+        <p class="eyebrow">Testseite für Design-Tokens</p>
+        <h1>Getrennt, wo nötig.<br />Verbunden, wo hilfreich.</h1>
+        <p class="lead">
+          project.labs ist der eine Ort für Wissen, Projekte und Alltag. Jeder Lebensbereich bleibt für sich und lässt sich trotzdem verlinken.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#">Free-Version laden</a>
+          <a class="btn btn--secondary" href="#cards">Mehr erfahren</a>
+        </div>
+        <ul class="tags" aria-label="Tonalität">
+          <li class="tag">ruhig</li>
+          <li class="tag">ehrlich</li>
+          <li class="tag">ordentlich</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section id="cards" class="section">
+      <div class="container">
+        <h2>Zwei Bereiche, ein Ort</h2>
+        <div class="grid">
+          <article class="card card--peach">
+            <span class="card__tag">Selbständigkeit</span>
+            <h3>Projekte im Griff</h3>
+            <p>Platzhaltertext: Aufgaben, Wissen und Termine für den Berufsalltag an einer Stelle.</p>
+          </article>
+          <article class="card card--rose">
+            <span class="card__tag">Privat</span>
+            <h3>Alltag ohne Zettelwirtschaft</h3>
+            <p>Platzhaltertext: Alles Private bleibt getrennt und lässt sich bei Bedarf verknüpfen.</p>
+          </article>
+          <article class="card">
+            <span class="card__tag card__tag--plain">Neutral</span>
+            <h3>Weiße Karte</h3>
+            <p>Platzhaltertext: Zum Vergleich eine Karte ohne Akzentfarbe auf dem Seitenhintergrund.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tokens">
+      <div class="container">
+        <h2>Farben und Schriften</h2>
+        <ul class="swatches">
+          <li style="--c: var(--color-blue)"><span>Blau</span></li>
+          <li style="--c: var(--color-purple)"><span>Lila</span></li>
+          <li style="--c: var(--color-peach); --t: var(--color-ink)"><span>Pfirsich</span></li>
+          <li style="--c: var(--color-rose); --t: var(--color-ink)"><span>Rosé</span></li>
+          <li style="--c: var(--color-lavender); --t: var(--color-ink)"><span>Lavendel</span></li>
+          <li style="--c: var(--color-lavender-soft); --t: var(--color-ink)"><span>Lavendel hell</span></li>
+          <li style="--c: var(--color-ink)"><span>Fast-Schwarz</span></li>
+        </ul>
+        <p class="muted">Überschriften in Comfortaa Bold, Fließtext in Inter Regular. Beide werden lokal ausgeliefert.</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Parallax: Hero-Bild wandert beim Scrollen um bis zu 25 % der Hero-Höhe langsamer als die Seite.
+  // Bei "weniger Bewegung" im System bleibt das Bild stehen.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const bg = document.querySelector<HTMLElement>('.hero__bg');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && bg) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (reduce.matches) { bg.style.removeProperty('--shift'); return; }
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+      bg.style.setProperty('--shift', `${progress * rect.height * 0.25}px`);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    reduce.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-tight);
+    margin: 0;
+  }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--color-purple); outline-offset: 3px; }
+</style>
+
+<style>
+  .container { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+  /* Leiste mit immer sichtbarem Download-Button */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgb(246 245 251 / 0.85); backdrop-filter: blur(12px); }
+  .bar__inner { max-width: var(--container-max); margin-inline: auto; padding: var(--space-3) var(--gutter); display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-lg); }
+  .logo__labs { color: var(--color-purple); }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-8) var(--space-9); background: var(--color-lavender-soft); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+  /* Bild ist 25 % höher als der Hero und startet 25 % darüber; beim Scrollen wandert es langsamer als die Seite (Parallax). Gespiegelt, damit der Laptop rechts neben dem Text liegt. */
+  .hero__bg {
+    position: absolute; left: 0; top: -25%; z-index: -2; width: 100%; height: 125%;
+    object-fit: cover; object-position: 30% 0%;
+    transform: translate3d(0, var(--shift, 0px), 0) scaleX(-1);
+    will-change: transform;
+  }
+  /* Schleier für Lesbarkeit: links fast deckend, rechts bleibt der Laptop klar sichtbar. */
+  .hero__veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(237 231 252 / 0.97) 0%, rgb(237 231 252 / 0.93) 38%, rgb(237 231 252 / 0.3) 62%, rgb(237 231 252 / 0) 100%); }
+  .hero__layout { position: relative; }
+  .hero__inner { display: grid; gap: var(--space-5); justify-items: start; max-width: 34rem; }
+  @media (max-width: 61.99rem) {
+    /* Auf dem Handy liegt der Text über dem ganzen Bild: gleichmäßig deckender Schleier. */
+    .hero__veil { background: rgb(237 231 252 / 0.9); }
+  }
+  .eyebrow { font-size: var(--text-sm); font-weight: var(--weight-strong); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); }
+  h1 { font-size: var(--text-2xl); }
+  @media (min-width: 62rem) { h1 { font-size: clamp(2rem, 0.8rem + 2.2vw, 2.6rem); } }
+  .hero .lead { color: var(--color-ink); }
+  .lead { font-size: var(--text-lg); max-width: 46ch; color: var(--color-ink-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+
+  /* Buttons: randlos, abgerundet */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0 var(--space-5);
+    border: 0; border-radius: var(--radius-sm);
+    font: inherit; font-weight: var(--weight-strong); text-decoration: none; cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), opacity var(--duration-fast) var(--ease-soft);
+  }
+  .btn--small { min-height: 2.5rem; padding: 0 var(--space-4); font-size: var(--text-sm); }
+  .btn--primary { background: var(--gradient-brand); color: #fff; }
+  .btn--secondary { background: var(--color-surface); color: var(--color-ink); }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .btn:active { transform: translateY(0); }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+  .tag { background: var(--color-surface); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-weight: var(--weight-strong); }
+
+  /* Abschnitte */
+  .section { padding-block: var(--space-8); }
+  .section h2 { font-size: var(--text-xl); margin-bottom: var(--space-6); }
+
+  /* Karten */
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .card {
+    background: var(--color-surface); border-radius: var(--radius-lg);
+    padding: var(--space-6); display: grid; gap: var(--space-3); align-content: start;
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .card h3 { font-size: var(--text-lg); }
+  .card p { color: var(--color-ink-muted); }
+  .card__tag { justify-self: start; border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-strong); background: var(--color-lavender-soft); }
+  .card--peach .card__tag { background: var(--color-peach); }
+  .card--rose .card__tag { background: var(--color-rose); }
+
+  /* Farbfelder */
+  .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); list-style: none; margin: 0 0 var(--space-5); padding: 0; }
+  .swatches li { background: var(--c); color: var(--t, #fff); border-radius: var(--radius-md); min-height: 6rem; padding: var(--space-4); font-weight: var(--weight-strong); display: flex; align-items: flex-end; }
+  .muted { color: var(--color-ink-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, .card:hover { transform: none; }
+  }
+</style>
