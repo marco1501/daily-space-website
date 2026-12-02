@@ -1,0 +1,304 @@
+# BRIEF · Website project.labs
+
+Phase 1, Briefing. Stand: 02.12.2026. Produktname vorläufig „project.labs“, der finale Name kann sich in den nächsten Tagen noch ändern.
+
+Quellen: `sitemap.md`, `homepage.md`, `warteliste.md`, `crm/README.md`, `design-notes.md`, `src/styles/tokens.css`, Cockpit Part 1 (`../Docs/Cockpit/Business-Architecture-Cockpit.md`), Markenhandbuch.
+
+**Kennzeichnung:** **[offen]** = noch nicht entschieden, kein Text. **[vorläufig]** = Stand, kann sich ändern. **[Annahme]** = unbelegt. **[Platzhalter]** = kommt später von Marco. Nichts Erfundenes steht als Tatsache da: keine Kundenstimmen, keine Zahlen, keine künstliche Verknappung.
+
+---
+
+## 1. Website-Job
+
+> Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+
+| | |
+|---|---|
+| **Hauptziel** | Download der Free-Version. Solange die App nicht fertig ist: Eintrag auf die **Warteliste**. |
+| **Folgeziel** | Premium (vorläufig 9 € im Monat oder 99 € im Jahr). Vorerst nur als Info, kein Kauf. |
+| **Prio 1** | Solo-Selbständige mit mehreren Kunden. Persona Sarah (38, UX-Designerin) **[Annahme, nicht durch Interviews geprüft]** |
+| **Prio 2** | Privatleute mit Ordnungswunsch. Sie kommen über den Space „Privat“ dazu, nicht über einen eigenen Abschnitt. |
+| **Nebengruppe** | Studierende, nur im Angebot als Space erwähnt. |
+| **Kernbotschaft** | Alles an einem Ort, ohne alles zu vermischen. |
+| **Claim** | Getrennt, wo nötig. Verbunden, wo hilfreich. |
+| **Leitprinzip** | UX geht vor. Design und Animation haben hohe Priorität, aber klare Navigation, Download-CTA immer sichtbar, `prefers-reduced-motion` respektieren. |
+
+**Besucher:innen glauben müssen:** „Das spart mir mehr Zeit, als es kostet, und meine Daten bleiben meine.“ (Selbständige) bzw. „Das ist einfacher als mein jetziges Chaos.“ (Privat). Ängste abbauen ist wichtiger als mehr Features zeigen.
+
+---
+
+## 2. Sitemap
+
+Variante B, vier Hauptseiten. Sprachen Deutsch (`/de`) und Englisch (`/en`). `/` leitet auf `/de/` weiter. Diagramm: `sitemap.md` und `public/sitemap.html`.
+
+**Haupt-CTA:** Button fest in der Navigation, von jeder Seite ein Klick auf `/download`. Bis zum Release heißt er „Auf die Warteliste“ **[vorläufig]**.
+
+### Navigation (4 Seiten + CTA = 5 Punkte, Sprachumschaltung zählt nicht mit)
+
+| Seite | Job | URL (DE · EN) | Textstand |
+|---|---|---|---|
+| Home | Zeigt in Sekunden Schmerz und Lösung und führt zum Download. | `/de/` · `/en/` | Entwurf 1 (Abschnitt 3) |
+| Angebot | Erklärt Funktionen, Spaces und Free vs. Premium und führt zur Warteliste. | `/de/angebot/` · `/en/offer/` | Entwurf 1 (Abschnitt 4) |
+| Über uns | Schafft Vertrauen durch die Geschichte hinter dem Tool. | `/de/ueber-uns/` · `/en/about/` | **[Platzhalter]**, Gründer, Foto und Geschichte folgen |
+| Kontakt | Beantwortet offene Fragen und nimmt Feedback entgegen. | `/de/kontakt/` · `/en/contact/` | **[offen]** |
+
+### Footer
+
+| Seite | Job | URL (DE · EN) | Textstand |
+|---|---|---|---|
+| Impressum | Nennt die gesetzlichen Pflichtangaben. | `/de/impressum/` · `/en/imprint/` | **[Platzhalter]**, Angaben des Gründers folgen |
+| Datenschutz | Erklärt, wie Daten verarbeitet werden. | `/de/datenschutz/` · `/en/privacy/` | **[offen]**, hängt an Mail-Tool und Speicherort |
+
+### Versteckt (nicht in der Navigation, nicht in `sitemap.xml`, `noindex`)
+
+| Seite | Job | URL (DE · EN) | Textstand |
+|---|---|---|---|
+| Download | Stellt die Free-Version bereit. Bis zum Release: Warteliste-Formular. | `/de/download/` · `/en/download/` | Formular siehe Abschnitt 5 |
+| Danke | Bestätigt den Eintrag auf die Warteliste (später Download oder Kauf). | `/de/danke/` · `/en/thanks/` | Entwurf 1 (Abschnitt 5) |
+| Landingpage | Führt Besucher aus Anzeigen und Social Media gezielt zum Download. | `/de/start/` · `/en/start/` | **[offen]**, noch nicht entschieden, ob eigener Text |
+| 404 | Bringt verirrte Besucher zurück auf den Weg. | `/404` | **[offen]** |
+
+### Technischer Stand
+Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://project-labs-website.vercel.app. Domain: Platzhalter in `astro.config.mjs` **[offen]**.
+
+**Englisch:** Ob und wie die englische Version entsteht (Übersetzung, SEO und Geo-Konformität, eigene Texte statt Übersetzung), ist **[offen]**. Dieser Brief enthält deshalb nur deutsche Texte. Die Routen `/en` bleiben bestehen.
+
+---
+
+## 3. Homepage-Storyline
+
+Aufbau: neun Sections, jede beantwortet eine Frage der Besucher:innen. Hero und Problem sprechen Selbständige an. Privatleute kommen über die Spaces in der Lösung dazu.
+
+**Navigation (nicht Teil der neun Sections):** Logo · Home · Angebot · Über uns · Kontakt · Button „Auf die Warteliste“ (→ `/de/download/`) · Sprache DE/EN.
+
+### 1. Hero · Was ist das, und ist es etwas für mich?
+> **Alles an einem Ort, ohne alles zu vermischen.**
+> project.labs ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.
+
+Button „Auf die Warteliste“ · Visual: App-Mockup **[Entwurf, kein echter Screenshot]**. Heute Platzhalter: Foto (Unsplash, Draufsicht Schreibtisch mit Laptop) als Hintergrund.
+
+### 2. Problem · Kenne ich das?
+> Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.
+> „Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“
+
+Hinweis: Der Satz ist ein Szenario aus der Persona, keine Kundenstimme. „Zehn Minuten“ stammt aus der Persona **[Annahme]** und bleibt bis zu den Interviews als Szenario stehen.
+
+### 3. Lösung · Was macht project.labs anders?
+> **Ein Ort.** Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.
+> **Getrennte Bereiche.** Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.
+> **Deins, ohne Umbau.** Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.
+
+### 4. So geht's · Wie fange ich an, und wie aufwendig ist das?
+> 1. Free-Version herunterladen.
+> 2. Einen Space mit Vorlage wählen, zum Beispiel für Selbständigkeit oder Privates.
+> 3. Projekt anlegen, Mail anhängen, Aufgabe daraus erzeugen.
+
+Vor dem Release: Schritt 1 lautet „Auf die Warteliste setzen und Bescheid bekommen“ **[vorläufig]**. Schritt 3 passt zur Aufteilung: Mail zu Aufgabe ist auch in Free enthalten, begrenzt auf ein Mail-Konto.
+
+### 5. Beweise · Warum sollte ich dir das glauben?
+> Wir zeigen dir, was project.labs kann, und sagen dir ehrlich, was noch nicht feststeht.
+
+Belege aus dem Konzept (Funktionen, keine Kundenzahlen):
+- Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen
+- Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces
+- Outlook-Anbindung
+- Export als JSON, Markdown und CSV
+
+Offen, später mit echten Inhalten füllen: Kundenstimme **[offen, nach den Interviews]** · Ergebnis mit Zahl **[offen, nach den Interviews]** · Screenshots **[offen, Mockups als Entwurf bis die App steht]**.
+
+### 6. Über uns · Wer steckt dahinter?
+> project.labs gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.
+
+Link „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[Platzhalter]**
+
+### 7. FAQ · Was hält mich noch vom Download ab?
+> **Noch ein Tool, das ich pflegen muss?**
+> Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.
+>
+> **Warum nicht einfach Notion?**
+> Notion baust du dir erst selbst. project.labs bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.
+>
+> **Bleibt Outlook?**
+> Ja. project.labs dockt an Outlook an, statt es zu ersetzen.
+>
+> **Was passiert mit meinen Daten?**
+> Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden: **[offen, Datenspeicherort nicht entschieden]**
+>
+> **Was kostet es?**
+> Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr. Preise sind ein erster Stand **[vorläufig]**. Was in Free und Premium steckt, steht auf der Angebotsseite.
+
+### 8. Haupt-CTA · Was ist mein nächster Schritt?
+> Probier project.labs aus. Die Free-Version kostet nichts.
+
+Vor dem Release: „Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist.“ Button „Auf die Warteliste“ **[vorläufig]**.
+
+### 9. Footer · Wo finde ich den Rest?
+> Getrennt, wo nötig. Verbunden, wo hilfreich.
+
+Links: Impressum · Datenschutz · Angebot · Über uns · Kontakt · Sprache DE/EN
+
+---
+
+## 4. Angebotsseite (`/de/angebot/`)
+
+**Job:** Erklärt Funktionen, Spaces und Free vs. Premium und führt zur Warteliste. **Frage:** Was bekomme ich genau, und was kostet es?
+**Stand:** Entwurf 1. Aufteilung Free/Premium und Preis **[vorläufig]**. Zeiterfassung gehört zum Produkt. Zur Abrechnung gibt es keine Aussage, bis entschieden ist **[offen]**.
+
+### 4.1 Einstieg
+> **Fertig statt Baukasten.**
+> project.labs bringt Struktur mit: ein Projekt pro Kunde oder Vorhaben, getrennte Bereiche für Arbeit und Privates und ein ruhiges „Heute“. Du musst nichts bauen, bevor du anfangen kannst.
+
+### 4.2 Was project.labs kann
+> **Projektakte.** Alles, was zu einem Projekt gehört, liegt an einer Stelle: Notizen, Aufgaben, Mails.
+> **Mail zu Aufgabe.** Hänge eine Mail an ein Projekt und mach daraus mit einem Klick eine Aufgabe.
+> **Zeiterfassung.** Erfasse Zeiten direkt am Projekt, ohne in ein weiteres Tool zu wechseln.
+> **Spaces.** Arbeit, Privates und Studium bleiben getrennt und lassen sich bei Bedarf verknüpfen.
+> **Heute.** Eine Ansicht zeigt, was über alle Spaces hinweg ansteht.
+> **Vorlagen.** Du startest mit fertigen Vorlagen statt bei null.
+> **Outlook bleibt.** project.labs dockt an Outlook an, statt es zu ersetzen.
+> **Deine Daten gehören dir.** Export als JSON, Markdown und CSV, jederzeit.
+
+Verfügbar als Desktop-App und als Web-App.
+
+### 4.3 Drei Spaces
+> **Selbständigkeit.** Für Kunden und Projekte. (Akzentfarbe Pfirsich)
+> **Privat.** Für Familie, Haushalt, Umzug, Urlaub, Fristen. (Akzentfarbe Rosé)
+> **Studium.** Für Prüfungsphase und Nebenjob, getrennt und trotzdem in einem „Heute“.
+
+### 4.4 Free und Premium **[vorläufig]**
+
+| | **Free · 0 €** | **Premium · 9 € im Monat oder 99 € im Jahr** |
+|---|---|---|
+| Spaces | ein bis zwei | unbegrenzt |
+| Projektakte | ✓ | ✓ |
+| „Heute“-Ansicht | ✓ | ✓ |
+| Zeiterfassung | ✓ **[Zuordnung offen]** | ✓ |
+| Export (JSON, Markdown, CSV) | ✓ | ✓ |
+| Vorlagen | Basis-Vorlagen **[Auswahl offen]** | alle Vorlagen |
+| Outlook-Anbindung und Mail zu Aufgabe | ein Mail-Konto | mehrere Mail-Konten |
+
+> Preise und Umfang sind ein erster Stand. Wir ändern sie nicht heimlich: Was du heute siehst, steht hier, und was sich ändert, sagen wir dir.
+
+Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann es soweit ist.
+
+### 4.5 Was uns von anderen unterscheidet **[Annahme, mit echten Wettbewerber-Daten absichern]**
+
+| Du nutzt | Dafür gut | Unterschied zu project.labs |
+|---|---|---|
+| Outlook | Mails und Kalender | Outlook kommuniziert. project.labs bleibt daneben und ordnet, was daraus wird. |
+| Notion | freies Bauen | Notion baust du erst selbst. project.labs bringt die Struktur fertig mit. |
+| Todoist, Microsoft To Do | Aufgabenlisten | Listen zeigen Aufgaben. project.labs hält Projekt, Notiz, Mail und Aufgabe zusammen und trennt Lebensbereiche. |
+
+### 4.6 Abschluss
+> **Probier project.labs aus.**
+> Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist.
+
+Button „Auf die Warteliste setzen“ (→ Formular) · Visual: App-Mockups **[Entwurf, nicht echte Screenshots]**
+
+---
+
+## 5. Formular, Danke-Seite und CRM
+
+### Entscheidung: Warteliste
+Termin und Anfrage passen nicht (Beratung ist nicht das Produkt), Kauf passt nicht (Premium-Umfang offen, Selbständige brauchen erst Vertrauen). Die Warteliste ist der ehrliche Weg zum Download, solange die App nicht fertig ist. Sie sammelt zugleich Adressen für Interviews.
+
+### Formular
+- **E-Mail-Adresse** (Pflicht)
+- **Checkbox:** „Ich möchte per Mail über den Start informiert werden.“ mit Link zur Datenschutzseite **[rechtlich selbst prüfen]**
+- Kein Name, keine Firma, keine Telefonnummer. Selbständig oder Privat fragen wir erst in der ersten Mail.
+- Verstecktes Feld `hp` als Spam-Schutz, es bleibt bei Menschen leer.
+
+> **Auf die Warteliste setzen**
+> Du bekommst eine Mail, sobald die Free-Version bereit ist.
+
+### Danke-Seite (`/de/danke/`)
+> **Du stehst fast auf der Liste.**
+> Wir haben dir eine Mail geschickt. Bestätige bitte kurz deine Adresse, dann bist du dabei. Sobald die Free-Version bereit ist, bekommst du den Download-Link. Mehr schicken wir dir vorher nicht.
+> Schau dir in der Zwischenzeit an, was project.labs kann: [Zum Angebot]
+
+Das Premium-Angebot bleibt vorerst weg.
+
+### Mails danach (automatisch) **[Mail-Tool offen]**
+1. **Sofort:** Bestätigungsmail mit Link (Double-Opt-In).
+2. **Nach der Bestätigung:** kurze Willkommensmail mit der Frage „Wofür würdest du project.labs nutzen?“. Antworten sind Kandidaten für Interviews.
+3. **Zum Start der Free-Version:** Mail mit Download-Link.
+4. **Dazwischen nichts.** Keine Countdowns, keine Drängelmails.
+
+### CRM (`crm/`)
+Kleine Web-App mit Astro (serverseitig) und Supabase, getrennt von der statischen Website, zweites Vercel-Projekt mit Root Directory `crm`.
+
+- **Endpunkt:** `POST /api/anfrage` mit `{ email, consent: true, source: 'warteliste', hp: '' }`, aufgerufen per `fetch` von der erlaubten Domain (`ALLOWED_ORIGIN`).
+- **Seiten:** `/login` (nur das Konto aus `ADMIN_EMAIL`), `/kontakte` (Liste mit Status-Filter), `/kontakte/[id]` (Kontaktakte mit datierten Notizen).
+- **Stand:** gebaut, Build und Schutz ohne Login getestet, **noch nicht gegen ein echtes Supabase-Projekt getestet**.
+- **Noch nicht enthalten:** Versand der Bestätigungsmails, Rate-Limit am Endpunkt, mehrere Nutzer, Export.
+- **Offen:** Mail-Tool und Versand · Datenschutz-Text und Speicherort der Adressen · Wann der Navigations-Button von „Warteliste“ auf „Download“ wechselt.
+
+---
+
+## 6. Brand-Basics und Design-Referenz
+
+### Marke
+- **Mission:** Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort geben, an dem alles zusammenkommt, ohne zu verschwimmen.
+- **Werte:** Ruhe · Ehrlichkeit · Ordnung
+- **Tonalität:** ruhig, ehrlich, ordentlich. Du-Form, kurze Sätze, konkrete Alltagsbeispiele, trockener Humor, erklärend statt werbend.
+- **Do’s:** Alltagssituationen statt Abstraktion · ehrlich sagen, was das Produkt kann und was nicht · Wörter wie Überblick, Ruhe, Ort, wiederfinden, gehört dir
+- **Don’ts:** Hype-Wörter (revolutionär, Game-Changer, 10x, AI-powered) · erfundene Zahlen und Kundenstimmen · künstliche Verknappung („nur noch heute“) · Lock-in, Tech-Futurismus
+
+### Farben (Tokens in `src/styles/tokens.css`)
+| Rolle | Wert |
+|---|---|
+| Hauptfarbe | Blau `#1A6EC2`, Verlauf nach Lila `#7A3FC8` |
+| Akzent Selbständigkeit | Pfirsich `#FFB38A` |
+| Akzent Privat | Rosé `#E77BAA` |
+| Weitere Akzentfarbe | Lavendel `#B9A4F2` |
+| Hintergrund | gebrochenes Weiß `#F6F5FB` |
+| Flächen | Lavendel hell `#EDE7FC`, Weiß `#FFFFFF` |
+| Text | Fast-Schwarz `#1D1B2E`, Zweittext `#5C5973` **[abgeleitet]** |
+
+### Schriften
+Comfortaa Bold für Überschriften, Inter für Text, beide lokal über `@fontsource` ausgeliefert (kein Google-Server).
+
+### Bildwelt
+Foto: weiches Tageslicht, Hände beim Tun, aufgeräumte Tische. Menschen nur angeschnitten, keine Neon- oder Roboter-Optik, keine gestellten Business-Stockfotos. **Hero heute:** Unsplash-Foto (Corinne Kutz) als Platzhalter ohne sichtbare Software, später ersetzen durch App-Mockup oder ein Foto mit sichtbarem Screen.
+
+### Gestaltungsregeln
+Hell, ruhig, viel Weißraum, abgerundete Flächen (Radien 12 / 20 / 28 / 64 px und Pille), keine Ränder um Buttons und Tags, weiche Schatten, Übergänge 0,25 bis 0,35 s mit weicher Kurve, Bewegung abschaltbar. Hauptbutton mit Marken-Verlauf, Zweitbutton weiß.
+
+### Design-Referenz **[vorläufig, wird ersetzt]**
+https://www.mi.com/de/product/xiaomi-watch-5/ (Xiaomi Watch 5). Marcos Eindruck: modern, aufgeräumt, seriös. Übertragen wird nur die Gestaltung (Details in `design-notes.md`), keine Inhalte:
+- viel Weißraum, ruhige helle Flächen, große Radien ohne Ränder
+- feste Leiste mit immer sichtbarem Button
+- große Rundung am Ende des Hero
+- weiche Übergänge
+
+Nicht übernommen: Orange als Akzent, schwarze Abschnitte, Hardware-Fotografie. Offen: Die Referenz bewirbt eine Uhr. Mockups der App sollen später die Rolle der Produktbilder übernehmen.
+
+### Testseite
+`/de/tokentest` (noindex, nicht in der Sitemap): Hero mit Foto-Hintergrund und Parallax, Buttons, Tags, Cards, Farbfelder. Commit `f182bdb`.
+
+---
+
+## Offene Punkte (gesammelt)
+
+**Entscheidungen von Marco, noch offen**
+- Datenspeicherort der App und der Adressen
+- Mail-Tool und Versand der Double-Opt-In-Mails
+- Englische Version: übersetzen lassen, eigene Texte, SEO und Geo-Konformität
+- Landingpage `/start`: eigener Text oder nur Job
+- Echte Domain, finaler Produktname, Logo
+- Abrechnung (Rechnungen, Auswertung der Zeiten): Gehört sie zum Produkt? Bis dahin kein Versprechen auf der Website. Zeiterfassung ist dagegen entschieden und Teil des Produkts.
+- Zeiterfassung: Gehört sie komplett in Free oder gibt es dort eine Grenze?
+- Grenzen in Free genau festlegen: Anzahl Spaces (ein oder zwei), welche Vorlagen, wie viele Mail-Konten (vorläufig eins)
+
+**Inhalte, die noch entstehen**
+- Über uns: Gründer, Foto, Geschichte · Impressum-Angaben · Datenschutz-Text
+- Kundenstimme und Ergebnis mit Zahl (nach 3 bis 5 Interviews)
+- App-Mockups statt Screenshots
+
+**Konsistenz (entschieden am 02.12.2026)**
+- „Mail zu Aufgabe“, Outlook-Anbindung und Vorlagen sind auch in Free enthalten, aber begrenzt (ein Mail-Konto, Basis-Vorlagen). Damit stimmen „So geht’s“, Lösung und FAQ der Homepage mit der Angebotsseite überein. Wichtig: Texte dürfen nicht „alle Vorlagen“ oder „mehrere Konten“ in Free versprechen.
+
+**Annahmen, die geprüft werden müssen**
+- Persona Sarah, „zehn Minuten Suchzeit“ und die Einwände (Interviews)
+- Wettbewerber-Vergleich (Outlook, Notion, Todoist, Microsoft To Do)
+- Zahlungsbereitschaft bei 9 € im Monat
