@@ -12,7 +12,7 @@ Stand: 03.12.2026
 - Astro-Gerüst (Astro 7): leere Routen de/en, Layout mit noindex, `@astrojs/sitemap` filtert versteckte Seiten; Build läuft
 
 - Abnahme-Check Sitemap bestanden, Aufgabe 2 als `sitemap-varianten.md` dokumentiert
-- Repo öffentlich, live auf Vercel: https://project-labs-website.vercel.app (Diagramm unter `/sitemap.html`)
+- Repo öffentlich, live auf Vercel: https://daily-space-website.vercel.app (Diagramm unter `/sitemap.html`)
 
 - 02.12.: `homepage.md` (neun Sections mit Frage und Textentwurf) und graues Wireframe unter `src/pages/de/index.astro`; Preis vorläufig: Free 0 €, Premium 9 €/Monat oder 99 €/Jahr
 - 02.12.: `warteliste.md` (nächster Schritt: Warteliste, Formular, Button, Danke-Seite, automatische Mails)
@@ -22,7 +22,7 @@ Stand: 03.12.2026
 - 02.12.: Phase 1 (Briefing) abgeschlossen: `BRIEF.md` mit Website-Job, Sitemap, Homepage-Storyline, Angebotsseite (Textentwurf), Formular, Danke-Seite, CRM, Brand-Basics und Design-Referenz; Entscheidungen: Warteliste als nächster Schritt, Free/Premium vorläufig aufgeteilt (Mail zu Aufgabe, Outlook und Vorlagen auch in Free, aber begrenzt), Zeiterfassung gehört zum Produkt
 
 ## Nächste Schritte
-- Rebranding abschließen: Domain daily.space im Vercel-Projekt hinzufügen und DNS beim Registrar auf Vercel zeigen lassen; optional Vercel-Projekt umbenennen (heißt noch `project-labs-website`, Live-URL oben bleibt gültig)
+- Rebranding abschließen: Domain daily.space im Vercel-Projekt hinzufügen und DNS beim Registrar auf Vercel zeigen lassen
 - CRM wartet auf Supabase: Projekt anlegen, `crm/supabase/schema.sql` im SQL Editor ausführen, eigenes Konto anlegen, `crm/.env` aus `.env.example` füllen (Details in `crm/README.md`); danach zweites Vercel-Projekt mit Root Directory `crm`
 - CRM später: Rate-Limit am Endpunkt, Double-Opt-In-Mails (Mail-Tool offen)
 - Design: Referenz ggf. später durch eine passendere Seite ersetzen und `design-notes.md` neu schreiben; Hero-Bild durch Foto mit sichtbarer App oder Mockup ersetzen; Tokens ins Layout `Base.astro` übernehmen, sobald die echten Seiten gebaut werden

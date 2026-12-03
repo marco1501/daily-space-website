@@ -59,7 +59,7 @@ Variante B, vier Hauptseiten. Sprachen Deutsch (`/de`) und Englisch (`/en`). `/`
 | 404 | Bringt verirrte Besucher zurück auf den Weg. | `/404` | **[offen]** |
 
 ### Technischer Stand
-Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://project-labs-website.vercel.app. Domain: daily.space (gekauft 03.12.2026, in `astro.config.mjs` eingetragen, noch mit Vercel verbinden).
+Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://daily-space-website.vercel.app. Domain: daily.space (gekauft 03.12.2026, in `astro.config.mjs` eingetragen, noch mit Vercel verbinden).
 
 **Englisch:** Ob und wie die englische Version entsteht (Übersetzung, SEO und Geo-Konformität, eigene Texte statt Übersetzung), ist **[offen]**. Dieser Brief enthält deshalb nur deutsche Texte. Die Routen `/en` bleiben bestehen.
 
