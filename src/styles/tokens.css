@@ -1,25 +1,32 @@
-/* Design-Tokens · project.labs
-   Quelle: Branding/project_labs-markenhandbuch.md und Brand-Board (02.12.2026).
+/* Design-Tokens · Daily Space
+   Quelle: Branding/Branding-Generator/daily-space-brand-spec.md und
+   Branding/daily_space-markenhandbuch.md, Abschnitt 9 (Stand 03.12.2026).
    Mit "abgeleitet" markierte Werte sind Vorschläge, nicht im Markenhandbuch festgelegt. */
 
 :root {
   /* Farben: Marke */
-  --color-blue: #1a6ec2;
-  --color-purple: #7a3fc8;
-  --gradient-brand: linear-gradient(90deg, #1a6ec2 0%, #7a3fc8 100%);
+  --color-blue: #0d4390; /* Hauptfarbe, Links, Buttons, Space Privat */
+  --color-violet: #623170; /* Mitte des Verlaufs, Space Arbeit */
+  --color-raspberry: #b61f50; /* Akzentfarbe, Space Studium */
 
-  /* Farben: Akzente je Space */
-  --color-peach: #ffb38a; /* Selbständigkeit */
-  --color-rose: #e77baa; /* Privat */
-  --color-lavender: #b9a4f2;
+  /* Verläufe, immer 135 Grad */
+  --gradient-brand: linear-gradient(135deg, #15418d 0%, #ae2153 100%); /* Flächen: Buttons, Hero, Abschluss, Icon */
+  --gradient-text: linear-gradient(135deg, #0d4390 0%, #b61f50 100%); /* Schrift auf Hell, z. B. ".Space" */
+  --gradient-text-dark: linear-gradient(135deg, #315fa1 0%, #c1416a 100%); /* Schrift und Logo auf Dunkel */
+
+  /* Farben: Spaces (Fläche in Space-Farbe, Schrift weiß) */
+  --color-space-privat: var(--color-blue);
+  --color-space-arbeit: var(--color-violet);
+  --color-space-studium: var(--color-raspberry);
+  --color-on-space: #ffffff;
 
   /* Farben: Neutral */
-  --color-bg: #f6f5fb; /* gebrochenes Weiß, Seitenhintergrund */
-  --color-lavender-soft: #ede7fc; /* Kartenflächen, Tags */
-  --color-surface: #ffffff; /* weiße Karten */
-  --color-ink: #1d1b2e; /* Fast-Schwarz, Text */
-  --color-ink-muted: #5c5973; /* abgeleitet: Zweittext, Kontrast auf #f6f5fb ca. 6:1 */
-  --color-line: #d9d3ec; /* abgeleitet: dünne Kontur, nur wo nötig */
+  --color-surface: #ffffff; /* Weiß, Karten und weiße Sections */
+  --color-ink: #16181c; /* Fast-Schwarz, Text */
+  --color-bg: #f6f6f7; /* abgeleitet: helles Grau, Seitenhintergrund */
+  --color-soft: #eeeef0; /* abgeleitet: weiches Grau, Sections, Karten, Tags, Platzhalter */
+  --color-ink-muted: #5b5f66; /* abgeleitet: Zweittext, Kontrast auf #f6f6f7 ca. 5,9:1 */
+  --color-line: #e6e6e6; /* abgeleitet: dünne Kontur, nur wo nötig */
 
   /* Schriften */
   --font-heading: "Comfortaa", system-ui, sans-serif;
@@ -28,6 +35,12 @@
   --weight-heading: 700;
   --weight-body: 400;
   --weight-strong: 500;
+
+  /* Hero-Überschrift: Comfortaa gibt es nur bis 700, die Kontur macht sie kräftiger */
+  --hero-stroke: 0.03em;
+
+  /* Wortmarke "DAILY.SPACE" (immer Versalien) */
+  --logo-tracking: 0.1em;
 
   /* Schriftgrößen (fließend zwischen Handy und Desktop, abgeleitet) */
   --text-sm: 0.875rem;
@@ -60,9 +73,9 @@
   --radius-xl: 4rem; /* große Flächenübergänge, z. B. Hero-Unterkante */
   --radius-pill: 999px; /* Tags */
 
-  /* Schatten: weich, sparsam */
-  --shadow-soft: 0 1px 2px rgb(29 27 46 / 0.04), 0 8px 24px rgb(29 27 46 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(29 27 46 / 0.05), 0 16px 36px rgb(29 27 46 / 0.1);
+  /* Schatten: weich, sparsam, Farbe Fast-Schwarz #16181c */
+  --shadow-soft: 0 1px 2px rgb(22 24 28 / 0.04), 0 8px 24px rgb(22 24 28 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(22 24 28 / 0.05), 0 16px 36px rgb(22 24 28 / 0.1);
 
   /* Bewegung */
   --duration-fast: 0.25s;

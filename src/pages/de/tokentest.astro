@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -9,7 +10,7 @@ import '../../styles/tokens.css';
   <div class="page">
     <header class="bar">
       <div class="bar__inner">
-        <span class="logo"><span>project</span><span class="logo__labs">.labs</span></span>
+        <Logo />
         <a class="btn btn--primary btn--small" href="#">Free-Version laden</a>
       </div>
     </header>
@@ -27,9 +28,9 @@ import '../../styles/tokens.css';
       <div class="container hero__layout">
       <div class="hero__inner">
         <p class="eyebrow">Testseite für Design-Tokens</p>
-        <h1>Getrennt, wo nötig.<br />Verbunden, wo hilfreich.</h1>
+        <h1 class="hero-title">Getrennt, wo nötig.<br /><span class="text-gradient">Verbunden, wo hilfreich.</span></h1>
         <p class="lead">
-          project.labs ist der eine Ort für Wissen, Projekte und Alltag. Jeder Lebensbereich bleibt für sich und lässt sich trotzdem verlinken.
+          Daily Space ist der eine Ort für Wissen, Projekte und Alltag. Jeder Lebensbereich bleibt für sich und lässt sich trotzdem verlinken.
         </p>
         <div class="actions">
           <a class="btn btn--primary" href="#">Free-Version laden</a>
@@ -46,22 +47,27 @@ import '../../styles/tokens.css';
 
     <section id="cards" class="section">
       <div class="container">
-        <h2>Zwei Bereiche, ein Ort</h2>
+        <h2>Drei Spaces, ein Ort</h2>
         <div class="grid">
-          <article class="card card--peach">
-            <span class="card__tag">Selbständigkeit</span>
-            <h3>Projekte im Griff</h3>
-            <p>Platzhaltertext: Aufgaben, Wissen und Termine für den Berufsalltag an einer Stelle.</p>
-          </article>
-          <article class="card card--rose">
+          <article class="card card--privat">
             <span class="card__tag">Privat</span>
             <h3>Alltag ohne Zettelwirtschaft</h3>
             <p>Platzhaltertext: Alles Private bleibt getrennt und lässt sich bei Bedarf verknüpfen.</p>
           </article>
+          <article class="card card--arbeit">
+            <span class="card__tag">Arbeit</span>
+            <h3>Projekte im Griff</h3>
+            <p>Platzhaltertext: Aufgaben, Wissen und Termine für den Berufsalltag an einer Stelle.</p>
+          </article>
+          <article class="card card--studium">
+            <span class="card__tag">Studium</span>
+            <h3>Kurse und Fristen</h3>
+            <p>Platzhaltertext: Mitschriften, Abgaben und Prüfungstermine in einem eigenen Space.</p>
+          </article>
           <article class="card">
             <span class="card__tag card__tag--plain">Neutral</span>
             <h3>Weiße Karte</h3>
-            <p>Platzhaltertext: Zum Vergleich eine Karte ohne Akzentfarbe auf dem Seitenhintergrund.</p>
+            <p>Platzhaltertext: Zum Vergleich eine Karte ohne Space-Farbe auf dem Seitenhintergrund.</p>
           </article>
         </div>
       </div>
@@ -71,15 +77,16 @@ import '../../styles/tokens.css';
       <div class="container">
         <h2>Farben und Schriften</h2>
         <ul class="swatches">
-          <li style="--c: var(--color-blue)"><span>Blau</span></li>
-          <li style="--c: var(--color-purple)"><span>Lila</span></li>
-          <li style="--c: var(--color-peach); --t: var(--color-ink)"><span>Pfirsich</span></li>
-          <li style="--c: var(--color-rose); --t: var(--color-ink)"><span>Rosé</span></li>
-          <li style="--c: var(--color-lavender); --t: var(--color-ink)"><span>Lavendel</span></li>
-          <li style="--c: var(--color-lavender-soft); --t: var(--color-ink)"><span>Lavendel hell</span></li>
+          <li style="--c: var(--color-blue)"><span>Blau · Privat</span></li>
+          <li style="--c: var(--color-violet)"><span>Violett · Arbeit</span></li>
+          <li style="--c: var(--color-raspberry)"><span>Himbeere · Studium</span></li>
+          <li style="--c: var(--gradient-brand)"><span>Flächenverlauf</span></li>
+          <li style="--c: var(--color-surface); --t: var(--color-ink)" class="swatches__light"><span>Weiß</span></li>
+          <li style="--c: var(--color-bg); --t: var(--color-ink)" class="swatches__light"><span>Seite (abgeleitet)</span></li>
+          <li style="--c: var(--color-soft); --t: var(--color-ink)"><span>Grau weich (abgeleitet)</span></li>
           <li style="--c: var(--color-ink)"><span>Fast-Schwarz</span></li>
         </ul>
-        <p class="muted">Überschriften in Comfortaa Bold, Fließtext in Inter Regular. Beide werden lokal ausgeliefert.</p>
+        <p class="muted">Überschriften in Comfortaa Bold, Fließtext in Inter Regular. Beide werden lokal ausgeliefert. Textverlauf: <strong class="text-gradient">Und endlich Ruhe.</strong></p>
       </div>
     </section>
   </div>
@@ -126,20 +133,27 @@ import '../../styles/tokens.css';
     margin: 0;
   }
   p { margin: 0; }
-  :focus-visible { outline: 3px solid var(--color-purple); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+
+  /* Textverlauf und Hero-Kontur (wie in base.css) */
+  .text-gradient {
+    background: var(--gradient-text); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    -webkit-text-stroke-color: transparent;
+  }
+  .hero-title { -webkit-text-stroke: var(--hero-stroke) currentColor; }
+  .hero-title .text-gradient { -webkit-text-stroke: var(--hero-stroke) transparent; }
 </style>
 
 <style>
   .container { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
 
   /* Leiste mit immer sichtbarem Download-Button */
-  .bar { position: sticky; top: 0; z-index: 10; background: rgb(246 245 251 / 0.85); backdrop-filter: blur(12px); }
+  .bar { position: sticky; top: 0; z-index: 10; background: rgb(246 246 247 / 0.85); backdrop-filter: blur(12px); }
   .bar__inner { max-width: var(--container-max); margin-inline: auto; padding: var(--space-3) var(--gutter); display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-lg); }
-  .logo__labs { color: var(--color-purple); }
 
   /* Hero */
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-8) var(--space-9); background: var(--color-lavender-soft); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-8) var(--space-9); background: var(--color-soft); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
   /* Bild ist 25 % höher als der Hero und startet 25 % darüber; beim Scrollen wandert es langsamer als die Seite (Parallax). Gespiegelt, damit der Laptop rechts neben dem Text liegt. */
   .hero__bg {
     position: absolute; left: 0; top: -25%; z-index: -2; width: 100%; height: 125%;
@@ -147,13 +161,13 @@ import '../../styles/tokens.css';
     transform: translate3d(0, var(--shift, 0px), 0) scaleX(-1);
     will-change: transform;
   }
-  /* Schleier für Lesbarkeit: links fast deckend, rechts bleibt der Laptop klar sichtbar. */
-  .hero__veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(237 231 252 / 0.97) 0%, rgb(237 231 252 / 0.93) 38%, rgb(237 231 252 / 0.3) 62%, rgb(237 231 252 / 0) 100%); }
+  /* Schleier für Lesbarkeit (Grau weich #EEEEF0): links fast deckend, rechts bleibt der Laptop klar sichtbar. */
+  .hero__veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(238 238 240 / 0.97) 0%, rgb(238 238 240 / 0.93) 38%, rgb(238 238 240 / 0.3) 62%, rgb(238 238 240 / 0) 100%); }
   .hero__layout { position: relative; }
   .hero__inner { display: grid; gap: var(--space-5); justify-items: start; max-width: 34rem; }
   @media (max-width: 61.99rem) {
     /* Auf dem Handy liegt der Text über dem ganzen Bild: gleichmäßig deckender Schleier. */
-    .hero__veil { background: rgb(237 231 252 / 0.9); }
+    .hero__veil { background: rgb(238 238 240 / 0.9); }
   }
   .eyebrow { font-size: var(--text-sm); font-weight: var(--weight-strong); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-muted); }
   h1 { font-size: var(--text-2xl); }
@@ -195,13 +209,16 @@ import '../../styles/tokens.css';
   .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
   .card h3 { font-size: var(--text-lg); }
   .card p { color: var(--color-ink-muted); }
-  .card__tag { justify-self: start; border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-strong); background: var(--color-lavender-soft); }
-  .card--peach .card__tag { background: var(--color-peach); }
-  .card--rose .card__tag { background: var(--color-rose); }
+  .card__tag { justify-self: start; border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); font-size: var(--text-sm); font-weight: var(--weight-strong); background: var(--color-soft); }
+  /* Space-Tags: Fläche in Space-Farbe, Schrift weiß */
+  .card--privat .card__tag { background: var(--color-space-privat); color: var(--color-on-space); }
+  .card--arbeit .card__tag { background: var(--color-space-arbeit); color: var(--color-on-space); }
+  .card--studium .card__tag { background: var(--color-space-studium); color: var(--color-on-space); }
 
   /* Farbfelder */
   .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); list-style: none; margin: 0 0 var(--space-5); padding: 0; }
   .swatches li { background: var(--c); color: var(--t, #fff); border-radius: var(--radius-md); min-height: 6rem; padding: var(--space-4); font-weight: var(--weight-strong); display: flex; align-items: flex-end; }
+  .swatches .swatches__light { box-shadow: inset 0 0 0 1px var(--color-line); }
   .muted { color: var(--color-ink-muted); }
 
   @media (prefers-reduced-motion: reduce) {

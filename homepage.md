@@ -1,4 +1,4 @@
-# Homepage · project.labs (`/de/`)
+# Homepage · Daily Space (`/de/`)
 
 Quellen: `sitemap.md` (Aufbau, Haupt-CTA), Cockpit-Fundament (Positionierung, Kernbotschaft, Brand Voice).
 Stand: Textentwurf 1. Das Produkt, Kunden und Interviews gibt es noch nicht. Nichts Erfundenes steht als Tatsache da; echte Belege (Stimmen, Zahlen, Antworten) sind als **[offen]** markiert und werden in späteren Übungen ersetzt.
@@ -13,7 +13,7 @@ Stand: Textentwurf 1. Das Produkt, Kunden und Interviews gibt es noch nicht. Nic
 **Frage:** Was ist das, und ist es etwas für mich?
 
 > **Alles an einem Ort, ohne alles zu vermischen.**
-> project.labs ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.
+> Daily Space ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.
 
 Button: „Kostenlos herunterladen“ · Visual: Screenshot der App **[offen]**
 
@@ -26,7 +26,7 @@ Button: „Kostenlos herunterladen“ · Visual: Screenshot der App **[offen]**
 Hinweis: Der Satz ist ein Szenario aus der Persona, keine Kundenstimme. Die Zeitangabe „zehn Minuten“ stammt aus der Persona und ist noch nicht belegt **[Annahme]**.
 
 ## 3. Lösung
-**Frage:** Was macht project.labs anders?
+**Frage:** Was macht Daily Space anders?
 
 > **Ein Ort.** Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.
 > **Getrennte Bereiche.** Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.
@@ -42,7 +42,7 @@ Hinweis: Der Satz ist ein Szenario aus der Persona, keine Kundenstimme. Die Zeit
 ## 5. Beweise
 **Frage:** Warum sollte ich dir das glauben?
 
-> Wir zeigen dir, was project.labs kann, und sagen dir ehrlich, was noch nicht feststeht.
+> Wir zeigen dir, was Daily Space kann, und sagen dir ehrlich, was noch nicht feststeht.
 
 Belege aus dem Konzept:
 - Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen
@@ -57,7 +57,7 @@ Offen, später mit echten Inhalten füllen:
 ## 6. Über uns
 **Frage:** Wer steckt dahinter?
 
-> project.labs gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.
+> Daily Space gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.
 
 Link: „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[offen]**
 
@@ -68,10 +68,10 @@ Link: „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[offen]**
 > Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.
 >
 > **Warum nicht einfach Notion?**
-> Notion baust du dir erst selbst. project.labs bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.
+> Notion baust du dir erst selbst. Daily Space bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.
 >
 > **Bleibt Outlook?**
-> Ja. project.labs dockt an Outlook an, statt es zu ersetzen.
+> Ja. Daily Space dockt an Outlook an, statt es zu ersetzen.
 >
 > **Was passiert mit meinen Daten?**
 > Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden: **[offen, Datenspeicherort nicht entschieden]**
@@ -83,7 +83,7 @@ Link: „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[offen]**
 ## 8. Haupt-CTA
 **Frage:** Was ist mein nächster Schritt?
 
-> Probier project.labs aus. Die Free-Version kostet nichts.
+> Probier Daily Space aus. Die Free-Version kostet nichts.
 
 Button: „Kostenlos herunterladen“ (→ `/de/download/`)
 

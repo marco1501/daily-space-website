@@ -1,172 +1,421 @@
 ---
-// Graues Wireframe der Homepage. Inhalte siehe homepage.md.
+// Homepage /de/ · Grid nach DESIGN.md 1.0. Texte aus BRIEF.md (Abschnitt 3).
 import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+const cta = 'Auf die Warteliste';
+const faq = [
+  {
+    q: 'Noch ein Tool, das ich pflegen muss?',
+    a: 'Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.',
+  },
+  {
+    q: 'Warum nicht einfach Notion?',
+    a: 'Notion baust du dir erst selbst. Daily Space bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.',
+  },
+  {
+    q: 'Bleibt Outlook?',
+    a: 'Ja. Daily Space dockt an Outlook an, statt es zu ersetzen.',
+  },
+  {
+    q: 'Was passiert mit meinen Daten?',
+    a: 'Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden, steht noch nicht fest.',
+  },
+  {
+    q: 'Was kostet es?',
+    a: 'Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr. Die Preise sind ein erster Stand. Was in Free und Premium steckt, steht auf der Angebotsseite.',
+  },
+];
+const belege = [
+  'Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen',
+  'Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces',
+  'Outlook-Anbindung',
+  'Export als JSON, Markdown und CSV',
+];
 ---
 <Base title="Home" lang="de">
-  <header class="nav">
-    <div class="box logo">Logo · project.labs</div>
-    <nav>
-      <a href="/de/">Home</a>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- Navigation: ab 1024 px fest oben mit Button, am Handy Links oben und Button fest unten -->
+  <header class="bar">
+    <div class="container bar__row">
+      <Logo href="/de/" label="Daily Space, Startseite" />
+      <nav class="bar__links bar__links--desktop" aria-label="Hauptnavigation">
+        <a href="/de/" aria-current="page">Home</a>
+        <a href="/de/angebot/">Angebot</a>
+        <a href="/de/ueber-uns/">Über uns</a>
+        <a href="/de/kontakt/">Kontakt</a>
+      </nav>
+      <div class="bar__end">
+        <a class="btn btn--primary btn--small bar__cta" href="/de/download/">{cta}</a>
+        <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      </div>
+    </div>
+    <nav class="container bar__links bar__links--mobile" aria-label="Hauptnavigation mobil">
+      <a href="/de/" aria-current="page">Home</a>
       <a href="/de/angebot/">Angebot</a>
       <a href="/de/ueber-uns/">Über uns</a>
       <a href="/de/kontakt/">Kontakt</a>
-      <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
-      <span class="lang">DE / EN</span>
     </nav>
   </header>
 
-  <main>
-    <section id="hero">
-      <p class="label">1 · Hero · Was ist das, und ist es etwas für mich?</p>
-      <div class="split">
+  <div class="cta-bar">
+    <a class="btn btn--primary" href="/de/download/">{cta}</a>
+  </div>
+
+  <main id="inhalt">
+    <!-- 1 · Hero: Was ist das, und ist es etwas für mich? -->
+    <section class="hero" aria-labelledby="hero-titel">
+      <!-- Hintergrundfoto (Beispielfoto, später App-Mockup oder eigenes Foto), Parallax per Skript unten -->
+      <img class="hero__bg" src="/images/hero-laptop.jpg" alt="" width="1600" height="1067" fetchpriority="high" />
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="container hero__text">
+        <h1 id="hero-titel" class="hero-title">Alles an einem Ort, <span class="text-gradient">ohne alles zu vermischen.</span></h1>
+        <p class="lead">Daily Space ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
+        <a class="btn btn--primary" href="/de/download/">{cta}</a>
+      </div>
+    </section>
+
+    <!-- 2 · Problem: Kenne ich das? -->
+    <section class="section section--bg" aria-labelledby="problem-titel">
+      <div class="container split">
         <div>
-          <h1>Alles an einem Ort, ohne alles zu vermischen.</h1>
-          <p>project.labs ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
-          <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
+          <h2 id="problem-titel">Kennst du das?</h2>
+          <p>Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.</p>
+          <blockquote class="quote">„Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“</blockquote>
         </div>
-        <div class="box img">Screenshot der App</div>
+        <figure class="photo">
+          <img src="/images/schreibtisch-aufsicht.jpg" width="1400" height="931" loading="lazy" alt="Draufsicht auf einen Holztisch mit Laptop, Kaffeetasse, Notizbuch und Stiften" />
+          <figcaption>Beispielfoto</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="problem">
-      <p class="label">2 · Problem · Kenne ich das?</p>
-      <h2>Kennst du das?</h2>
-      <p>Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.</p>
-      <blockquote>„Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“</blockquote>
-    </section>
-
-    <section id="loesung">
-      <p class="label">3 · Lösung · Was macht project.labs anders?</p>
-      <h2>Alles an einem Ort, ohne alles zu vermischen.</h2>
-      <div class="cols">
-        <div class="card">
-          <div class="box icon">Icon</div>
-          <h3>Ein Ort</h3>
-          <p>Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.</p>
-        </div>
-        <div class="card">
-          <div class="box icon">Icon</div>
-          <h3>Getrennte Bereiche</h3>
-          <p>Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.</p>
-        </div>
-        <div class="card">
-          <div class="box icon">Icon</div>
-          <h3>Deins, ohne Umbau</h3>
-          <p>Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.</p>
+    <!-- 3 · Lösung: Was macht Daily Space anders? -->
+    <section class="section section--white" aria-labelledby="loesung-titel">
+      <div class="container">
+        <h2 id="loesung-titel">Was Daily Space anders macht</h2>
+        <div class="bento">
+          <article class="card card--soft bento__a">
+            <h3>Ein Ort</h3>
+            <p>Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.</p>
+            <figure class="photo">
+              <img src="/images/ein-ort-schreibtisch.jpg" width="1400" height="933" loading="lazy" alt="Weißer Schreibtisch von oben mit offenem Notizbuch, Stift, Smartphone und Laptop" />
+              <figcaption>Beispielfoto. Später folgt hier ein Mockup der Projektakte.</figcaption>
+            </figure>
+          </article>
+          <article class="card bento__b">
+            <h3>Getrennte Bereiche</h3>
+            <p>Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.</p>
+            <ul class="tags" aria-label="Spaces">
+              <li><span class="tag tag--privat">Privat</span></li>
+              <li><span class="tag tag--arbeit">Arbeit</span></li>
+              <li><span class="tag tag--studium">Studium</span></li>
+            </ul>
+          </article>
+          <article class="card card--bg bento__c">
+            <h3>Deins, ohne Umbau</h3>
+            <p>Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="so-gehts">
-      <p class="label">4 · So geht's · Wie fange ich an, und wie aufwendig ist das?</p>
-      <h2>So geht's</h2>
-      <ol class="cols steps">
-        <li class="card"><strong>1</strong><p>Free-Version herunterladen.</p></li>
-        <li class="card"><strong>2</strong><p>Einen Space mit Vorlage wählen, zum Beispiel für Selbständigkeit oder Privates.</p></li>
-        <li class="card"><strong>3</strong><p>Projekt anlegen, Mail anhängen, Aufgabe daraus erzeugen.</p></li>
-      </ol>
-    </section>
-
-    <section id="beweise">
-      <p class="label">5 · Beweise · Warum sollte ich dir das glauben?</p>
-      <h2>Das kann project.labs</h2>
-      <p>Wir zeigen dir, was project.labs kann, und sagen dir ehrlich, was noch nicht feststeht.</p>
-      <ul>
-        <li>Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen</li>
-        <li>Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces</li>
-        <li>Outlook-Integration</li>
-        <li>Export als JSON, Markdown und CSV</li>
-      </ul>
-      <div class="cols">
-        <div class="box">Kundenstimme: folgt nach den Interviews</div>
-        <div class="box">Ergebnis mit Zahl: folgt nach den Interviews</div>
-      </div>
-    </section>
-
-    <section id="ueber-uns">
-      <p class="label">6 · Über uns · Wer steckt dahinter?</p>
-      <div class="split">
-        <div class="box img">Foto: folgt</div>
+    <!-- 4 · So geht's: Wie fange ich an, und wie aufwendig ist das? -->
+    <section class="section section--soft" aria-labelledby="so-titel">
+      <div class="container split split--img-first">
+        <figure class="photo">
+          <img src="/images/tablet-kalender.jpg" width="1400" height="1867" loading="lazy" alt="Tablet mit Monatskalender und Notizen auf einem Holztisch, daneben Notizbuch und Stift" />
+          <figcaption>Beispielfoto. Später folgt hier ein Mockup der Space-Auswahl.</figcaption>
+        </figure>
         <div>
-          <h2>Über uns</h2>
-          <p>project.labs gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.</p>
-          <a href="/de/ueber-uns/">Mehr über uns</a>
+          <h2 id="so-titel">So geht’s</h2>
+          <ol class="steps">
+            <li><span class="steps__n" aria-hidden="true">1</span><p>Auf die Warteliste setzen und Bescheid bekommen.</p></li>
+            <li><span class="steps__n" aria-hidden="true">2</span><p>Einen Space mit Vorlage wählen, zum Beispiel für Selbständigkeit oder Privates.</p></li>
+            <li><span class="steps__n" aria-hidden="true">3</span><p>Projekt anlegen, Mail anhängen, Aufgabe daraus erzeugen.</p></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <p class="label">7 · FAQ · Was hält mich noch vom Download ab?</p>
-      <h2>Häufige Fragen</h2>
-      <details open>
-        <summary>Noch ein Tool, das ich pflegen muss?</summary>
-        <p>Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.</p>
-      </details>
-      <details open>
-        <summary>Warum nicht einfach Notion?</summary>
-        <p>Notion baust du dir erst selbst. project.labs bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.</p>
-      </details>
-      <details open>
-        <summary>Bleibt Outlook?</summary>
-        <p>Ja. project.labs dockt an Outlook an, statt es zu ersetzen.</p>
-      </details>
-      <details open>
-        <summary>Was passiert mit meinen Daten?</summary>
-        <p>Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren.</p>
-        <div class="box">Antwort zum Speicherort: offen</div>
-      </details>
-      <details open>
-        <summary>Was kostet es?</summary>
-        <p>Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr.</p>
-        <div class="box">Preise vorläufig · Umfang von Premium: offen</div>
-      </details>
+    <!-- 5 · Beweise: Warum sollte ich dir das glauben? -->
+    <section class="section section--bg" aria-labelledby="beweise-titel">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="beweise-titel">Das kann Daily Space</h2>
+            <p>Wir zeigen dir, was Daily Space kann, und sagen dir ehrlich, was noch nicht feststeht.</p>
+          </div>
+          <ul class="checks">
+            {belege.map((b) => (
+              <li>
+                <svg class="checks__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="proof">
+          <figure class="ph ph--white" role="img" aria-label="Platzhalter: Kundenstimme">
+            <strong>Folgt: Kundenstimme</strong>
+            <span>Kommt nach den Interviews, nicht vorher.</span>
+          </figure>
+          <figure class="ph ph--white" role="img" aria-label="Platzhalter: Ergebnis mit Zahl">
+            <strong>Folgt: Ergebnis mit Zahl</strong>
+            <span>Kommt nach den Interviews, nicht vorher.</span>
+          </figure>
+        </div>
+      </div>
     </section>
 
-    <section id="cta">
-      <p class="label">8 · Haupt-CTA · Was ist mein nächster Schritt?</p>
-      <h2>Probier project.labs aus.</h2>
-      <p>Die Free-Version kostet nichts.</p>
-      <a class="btn" href="/de/download/">Kostenlos herunterladen</a>
+    <!-- 6 · Über uns: Wer steckt dahinter? -->
+    <section class="section section--white" aria-labelledby="ueber-titel">
+      <div class="container split split--img-first">
+        <figure class="photo">
+          <img src="/images/haende-laptop.jpg" width="1400" height="933" loading="lazy" alt="Zwei Hände tippen auf einer Laptop-Tastatur, daneben ein aufgeschlagenes Notizbuch" />
+          <figcaption>Beispielfoto. Später folgt hier ein Foto des Gründers.</figcaption>
+        </figure>
+        <div>
+          <h2 id="ueber-titel">Über uns</h2>
+          <p>Daily Space gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.</p>
+          <a class="more" href="/de/ueber-uns/">Mehr über uns</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · FAQ: Was hält mich noch vom Download ab? -->
+    <section class="section section--bg" aria-labelledby="faq-titel">
+      <div class="container">
+        <div class="faq-wrap">
+          <h2 id="faq-titel">Häufige Fragen</h2>
+          <div class="faq">
+            {faq.map((f, i) => (
+              <details class="faq__item" open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Haupt-CTA: Was ist mein nächster Schritt? -->
+    <section class="cta on-gradient" aria-labelledby="cta-titel">
+      <div class="container">
+        <h2 id="cta-titel">Probier Daily Space aus.</h2>
+        <p class="lead">Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist.</p>
+        <a class="btn btn--on-gradient" href="/de/download/">{cta}</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p class="label">9 · Footer · Wo finde ich den Rest?</p>
-    <p>Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
-    <nav>
-      <a href="/de/impressum/">Impressum</a>
-      <a href="/de/datenschutz/">Datenschutz</a>
-      <a href="/de/angebot/">Angebot</a>
-      <a href="/de/ueber-uns/">Über uns</a>
-      <a href="/de/kontakt/">Kontakt</a>
-      <span class="lang">DE / EN</span>
-    </nav>
+  <!-- 9 · Footer: Wo finde ich den Rest? -->
+  <footer class="footer section--bg">
+    <div class="container footer__grid">
+      <p class="footer__claim">Getrennt, wo nötig. Verbunden, wo hilfreich.</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/de/impressum/">Impressum</a>
+        <a href="/de/datenschutz/">Datenschutz</a>
+        <a href="/de/angebot/">Angebot</a>
+        <a href="/de/ueber-uns/">Über uns</a>
+        <a href="/de/kontakt/">Kontakt</a>
+      </nav>
+      <p class="footer__lang">
+        <a href="/de/" aria-current="true" lang="de">DE</a> · <a href="/en/" hreflang="en" lang="en">EN</a>
+      </p>
+    </div>
   </footer>
 </Base>
 
-<style is:global>
-  /* Wireframe: nur Graustufen, kein Design */
-  body { font-family: Arial, sans-serif; color: #333; background: #fff; margin: 0; line-height: 1.5; }
-  main, .nav, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-  section { padding: 40px 0; border-bottom: 1px dashed #bbb; }
-  footer { padding-top: 24px; padding-bottom: 40px; }
-  h1, h2, h3 { color: #222; margin: 0 0 12px; }
-  .label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 12px; }
-  .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; border-bottom: 1px solid #ccc; }
-  nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  a { color: #555; }
-  .btn { display: inline-block; background: #ccc; color: #222; padding: 10px 18px; border: 1px solid #999; text-decoration: none; }
-  .box { background: #e4e4e4; border: 1px dashed #999; color: #777; padding: 16px; text-align: center; font-size: 14px; }
-  .img { min-height: 200px; display: flex; align-items: center; justify-content: center; }
-  .icon { width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-bottom: 8px; }
-  .logo { padding: 8px 12px; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 16px 0 0; }
-  .card { border: 1px solid #ccc; padding: 16px; background: #f5f5f5; }
-  .steps strong { font-size: 24px; }
-  blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 4px solid #bbb; color: #555; }
-  details { border: 1px solid #ccc; padding: 12px 16px; margin-bottom: 8px; background: #f5f5f5; }
-  summary { font-weight: bold; cursor: pointer; }
-  .lang { color: #888; font-size: 14px; }
-  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+<script>
+  // Parallax im Hero: Das Hintergrundbild wandert beim Scrollen um bis zu 45 % der Hero-Höhe
+  // nach unten und läuft damit langsamer als die Seite. Nur transform, kein Layout.
+  // Bei "weniger Bewegung" im System bleibt das Bild stehen.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const bg = document.querySelector<HTMLElement>('.hero__bg');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && bg) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (reduce.matches) { bg.style.removeProperty('--shift'); return; }
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+      bg.style.setProperty('--shift', `${progress * rect.height * 0.45}px`);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    reduce.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  /* ---------- Navigation ---------- */
+  .bar { background: var(--color-bg); position: relative; z-index: 10; }
+  .bar__row { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: var(--space-4); }
+  .bar__end { display: flex; align-items: center; gap: var(--space-2); }
+  .bar__cta { display: none; }
+  .lang {
+    min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--color-ink); text-decoration: none; font-weight: var(--weight-strong);
+  }
+  .bar__links { display: flex; gap: var(--space-1); }
+  .bar__links a {
+    min-height: 2.75rem; padding: 0 var(--space-2); display: inline-flex; align-items: center; white-space: nowrap;
+    color: var(--color-ink); text-decoration: none; border-radius: var(--radius-sm);
+  }
+  .bar__links a[aria-current='page'] { font-weight: var(--weight-strong); color: var(--color-blue); }
+  .bar__links--desktop { display: none; }
+  .bar__links--mobile { padding-bottom: var(--space-2); justify-content: flex-start; margin-inline: auto; }
+
+  @media (min-width: 64rem) {
+    .bar { position: sticky; top: 0; }
+    .bar__row { min-height: 4.5rem; }
+    .bar__links--desktop { display: flex; gap: var(--space-2); }
+    .bar__links--mobile { display: none; }
+    .bar__cta { display: inline-flex; }
+  }
+
+  .cta-bar {
+    position: fixed; inset: auto 0 0 0; z-index: 10;
+    background: var(--color-bg); padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgb(22 24 28 / 0.06);
+  }
+  .cta-bar .btn { width: 100%; }
+  @media (min-width: 64rem) { .cta-bar { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; align-items: center;
+    min-height: clamp(30rem, 82vh, 46rem);
+    padding-block: var(--space-8);
+    background: var(--color-soft);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+  /* Parallax: Das Bild ist 45 % höher als der Hero und startet 45 % darüber.
+     Beim Scrollen läuft es mit nur 55 % der Seitengeschwindigkeit (Skript unten).
+     Gespiegelt, damit der Laptop rechts neben dem Text liegt. */
+  .hero__bg {
+    position: absolute; left: 0; top: -45%; z-index: -2; width: 100%; height: 145%;
+    object-fit: cover; object-position: 30% 40%;
+    transform: translate3d(0, var(--shift, 0px), 0) scaleX(-1);
+    will-change: transform;
+  }
+  /* Schleier in Seitenfarbe #F6F6F7: links fast deckend für den Text, rechts bleibt das Foto sichtbar */
+  .hero__veil {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgb(246 246 247 / 0.96) 0%, rgb(246 246 247 / 0.9) 40%, rgb(246 246 247 / 0.2) 70%, rgb(246 246 247 / 0) 100%);
+  }
+  @media (max-width: 63.99rem) {
+    .hero__veil { background: rgb(246 246 247 / 0.88); }
+  }
+  .hero__text { max-width: var(--container-max); }
+  .hero h1 { margin-bottom: var(--space-5); max-width: 14ch; }
+  .lead { font-size: var(--text-lg); margin-bottom: var(--space-6); }
+  .hero .lead { max-width: 38ch; }
+  /* Weniger Bewegung: kein Parallax, Bild füllt den Hero ohne Versatz */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__bg { top: 0; height: 100%; transform: scaleX(-1); will-change: auto; }
+  }
+  @media (min-width: 64rem) { .hero { padding-block: var(--space-9); } }
+
+  /* ---------- Zweispalter ---------- */
+  .split { display: grid; gap: var(--space-6); align-items: center; }
+  @media (min-width: 64rem) {
+    .split { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  }
+  .quote {
+    margin: var(--space-5) 0 0; padding: var(--space-5);
+    background: var(--color-soft); border-radius: var(--radius-lg);
+    font-weight: var(--weight-strong); font-size: var(--text-lg); max-width: 40ch;
+  }
+
+  /* ---------- Lösung: eine große, zwei kleine Flächen ---------- */
+  .bento { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+  .bento .card { display: flex; flex-direction: column; }
+  .bento .photo { margin-top: var(--space-4); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
+  @media (min-width: 64rem) {
+    .bento { grid-template-columns: repeat(12, 1fr); gap: var(--space-5); }
+    .bento__a { grid-column: span 8; }
+    .bento__b { grid-column: span 4; }
+    .bento__c { grid-column: span 12; }
+    .bento__c p { max-width: 60ch; }
+  }
+
+  /* ---------- So geht's ---------- */
+  .steps { display: grid; gap: var(--space-5); }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); align-items: start; }
+  .steps p { margin: 0; padding-top: 0.5rem; }
+  .steps__n {
+    width: 3rem; height: 3rem; display: grid; place-items: center;
+    border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-blue);
+    font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-lg);
+  }
+  @media (min-width: 64rem) { .split--img-first > :first-child { order: -1; } }
+
+  /* ---------- Beweise ---------- */
+  .checks { display: grid; gap: var(--space-4); }
+  .checks li {
+    display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-3); align-items: start;
+    background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5);
+  }
+  .checks__icon { color: var(--color-blue); margin-top: 0.125rem; }
+  .proof { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+  .proof .ph { aspect-ratio: auto; min-height: 9rem; }
+  @media (min-width: 40rem) { .proof { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+
+  .more {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-weight: var(--weight-strong); color: var(--color-blue);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap { max-width: 52rem; }
+  .faq { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+  .faq__item { background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); }
+  .faq__item summary {
+    cursor: pointer; list-style: none; min-height: 3rem; padding: var(--space-3) var(--space-5);
+    font-weight: var(--weight-strong); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after {
+    content: ''; flex: none; width: 0.6rem; height: 0.6rem;
+    border-right: 2px solid var(--color-blue); border-bottom: 2px solid var(--color-blue);
+    transform: rotate(45deg); transition: transform var(--duration-fast) var(--ease-soft);
+  }
+  .faq__item[open] summary::after { transform: rotate(-135deg); }
+  .faq__item p { padding: 0 var(--space-5) var(--space-4); margin: 0; }
+
+  /* ---------- Haupt-CTA ---------- */
+  .cta {
+    background: var(--gradient-brand); color: #fff;
+    padding-block: var(--space-8); border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .cta .lead { max-width: 48ch; }
+  @media (min-width: 64rem) { .cta { padding-block: var(--space-9); } }
+
+  /* ---------- Footer ---------- */
+  .footer { padding-block: var(--space-7); }
+  .footer__grid { display: grid; gap: var(--space-5); }
+  .footer__claim { font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-lg); margin: 0; }
+  .footer__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  .footer__links a, .footer__lang a {
+    min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center; color: var(--color-ink);
+  }
+  .footer__lang { margin: 0; color: var(--color-ink-muted); }
+  .footer__lang a[aria-current] { font-weight: var(--weight-strong); }
+  @media (min-width: 64rem) {
+    .footer__grid { grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-7); }
+  }
 </style>

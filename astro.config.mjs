@@ -7,8 +7,8 @@ import sitemap from '@astrojs/sitemap';
 const HIDDEN = /^\/$|\/(download|danke|thanks|start|404|tokentest)\/?$/;
 
 export default defineConfig({
-  // Platzhalter-Domain, ersetzen sobald die echte Domain feststeht.
-  site: 'https://project-labs.example',
+  // Eigene Domain (gekauft 03.12.2026). Muss noch im Vercel-Projekt verbunden werden.
+  site: 'https://daily.space',
   i18n: {
     locales: ['de', 'en'],
     defaultLocale: 'de',

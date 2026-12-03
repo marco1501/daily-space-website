@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stil-Board · Daily Space</title>
+<link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+<style>
+@font-face{font-family:Comfortaa;font-weight:700;src:url(node_modules/@fontsource/comfortaa/files/comfortaa-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format("woff2")}
+:root{
+  --blue:#0D4390;--violet:#623170;--raspberry:#B61F50;
+  --grad:linear-gradient(135deg,#15418D,#AE2153);--grad-text:linear-gradient(135deg,#0D4390,#B61F50);
+  --bg:#F6F6F7;--soft:#EEEEF0;--white:#fff;
+  --ink:#16181C;--muted:#5B5F66;--line:#E6E6E6;
+  --shadow-soft:0 1px 2px rgb(22 24 28/.04),0 8px 24px rgb(22 24 28/.06);
+  --shadow-lift:0 2px 4px rgb(22 24 28/.05),0 16px 36px rgb(22 24 28/.1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:1152px;margin:0 auto;padding:48px 16px 112px}
+h1,h2,h3{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0 0 16px}
+h1{font-size:clamp(2.25rem,1.6rem + 3.2vw,4.25rem)}
+h2{font-size:clamp(1.5rem,1.25rem + 1.2vw,2.25rem);margin-top:72px}
+h3{font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem)}
+p{margin:0 0 16px;max-width:70ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-text-stroke-color:transparent}
+.hero-title{-webkit-text-stroke:.03em currentColor}
+.hero-title .grad-text{-webkit-text-stroke:.03em transparent}
+.logo{display:inline-flex;align-items:center;gap:calc(var(--b,32px)*.4);color:var(--ink)}
+.logo svg{width:calc(var(--b,32px)*1.3);height:calc(var(--b,32px)*1.3);flex:none}
+.logo span{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;font-size:calc(var(--b,32px)*.7);letter-spacing:.1em;line-height:1}
+.logo>span{transform:translateY(.067em)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.sw{background:var(--white);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-soft)}
+.sw .f{height:96px;display:flex;align-items:flex-end;padding:12px 16px;font-weight:500}
+.sw .t{padding:12px 16px;font-size:14px}
+.sw b{display:block;font-weight:500;font-size:16px}
+.type{background:var(--white);border-radius:28px;padding:32px;box-shadow:var(--shadow-soft)}
+.type .row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.type .row:last-child{border:0}
+.type .lbl{width:160px;font-size:14px;color:var(--muted)}
+.demo{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:1024px){.demo{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;border:0;font:500 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.5,0,0,.75),box-shadow .25s cubic-bezier(.5,0,0,.75)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.primary{background:var(--grad);color:#fff}
+.btn.privat{background:var(--blue);color:#fff}
+.btn.arbeit{background:var(--violet);color:#fff}
+.btn.studium{background:var(--raspberry);color:#fff}
+.btn.second{background:var(--white);color:var(--ink);box-shadow:var(--shadow-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--white);border-radius:28px;padding:32px;box-shadow:var(--shadow-soft)}
+.card.soft{background:var(--soft);box-shadow:none}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;color:#fff;background:var(--violet);margin-bottom:16px}
+.tag.privat{background:var(--blue)}.tag.studium{background:var(--raspberry)}.tag.neutral{background:var(--soft);color:var(--ink)}
+.hero{background:var(--grad);color:#fff;border-radius:0 0 64px 64px;padding:48px 32px 72px}
+.hero h2{margin-top:0;color:#fff}
+.hero .btn{background:#fff;color:var(--ink)}
+.note{background:var(--soft);border-radius:20px;padding:16px 24px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ds-verlauf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D4390"/><stop offset="1" stop-color="#B61F50"/></linearGradient>
+      <symbol id="ds-icon" viewBox="0 0 40 40">
+        <rect x="3" y="3" width="34" height="34" rx="10" fill="url(#ds-verlauf)"/>
+        <g fill="#fff">
+          <circle cx="12" cy="12" r="2.4" opacity=".6"/><circle cx="20" cy="12" r="2.4" opacity=".6"/><circle cx="28" cy="12" r="2.4" opacity=".6"/>
+          <circle cx="12" cy="20" r="2.4" opacity=".6"/><circle cx="20" cy="20" r="2.4" opacity=".6"/><circle cx="28" cy="20" r="3.6"/>
+          <circle cx="12" cy="28" r="2.4" opacity=".6"/><circle cx="20" cy="28" r="2.4" opacity=".6"/><circle cx="28" cy="28" r="2.4" opacity=".6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="logo" style="--b:32px;margin-bottom:32px"><svg aria-hidden="true"><use href="#ds-icon"/></svg><span>DAILY<span class="grad-text" style="font-size:inherit;letter-spacing:inherit">.SPACE</span></span></div>
+  <h1>Stil-Board</h1>
+  <p class="muted">Daily Space · Website · DESIGN.md Version 1.1 · 03.12.2026. Alle Werte stammen aus den Tokens.</p>
+
+  <h2>1 Farbe</h2>
+  <div class="swatches">
+    <div class="sw"><div class="f" style="background:#0D4390;color:#fff">Aa</div><div class="t"><b>Blau · Privat</b>#0D4390 · weiß 9,5 : 1</div></div>
+    <div class="sw"><div class="f" style="background:#623170;color:#fff">Aa</div><div class="t"><b>Violett · Arbeit</b>#623170 · weiß 9,6 : 1</div></div>
+    <div class="sw"><div class="f" style="background:#B61F50;color:#fff">Aa</div><div class="t"><b>Himbeere · Studium</b>#B61F50 · weiß 6,4 : 1</div></div>
+    <div class="sw"><div class="f" style="background:var(--grad);color:#fff">Aa</div><div class="t"><b>Flächenverlauf</b>135° · #15418D → #AE2153 · weiß mind. 6,7 : 1</div></div>
+    <div class="sw"><div class="f"><span class="grad-text" style="font:700 40px Comfortaa,sans-serif">Aa</span></div><div class="t"><b>Textverlauf</b>135° · #0D4390 → #B61F50</div></div>
+    <div class="sw"><div class="f" style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #E6E6E6">Aa</div><div class="t"><b>Weiß</b>#FFFFFF · dunkel 17,8 : 1</div></div>
+    <div class="sw"><div class="f" style="background:#F6F6F7;box-shadow:inset 0 0 0 1px #E6E6E6">Aa</div><div class="t"><b>Seite</b>#F6F6F7 (abgeleitet) · dunkel 16,5 : 1</div></div>
+    <div class="sw"><div class="f" style="background:#EEEEF0">Aa</div><div class="t"><b>Grau weich</b>#EEEEF0 (abgeleitet) · dunkel 15,3 : 1</div></div>
+    <div class="sw"><div class="f" style="background:#16181C;color:#fff">Aa</div><div class="t"><b>Fast-Schwarz</b>#16181C</div></div>
+    <div class="sw"><div class="f" style="background:#5B5F66;color:#fff">Aa</div><div class="t"><b>Zweittext</b>#5B5F66 (abgeleitet) · auf Seite 5,9 : 1</div></div>
+  </div>
+
+  <h2>2 Schrift</h2>
+  <div class="type">
+    <div class="row"><span class="lbl">H1 Hero · Comfortaa 700 + Kontur 0,03 em · 38–68 px</span><h1 class="hero-title" style="margin:0">Ein Ort für alles. <span class="grad-text">Und endlich Ruhe.</span></h1></div>
+    <div class="row"><span class="lbl">H2 · 24–36 px</span><h2 style="margin:0">Getrennt, wo nötig.</h2></div>
+    <div class="row"><span class="lbl">H3 · 18–22 px</span><h3 style="margin:0">Verbunden, wo hilfreich.</h3></div>
+    <div class="row"><span class="lbl">Text · Inter 400 · 16 px</span><p style="margin:0">Deine Kundenmail gehört zum Projekt. Nicht in einen Unterordner.</p></div>
+    <div class="row"><span class="lbl">Betonung · Inter 500 · 16 px</span><p style="margin:0;font-weight:500">Ein Blick am Morgen, und du weißt, was heute dran ist.</p></div>
+    <div class="row"><span class="lbl">Klein · Inter 400 · 14 px</span><span class="small muted">Nur für Tags und Bildunterschriften</span></div>
+  </div>
+
+  <h2>3 Button und Karte</h2>
+  <div class="demo">
+    <div class="card soft">
+      <h3>Buttons</h3>
+      <div class="btns">
+        <a class="btn primary" href="#">Kostenlos herunterladen</a>
+        <a class="btn second" href="#">Mehr erfahren</a>
+        <a class="btn privat" href="#">Privat</a>
+        <a class="btn arbeit" href="#">Arbeit</a>
+        <a class="btn studium" href="#">Studium</a>
+      </div>
+      <p class="small muted" style="margin:16px 0 0">Höhe 48 px, Radius 12 px, ohne Rand. Auf Space-Farben immer weiße Schrift. Fokus: Tab drücken.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Arbeit</span>
+      <h3>Projekt: Studio Berger</h3>
+      <p class="muted" style="margin-bottom:24px">Mail vom Dienstag wird zur Aufgabe. 6:15 h erfasst. Call morgen um 10:00.</p>
+      <a class="btn primary" href="#">Mehr erfahren</a>
+    </div>
+  </div>
+
+  <h2>4 Hero-Fläche</h2>
+  <div class="hero">
+    <h2>Familie, Haushalt, Job – ein Ort.</h2>
+    <p style="max-width:48ch">Ein Blick am Morgen, und du weißt, was heute dran ist.</p>
+    <a class="btn" href="#">Kostenlos herunterladen</a>
+  </div>
+  <p class="small muted" style="margin-top:16px">Flächenverlauf 135°, Unterkante 64 px Radius. Der Button auf dem Verlauf ist weiß, damit er sich abhebt.</p>
+</main>
+</body>
+</html>

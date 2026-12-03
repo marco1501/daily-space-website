@@ -1,6 +1,6 @@
-# Sitemap · project.labs
+# Sitemap · Daily Space
 
-**Website-Job:** Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+**Website-Job:** Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 **Hauptziel:** Download der Free-Version · **Folgeziel:** Premium (angeboten auf Angebot und Danke).
 
@@ -58,10 +58,10 @@ flowchart TD
     download -.-> danke
     notfound -.-> home
 
-    classDef hid stroke-dasharray: 5 5,stroke:#7A3FC8,fill:#faf7fe
-    classDef main stroke:#1A6EC2,fill:#eaf2fc
+    classDef hid stroke-dasharray: 5 5,stroke:#623170,fill:#f6f6f7
+    classDef main stroke:#0D4390,fill:#eef2f9
     class download,danke,start,notfound hid
-    classDef ctaStyle stroke:#7A3FC8,fill:#7A3FC8,color:#fff
+    classDef ctaStyle stroke:#B61F50,fill:#B61F50,color:#fff
     class home,angebot,ueber,kontakt main
     class cta ctaStyle
 ```

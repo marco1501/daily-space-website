@@ -31,14 +31,14 @@ Bis zum Release sollte der Navigations-Button auch „Auf die Warteliste“ hei�
 
 > **Du stehst fast auf der Liste.**
 > Wir haben dir eine Mail geschickt. Bestätige bitte kurz deine Adresse, dann bist du dabei. Sobald die Free-Version bereit ist, bekommst du den Download-Link. Mehr schicken wir dir vorher nicht.
-> Schau dir in der Zwischenzeit an, was project.labs kann: [Zum Angebot]
+> Schau dir in der Zwischenzeit an, was Daily Space kann: [Zum Angebot]
 
 Das Premium-Angebot aus der Sitemap bleibt vorerst weg: Umfang offen.
 
 ## Danach automatisch
 
 1. **Sofort:** Bestätigungsmail mit Link (Double-Opt-In).
-2. **Nach der Bestätigung:** kurze Willkommensmail mit der Frage „Wofür würdest du project.labs nutzen?“. Antworten sind Kandidaten für Interviews.
+2. **Nach der Bestätigung:** kurze Willkommensmail mit der Frage „Wofür würdest du Daily Space nutzen?“. Antworten sind Kandidaten für Interviews.
 3. **Zum Start der Free-Version:** Mail mit Download-Link.
 4. **Dazwischen nichts.** Keine Countdowns, keine Drängelmails.
 

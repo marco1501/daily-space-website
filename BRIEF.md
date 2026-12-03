@@ -1,6 +1,6 @@
-# BRIEF · Website project.labs
+# BRIEF · Website Daily Space
 
-Phase 1, Briefing. Stand: 02.12.2026. Produktname vorläufig „project.labs“, der finale Name kann sich in den nächsten Tagen noch ändern.
+Phase 1, Briefing. Stand: 02.12.2026. Produktname seit 03.12.2026: „Daily Space“ (Wortmarke „DAILY.SPACE“, immer in Versalien; Domain daily.space).
 
 Quellen: `sitemap.md`, `homepage.md`, `warteliste.md`, `crm/README.md`, `design-notes.md`, `src/styles/tokens.css`, Cockpit Part 1 (`../Docs/Cockpit/Business-Architecture-Cockpit.md`), Markenhandbuch.
 
@@ -10,7 +10,7 @@ Quellen: `sitemap.md`, `homepage.md`, `warteliste.md`, `crm/README.md`, `design-
 
 ## 1. Website-Job
 
-> Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+> Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ Variante B, vier Hauptseiten. Sprachen Deutsch (`/de`) und Englisch (`/en`). `/`
 | 404 | Bringt verirrte Besucher zurück auf den Weg. | `/404` | **[offen]** |
 
 ### Technischer Stand
-Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://project-labs-website.vercel.app. Domain: Platzhalter in `astro.config.mjs` **[offen]**.
+Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://project-labs-website.vercel.app. Domain: daily.space (gekauft 03.12.2026, in `astro.config.mjs` eingetragen, noch mit Vercel verbinden).
 
 **Englisch:** Ob und wie die englische Version entsteht (Übersetzung, SEO und Geo-Konformität, eigene Texte statt Übersetzung), ist **[offen]**. Dieser Brief enthält deshalb nur deutsche Texte. Die Routen `/en` bleiben bestehen.
 
@@ -73,7 +73,7 @@ Aufbau: neun Sections, jede beantwortet eine Frage der Besucher:innen. Hero und 
 
 ### 1. Hero · Was ist das, und ist es etwas für mich?
 > **Alles an einem Ort, ohne alles zu vermischen.**
-> project.labs ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.
+> Daily Space ist dein persönliches Projekt-System für Wissen, Projekte und Alltag. Getrennt, wo nötig. Verbunden, wo hilfreich.
 
 Button „Auf die Warteliste“ · Visual: App-Mockup **[Entwurf, kein echter Screenshot]**. Heute Platzhalter: Foto (Unsplash, Draufsicht Schreibtisch mit Laptop) als Hintergrund.
 
@@ -83,7 +83,7 @@ Button „Auf die Warteliste“ · Visual: App-Mockup **[Entwurf, kein echter Sc
 
 Hinweis: Der Satz ist ein Szenario aus der Persona, keine Kundenstimme. „Zehn Minuten“ stammt aus der Persona **[Annahme]** und bleibt bis zu den Interviews als Szenario stehen.
 
-### 3. Lösung · Was macht project.labs anders?
+### 3. Lösung · Was macht Daily Space anders?
 > **Ein Ort.** Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt.
 > **Getrennte Bereiche.** Arbeit, Privates und Studium haben eigene Spaces. Ein „Heute“ verbindet sie.
 > **Deins, ohne Umbau.** Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.
@@ -96,7 +96,7 @@ Hinweis: Der Satz ist ein Szenario aus der Persona, keine Kundenstimme. „Zehn 
 Vor dem Release: Schritt 1 lautet „Auf die Warteliste setzen und Bescheid bekommen“ **[vorläufig]**. Schritt 3 passt zur Aufteilung: Mail zu Aufgabe ist auch in Free enthalten, begrenzt auf ein Mail-Konto.
 
 ### 5. Beweise · Warum sollte ich dir das glauben?
-> Wir zeigen dir, was project.labs kann, und sagen dir ehrlich, was noch nicht feststeht.
+> Wir zeigen dir, was Daily Space kann, und sagen dir ehrlich, was noch nicht feststeht.
 
 Belege aus dem Konzept (Funktionen, keine Kundenzahlen):
 - Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen
@@ -107,7 +107,7 @@ Belege aus dem Konzept (Funktionen, keine Kundenzahlen):
 Offen, später mit echten Inhalten füllen: Kundenstimme **[offen, nach den Interviews]** · Ergebnis mit Zahl **[offen, nach den Interviews]** · Screenshots **[offen, Mockups als Entwurf bis die App steht]**.
 
 ### 6. Über uns · Wer steckt dahinter?
-> project.labs gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.
+> Daily Space gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.
 
 Link „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[Platzhalter]**
 
@@ -116,10 +116,10 @@ Link „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[Platzhalter]
 > Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.
 >
 > **Warum nicht einfach Notion?**
-> Notion baust du dir erst selbst. project.labs bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.
+> Notion baust du dir erst selbst. Daily Space bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.
 >
 > **Bleibt Outlook?**
-> Ja. project.labs dockt an Outlook an, statt es zu ersetzen.
+> Ja. Daily Space dockt an Outlook an, statt es zu ersetzen.
 >
 > **Was passiert mit meinen Daten?**
 > Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden: **[offen, Datenspeicherort nicht entschieden]**
@@ -128,7 +128,7 @@ Link „Mehr über uns“ (→ `/de/ueber-uns/`) · Visual: Foto **[Platzhalter]
 > Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr. Preise sind ein erster Stand **[vorläufig]**. Was in Free und Premium steckt, steht auf der Angebotsseite.
 
 ### 8. Haupt-CTA · Was ist mein nächster Schritt?
-> Probier project.labs aus. Die Free-Version kostet nichts.
+> Probier Daily Space aus. Die Free-Version kostet nichts.
 
 Vor dem Release: „Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist.“ Button „Auf die Warteliste“ **[vorläufig]**.
 
@@ -146,24 +146,24 @@ Links: Impressum · Datenschutz · Angebot · Über uns · Kontakt · Sprache DE
 
 ### 4.1 Einstieg
 > **Fertig statt Baukasten.**
-> project.labs bringt Struktur mit: ein Projekt pro Kunde oder Vorhaben, getrennte Bereiche für Arbeit und Privates und ein ruhiges „Heute“. Du musst nichts bauen, bevor du anfangen kannst.
+> Daily Space bringt Struktur mit: ein Projekt pro Kunde oder Vorhaben, getrennte Bereiche für Arbeit und Privates und ein ruhiges „Heute“. Du musst nichts bauen, bevor du anfangen kannst.
 
-### 4.2 Was project.labs kann
+### 4.2 Was Daily Space kann
 > **Projektakte.** Alles, was zu einem Projekt gehört, liegt an einer Stelle: Notizen, Aufgaben, Mails.
 > **Mail zu Aufgabe.** Hänge eine Mail an ein Projekt und mach daraus mit einem Klick eine Aufgabe.
 > **Zeiterfassung.** Erfasse Zeiten direkt am Projekt, ohne in ein weiteres Tool zu wechseln.
 > **Spaces.** Arbeit, Privates und Studium bleiben getrennt und lassen sich bei Bedarf verknüpfen.
 > **Heute.** Eine Ansicht zeigt, was über alle Spaces hinweg ansteht.
 > **Vorlagen.** Du startest mit fertigen Vorlagen statt bei null.
-> **Outlook bleibt.** project.labs dockt an Outlook an, statt es zu ersetzen.
+> **Outlook bleibt.** Daily Space dockt an Outlook an, statt es zu ersetzen.
 > **Deine Daten gehören dir.** Export als JSON, Markdown und CSV, jederzeit.
 
 Verfügbar als Desktop-App und als Web-App.
 
 ### 4.3 Drei Spaces
-> **Selbständigkeit.** Für Kunden und Projekte. (Akzentfarbe Pfirsich)
-> **Privat.** Für Familie, Haushalt, Umzug, Urlaub, Fristen. (Akzentfarbe Rosé)
-> **Studium.** Für Prüfungsphase und Nebenjob, getrennt und trotzdem in einem „Heute“.
+> **Arbeit.** Für Selbständigkeit, Kunden und Projekte. (Space-Farbe Violett `#623170`)
+> **Privat.** Für Familie, Haushalt, Umzug, Urlaub, Fristen. (Space-Farbe Blau `#0D4390`)
+> **Studium.** Für Prüfungsphase und Nebenjob, getrennt und trotzdem in einem „Heute“. (Space-Farbe Himbeere `#B61F50`)
 
 ### 4.4 Free und Premium **[vorläufig]**
 
@@ -183,14 +183,14 @@ Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann e
 
 ### 4.5 Was uns von anderen unterscheidet **[Annahme, mit echten Wettbewerber-Daten absichern]**
 
-| Du nutzt | Dafür gut | Unterschied zu project.labs |
+| Du nutzt | Dafür gut | Unterschied zu Daily Space |
 |---|---|---|
-| Outlook | Mails und Kalender | Outlook kommuniziert. project.labs bleibt daneben und ordnet, was daraus wird. |
-| Notion | freies Bauen | Notion baust du erst selbst. project.labs bringt die Struktur fertig mit. |
-| Todoist, Microsoft To Do | Aufgabenlisten | Listen zeigen Aufgaben. project.labs hält Projekt, Notiz, Mail und Aufgabe zusammen und trennt Lebensbereiche. |
+| Outlook | Mails und Kalender | Outlook kommuniziert. Daily Space bleibt daneben und ordnet, was daraus wird. |
+| Notion | freies Bauen | Notion baust du erst selbst. Daily Space bringt die Struktur fertig mit. |
+| Todoist, Microsoft To Do | Aufgabenlisten | Listen zeigen Aufgaben. Daily Space hält Projekt, Notiz, Mail und Aufgabe zusammen und trennt Lebensbereiche. |
 
 ### 4.6 Abschluss
-> **Probier project.labs aus.**
+> **Probier Daily Space aus.**
 > Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist.
 
 Button „Auf die Warteliste setzen“ (→ Formular) · Visual: App-Mockups **[Entwurf, nicht echte Screenshots]**
@@ -214,13 +214,13 @@ Termin und Anfrage passen nicht (Beratung ist nicht das Produkt), Kauf passt nic
 ### Danke-Seite (`/de/danke/`)
 > **Du stehst fast auf der Liste.**
 > Wir haben dir eine Mail geschickt. Bestätige bitte kurz deine Adresse, dann bist du dabei. Sobald die Free-Version bereit ist, bekommst du den Download-Link. Mehr schicken wir dir vorher nicht.
-> Schau dir in der Zwischenzeit an, was project.labs kann: [Zum Angebot]
+> Schau dir in der Zwischenzeit an, was Daily Space kann: [Zum Angebot]
 
 Das Premium-Angebot bleibt vorerst weg.
 
 ### Mails danach (automatisch) **[Mail-Tool offen]**
 1. **Sofort:** Bestätigungsmail mit Link (Double-Opt-In).
-2. **Nach der Bestätigung:** kurze Willkommensmail mit der Frage „Wofür würdest du project.labs nutzen?“. Antworten sind Kandidaten für Interviews.
+2. **Nach der Bestätigung:** kurze Willkommensmail mit der Frage „Wofür würdest du Daily Space nutzen?“. Antworten sind Kandidaten für Interviews.
 3. **Zum Start der Free-Version:** Mail mit Download-Link.
 4. **Dazwischen nichts.** Keine Countdowns, keine Drängelmails.
 
@@ -247,16 +247,20 @@ Kleine Web-App mit Astro (serverseitig) und Supabase, getrennt von der statische
 ### Farben (Tokens in `src/styles/tokens.css`)
 | Rolle | Wert |
 |---|---|
-| Hauptfarbe | Blau `#1A6EC2`, Verlauf nach Lila `#7A3FC8` |
-| Akzent Selbständigkeit | Pfirsich `#FFB38A` |
-| Akzent Privat | Rosé `#E77BAA` |
-| Weitere Akzentfarbe | Lavendel `#B9A4F2` |
-| Hintergrund | gebrochenes Weiß `#F6F5FB` |
-| Flächen | Lavendel hell `#EDE7FC`, Weiß `#FFFFFF` |
-| Text | Fast-Schwarz `#1D1B2E`, Zweittext `#5C5973` **[abgeleitet]** |
+| Hauptfarbe | Blau `#0D4390` |
+| Akzentfarbe | Himbeere `#B61F50` |
+| Mitte des Verlaufs | Violett `#623170` |
+| Verläufe (135°) | Fläche `#15418D` → `#AE2153`, Schrift auf Hell `#0D4390` → `#B61F50` |
+| Spaces | Privat Blau `#0D4390`, Arbeit Violett `#623170`, Studium Himbeere `#B61F50`, Schrift weiß |
+| Hintergrund | helles Grau `#F6F6F7` **[abgeleitet]**, Weiß `#FFFFFF` |
+| Flächen | weiches Grau `#EEEEF0` **[abgeleitet]**, Weiß `#FFFFFF`, Linie `#E6E6E6` **[abgeleitet]** |
+| Text | Fast-Schwarz `#16181C`, Zweittext `#5B5F66` **[abgeleitet]** |
+
+### Logo
+App-Icon Kalender (Kachel im Verlauf, 3 × 3 weiße Punkte, einer größer für „heute“) plus Wortmarke „DAILY.SPACE“ (komplett in Versalien) in Comfortaa Bold, „.SPACE“ im Textverlauf. Im Code: `src/components/Logo.astro`, Favicon `public/favicon.svg`.
 
 ### Schriften
-Comfortaa Bold für Überschriften, Inter für Text, beide lokal über `@fontsource` ausgeliefert (kein Google-Server).
+Comfortaa Bold für Überschriften und Wortmarke (Hero-Überschrift mit Kontur 0,03 em), Inter für Text, beide lokal über `@fontsource` ausgeliefert (kein Google-Server).
 
 ### Bildwelt
 Foto: weiches Tageslicht, Hände beim Tun, aufgeräumte Tische. Menschen nur angeschnitten, keine Neon- oder Roboter-Optik, keine gestellten Business-Stockfotos. **Hero heute:** Unsplash-Foto (Corinne Kutz) als Platzhalter ohne sichtbare Software, später ersetzen durch App-Mockup oder ein Foto mit sichtbarem Screen.
@@ -285,7 +289,7 @@ Nicht übernommen: Orange als Akzent, schwarze Abschnitte, Hardware-Fotografie. 
 - Mail-Tool und Versand der Double-Opt-In-Mails
 - Englische Version: übersetzen lassen, eigene Texte, SEO und Geo-Konformität
 - Landingpage `/start`: eigener Text oder nur Job
-- Echte Domain, finaler Produktname, Logo
+- Domain daily.space mit Vercel verbinden (gekauft und eingetragen am 03.12.2026); Markenrecht prüfen
 - Abrechnung (Rechnungen, Auswertung der Zeiten): Gehört sie zum Produkt? Bis dahin kein Versprechen auf der Website. Zeiterfassung ist dagegen entschieden und Teil des Produkts.
 - Zeiterfassung: Gehört sie komplett in Free oder gibt es dort eine Grenze?
 - Grenzen in Free genau festlegen: Anzahl Spaces (ein oder zwei), welche Vorlagen, wie viele Mail-Konten (vorläufig eins)

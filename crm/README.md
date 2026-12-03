@@ -1,4 +1,4 @@
-# Mini-CRM · project.labs
+# Mini-CRM · Daily Space
 
 Kleine Web-App (Astro, serverseitig) mit Supabase. Läuft getrennt von der statischen Website.
 

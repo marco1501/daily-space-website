@@ -1,8 +1,10 @@
-# STATUS · project-labs-website
+# STATUS · Daily Space Website
 
-Stand: 02.12.2026
+Stand: 03.12.2026
 
 ## Erledigt
+- 03.12.: Rebranding project.labs → Daily Space (Name, Farben, Logo, Tokens): `tokens.css` und `base.css` auf Blau `#0D4390`, Violett `#623170`, Himbeere `#B61F50`, Fast-Schwarz `#16181C` und neutrale Grautöne; Space-Tags `.tag--privat/--arbeit/--studium`; Logo-Komponente `src/components/Logo.astro` (App-Icon Kalender + Wortmarke „DAILY.SPACE“ in Versalien), Favicon `public/favicon.svg`; Texte, Doku, Stil-Board, `public/sitemap.html` und CRM umbenannt; Paketnamen `daily-space-website` und `daily-space-crm`. Branch `rebrand-daily-space`
+- 03.12.: Domain daily.space gekauft und in `astro.config.mjs` (`site`) eingetragen; Favicons (ICO, PNG 32, Apple-Touch-Icon) aus `../Branding/Logo/` in `public/` und im Layout eingebunden; Hero-H1 „ohne alles zu vermischen.“ im Textverlauf; Wortmarke in Versalien „DAILY.SPACE“ (0,7 × Grundgröße); GitHub-Repo umbenannt in `daily-space-website`, Branch in `main` gemergt
 - Website-Job formuliert, 10 Zielgruppen-Fragen gesammelt
 - Sitemap Variante B festgelegt, Diagramm in `sitemap.html`
 - Repo angelegt und verbunden
@@ -20,10 +22,10 @@ Stand: 02.12.2026
 - 02.12.: Phase 1 (Briefing) abgeschlossen: `BRIEF.md` mit Website-Job, Sitemap, Homepage-Storyline, Angebotsseite (Textentwurf), Formular, Danke-Seite, CRM, Brand-Basics und Design-Referenz; Entscheidungen: Warteliste als nächster Schritt, Free/Premium vorläufig aufgeteilt (Mail zu Aufgabe, Outlook und Vorlagen auch in Free, aber begrenzt), Zeiterfassung gehört zum Produkt
 
 ## Nächste Schritte
+- Rebranding abschließen: Domain daily.space im Vercel-Projekt hinzufügen und DNS beim Registrar auf Vercel zeigen lassen; optional Vercel-Projekt umbenennen (heißt noch `project-labs-website`, Live-URL oben bleibt gültig)
 - CRM wartet auf Supabase: Projekt anlegen, `crm/supabase/schema.sql` im SQL Editor ausführen, eigenes Konto anlegen, `crm/.env` aus `.env.example` füllen (Details in `crm/README.md`); danach zweites Vercel-Projekt mit Root Directory `crm`
 - CRM später: Rate-Limit am Endpunkt, Double-Opt-In-Mails (Mail-Tool offen)
 - Design: Referenz ggf. später durch eine passendere Seite ersetzen und `design-notes.md` neu schreiben; Hero-Bild durch Foto mit sichtbarer App oder Mockup ersetzen; Tokens ins Layout `Base.astro` übernehmen, sobald die echten Seiten gebaut werden
 - Offene Entscheidungen aus `BRIEF.md`: Datenspeicherort, Mail-Tool, Englisch-Strategie (Übersetzung, SEO/Geo), Landingpage `/start`, Abrechnung, Grenzen von Free (Spaces, Vorlagen, Mail-Konten, Zeiterfassung); Platzhalter: Über uns, Impressum, Datenschutz
 - Aufruf-Hinweise für Adobe-Designs: `../Branding/adobe-express-hinweise.md`
 - Weitere Arbeitsblatt-Aufgaben durchsprechen
-- Echte Domain in `astro.config.mjs` eintragen (aktuell Platzhalter)

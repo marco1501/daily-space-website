@@ -25,7 +25,7 @@ Quelle der Werte: im Browser geladen und per Computed Styles gemessen (Kennzeich
 
 | Übernehmen | Anpassen | Nicht übernehmen |
 |---|---|---|
-| Viel Weißraum, ruhige Flächen | Karten bei uns lavendel/weiß statt hellgrau | Orange als Akzent |
+| Viel Weißraum, ruhige Flächen | Karten bei uns weiß und hellgrau (`#EEEEF0`), Space-Farben nur als Tags oder Flächen | Orange als Akzent |
 | Große Radien, keine Ränder | Hauptbutton mit Marken-Verlauf statt Schwarz | Schwarze Abschnitte (passt nicht zu „hell und ruhig“) |
 | Feste Leiste mit Download-Button | Gleicher Radius 12 px für Buttons | Produktfotografie von Hardware |
 | Kurze Überschriften, wenig Text je Kachel | Überschriften in Comfortaa statt Hausschrift | Große Hintergrundwörter, solange Text und Mockups fehlen |
@@ -35,6 +35,21 @@ Quelle der Werte: im Browser geladen und per Computed Styles gemessen (Kennzeich
 ## Hero-Bild
 
 `public/images/hero-laptop.jpg`: Foto von Corinne Kutz auf Unsplash (https://unsplash.com/de/fotos/person-die-einen-laptop-neben-aloe-vera-benutzt-tMI2_-r5Nfo), Unsplash-Lizenz (kostenlos, Namensnennung nicht verpflichtend, aber erwünscht). Draufsicht, aufgeräumter Tisch, Hände beim Tun, helles Licht, passt zur Bildwelt aus dem Brand-Board. Platzhalter: zeigt keine Software auf dem Bildschirm; später durch ein Foto mit echtem App-Screen oder ein Mockup ersetzen.
+
+## Beispielfotos Homepage (03.12.2026)
+
+Alle Fotos stehen unter der Unsplash-Lizenz (kostenlos, Namensnennung nicht verpflichtend). Es sind Beispielbilder, sie werden später durch eigene Fotos und Mockups ersetzt. Die Lizenzangabe stammt von der jeweiligen Fotoseite.
+
+| Datei | Einsatz | Fotograf:in | Quelle |
+|---|---|---|---|
+| `schreibtisch-aufsicht.jpg` | Problem | Olya P | https://unsplash.com/photos/a-desk-with-a-laptop-and-pencils-on-it-T8TxcGtUW2I |
+| `ein-ort-schreibtisch.jpg` | Lösung, „Ein Ort“ | JESHOOTS.COM | https://unsplash.com/photos/an-open-empty-notebook-on-a-white-desk-next-to-an-iphone-and-a-macbook-pUAM5hPaCRI |
+| `tablet-kalender.jpg` | So geht’s | Crystal Y | https://unsplash.com/photos/a-tablet-with-a-calendar-on-the-screen-zLlmeN-AyXY |
+| `haende-laptop.jpg` | Über uns | Daria Glakteeva | https://unsplash.com/photos/a-person-typing-on-a-laptop-on-a-desk-2w0IdiEI-hg |
+
+Geprüft und verworfen (zu dunkel für die Bildwelt): nächtlicher Schreibtisch mit Lampe (Lau Clrd), Laptop in der Bibliothek (Hasnain Ayaz).
+Ebenfalls verworfen: Tisch mit Geräten und Pflanzen (Jakub Żerdzicki, zu warm und holzig), Wandorganizer-Schreibtisch (David Kristianto, zu dunkel und voll).
+Bewusst ohne Foto geblieben: Kundenstimme und Ergebnis mit Zahl (nichts vortäuschen).
 
 ## Offene Punkte
 

@@ -1,9 +1,9 @@
-﻿# CLAUDE.md · project-labs-website
+﻿# CLAUDE.md · Daily Space Website
 
-Marketing-Website für project.labs. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/project_labs-markenhandbuch.md`.
+Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo `daily-space-website`; das Vercel-Projekt und die Live-URL heißen noch `project-labs-website`, Domain daily.space ist gekauft. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
 
 ## Website-Job
-Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 ## Feste Entscheidungen
 - Sitemap Variante B: Home, Angebot, Über uns, Kontakt · Footer: Impressum, Datenschutz · versteckt: Download, Danke, Landingpage (`/start`), 404. Diagramm: `public/sitemap.html` (online unter /sitemap.html).
@@ -13,10 +13,15 @@ Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz proj
 - Tech: Astro geplant. Node.js ist installiert.
 
 ## Marke (Kurzfassung)
-- Farben: Blau `#1A6EC2`, Lila `#7A3FC8`, Verlauf Blau → Lila · Akzente Rosé `#E77BAA`, Pfirsich `#FFB38A`, Lavendel `#B9A4F2`
-- Schriften: Comfortaa Bold (Überschriften), Inter (Text)
+- Name: „Daily Space“ im Text, Wortmarke „DAILY.SPACE“ (immer komplett in Versalien, echter Punkt), Domain daily.space (klein)
+- Logo: App-Icon Kalender (Kachel im Verlauf, 3 × 3 weiße Punkte, einer größer für „heute“) plus Wortmarke, „.SPACE“ im Textverlauf. Im Code: `src/components/Logo.astro`, Favicon `public/favicon.svg`
+- Farben: Blau `#0D4390` (Hauptfarbe), Himbeere `#B61F50` (Akzent), Violett `#623170` (Mitte), Weiß `#FFFFFF`, Fast-Schwarz `#16181C`
+- Verläufe, immer 135°: Fläche `#15418D` → `#AE2153`, Schrift auf Hell `#0D4390` → `#B61F50`
+- Spaces: Privat `#0D4390`, Arbeit `#623170` (dazu gehört Selbständigkeit), Studium `#B61F50`, jeweils weiße Schrift
+- Neutrale Flächen (abgeleitet): Seite `#F6F6F7`, weiches Grau `#EEEEF0`, Linie `#E6E6E6`
+- Schriften: Comfortaa Bold 700 (Überschriften, Wortmarke), Inter (Text); Hero-Überschrift mit Kontur `-webkit-text-stroke: .03em currentColor`
 - Ton: ruhig, ehrlich, ordentlich; Du-Form; kurze Sätze, konkrete Alltagsbeispiele. Keine Hype-Wörter, keine erfundenen Zahlen oder Kundenstimmen, keine künstliche Verknappung.
 - Claim: „Getrennt, wo nötig. Verbunden, wo hilfreich.“
 
 ## Offen
-Preise, Umfang Free vs. Premium, Datenspeicherort, Screenshots/Demo, finaler Name.
+Preise, Umfang Free vs. Premium, Datenspeicherort, Screenshots/Demo.

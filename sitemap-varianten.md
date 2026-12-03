@@ -1,11 +1,11 @@
 # Sitemap schärfen · Fragen, Varianten, Empfehlung
 
-**Website-Job:** Erklärt Selbständigen und Privatleuten, welchen Schmerz project.labs löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+**Website-Job:** Erklärt Selbständigen und Privatleuten, welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 **Aktion:** Download der Free-Version (Folgeziel: Premium).
 
 ## 1. Die 10 wichtigsten Fragen der Zielgruppe vor dem Download
 
-1. Was ist project.labs, und was ist anders als bei Outlook und Notion?
+1. Was ist Daily Space, und was ist anders als bei Outlook und Notion?
 2. Löst es mein Problem (Suchzeit vor Calls, Infos in vier Tools)?
 3. Was kann ich konkret damit tun (Mail → Aufgabe, Zeiten am Projekt, Spaces, „Heute“)?
 4. Muss ich umziehen oder alles neu bauen? Bleibt Outlook?
