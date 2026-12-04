@@ -304,15 +304,15 @@ Reihenfolge und Hintergründe wechseln (Abschnitt 5); jede Section hat eine Auss
 
 ### 8.5 Statt drei Kacheln (neu am 04.12.2026)
 
-**Slideshow** (`Slideshow.astro`), z. B. „So geht’s“
+**Slideshow** (`Slideshow.astro`), z. B. „In drei Schritten startklar“
 - Aussehen: bildfüllende Folien (Foto bis zum Rand, Lesbarkeits-Schleier in Seitenfarbe links bzw. unten, Tag „Schritt 1 von 3“, H3 und ein Satz), unter dem Bild Punkte (aktiver Punkt als Strich in Link-Blau) und rechts runde Knöpfe für Pause, Zurück, Weiter. Radius 28 px, `--shadow-soft`.
 - Verhalten: wechselt alle 7 s automatisch, stoppt bei Hover, Fokus, Pause-Knopf und bei „weniger Bewegung“ (dann gar nicht automatisch); Pfeiltasten, Punkte und Wischen am Handy steuern ebenfalls. Handy: Schleier von unten, Text unten im Bild, Tap-Flächen mindestens 44 px.
 
-**Space-Flächen** (`SpacePanels.astro`), z. B. „Was Daily Space anders macht“
+**Space-Flächen** (`SpacePanels.astro`), z. B. „Ein Ort für Arbeit und Alltag“
 - Aussehen: drei gleich große Flächen in den Space-Farben (Privat Blau, Arbeit Violett, Studium Himbeere), weiße Schrift, Name in Comfortaa 300 groß. Beim Hover (Fokus per Tastatur) wird eine Fläche breiter (2,6 : 1), die anderen schmaler; Text und Themen-Pillen blenden ein.
 - Handy: untereinander, je 96 px hoch, Tippen öffnet eine Fläche auf 336 px, erneutes Tippen schließt sie.
 
-**Foto-Stimme** (`PhotoTestimonial.astro`), z. B. „Das kann Daily Space“
+**Foto-Stimme** (`PhotoTestimonial.astro`), z. B. „Was Daily Space heute kann“
 - Aussehen: Porträtfoto füllt die Karte (Radius 28 px), unten läuft das Foto in die Flächenfarbe `--color-soft` (Grau) aus, darauf Zitat in Comfortaa 400, Name und Rolle. Zwei Karten nebeneinander, am Handy untereinander. Hover: 2 px anheben.
 - Bewusste Abweichung (Entscheidung 04.12.2026): Die Karten zeigen erfundene Beispielstimmen mit Stockfotos, obwohl „Nicht so“ erfundene Bewertungen und Stock-Gesichter ausschließt. Gilt nur, solange es keine echten Stimmen gibt; vor einem echten Launch ersetzen oder ausblenden (Irreführung, Bildrechte), siehe `design-notes.md`.
 

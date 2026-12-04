@@ -19,7 +19,7 @@ import '@fontsource/inter/500.css';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 
-const cta = 'Auf die Warteliste';
+const cta = 'Mich eintragen';
 const links = [
   { label: 'Home', href: '/de/' },
   { label: 'Angebot', href: '/de/angebot/' },
@@ -66,7 +66,7 @@ const belege = [
     </Hero>
 
     <!-- 2 · Problem: Kennst du das? -->
-    <SectionTextImage title="Kennst du das?" bg="bg">
+    <SectionTextImage title="Wo war nochmal diese Mail?" bg="bg">
       <p>Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.</p>
       <p class="quote">„Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“</p>
       <img slot="media" class="photo" src="/images/schreibtisch-aufsicht.jpg" alt="Schreibtisch von oben mit Laptop, Kaffeetasse, Stiften, Farben und Notizbuch" width="1400" height="931" loading="lazy" />
@@ -75,7 +75,7 @@ const belege = [
     <!-- 3 · Lösung: Was macht Daily Space anders? -->
     <section class="section section--white" aria-labelledby="loesung-titel">
       <div class="container">
-        <h2 id="loesung-titel">Was Daily Space anders macht</h2>
+        <h2 id="loesung-titel">Ein Ort für Arbeit und Alltag</h2>
         <p class="intro">Ein Ort. Getrennte Bereiche. Deins, ohne Umbau. Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt, und ein „Heute“ verbindet deine Spaces. Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.</p>
         <SpacePanels items={spaces} />
       </div>
@@ -84,7 +84,7 @@ const belege = [
     <!-- 4 · So geht's: Wie fange ich an, und wie aufwendig ist das? -->
     <section class="section section--soft" aria-labelledby="so-titel">
       <div class="container">
-        <h2 id="so-titel">So geht’s</h2>
+        <h2 id="so-titel">In drei Schritten startklar</h2>
         <Slideshow label="So geht’s in drei Schritten">
           {steps.map((s, i) => (
             <article class="ds-slide">
@@ -105,7 +105,7 @@ const belege = [
     <section class="section section--white" aria-labelledby="beweise-titel">
       <div class="container grid">
         <div class="col" style="--span-d: 4; --span-t: 8">
-          <h2 id="beweise-titel">Das kann Daily Space</h2>
+          <h2 id="beweise-titel">Was Daily Space heute kann</h2>
           <p>Wir zeigen dir, was Daily Space kann, und sagen dir ehrlich, was noch nicht feststeht.</p>
           <ul class="checks">
             {belege.map((b) => <li>{b}</li>)}
@@ -118,7 +118,7 @@ const belege = [
             quote="Vor jedem Kundentermin öffne ich einfach das Projekt. Mails, Notizen und Aufgaben liegen schon dort, und die Sucherei ist vorbei."
             name="Katrin M."
             role="Selbständige Beraterin"
-            fx="60%" fy="100%" zoom={1.7}
+            fx="60%" fy="100%" zoom={1.7} tint="blue"
           />
           <PhotoTestimonial
             src="/images/stimme-mann.jpg"
@@ -126,14 +126,14 @@ const belege = [
             quote="Beruf, Familie, Weiterbildung: Jedes hat seinen Space, und das Heute zeigt mir, was wirklich ansteht. Das beruhigt den Kopf."
             name="Alex W."
             role="Selbständig im Marketing"
-            fx="54%" fy="30%" zoom={1.25} shiftY="-10%"
+            fx="54%" fy="30%" zoom={1.25} shiftY="-10%" tint="raspberry"
           />
         </div>
       </div>
     </section>
 
     <!-- 6 · Über uns: Wer steckt dahinter? -->
-    <SectionTextImage title="Über uns" bg="bg">
+    <SectionTextImage title="Wer hinter Daily Space steckt" bg="bg">
       <p>Daily Space gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.</p>
       <Button href="/de/ueber-uns/" variant="second">Mehr über uns</Button>
       <img slot="media" class="photo photo--portrait" src="/images/gruender.jpg" alt="Marco, Gründer von Daily Space, lehnt mit verschränkten Armen an einer Betonwand" width="1200" height="1200" loading="lazy" />
@@ -142,14 +142,14 @@ const belege = [
     <!-- 7 · FAQ: Was hält mich noch vom Download ab? -->
     <section class="section section--white" aria-labelledby="faq-titel">
       <div class="container grid">
-        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">Häufige Fragen</h2></div>
+        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">Deine Fragen, ehrlich beantwortet</h2></div>
         <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>
       </div>
     </section>
 
     <!-- 8 · Haupt-CTA: Was ist mein nächster Schritt? -->
     <SectionCta
-      title="Probier Daily Space aus."
+      title="Probier Daily Space aus"
       text="Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist."
       ctaLabel={cta}
       ctaHref="/de/download/"
@@ -180,9 +180,10 @@ const belege = [
   .checks li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 1rem; height: 0.55rem; border-left: 2px solid var(--color-link); border-bottom: 2px solid var(--color-link); transform: rotate(-45deg); }
   .voices { display: grid; gap: var(--grid-gap); }
   @media (min-width: 40rem) { .voices { grid-template-columns: 1fr 1fr; } }
-  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
-  .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
-  .photo--portrait:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lift); }
-  @media (prefers-reduced-motion: reduce) { .photo--portrait { transition: none; } .photo--portrait:hover { transform: none; } }
+  /* Einfache Bilder (Problem, Über uns): gleicher Hover, hebt sich leicht an und wird minimal größer */
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
+  .photo:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lift); }
+  .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }
 </style>

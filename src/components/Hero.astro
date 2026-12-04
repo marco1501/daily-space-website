@@ -5,6 +5,8 @@ interface Props { title: string; text: string; ctaLabel: string; ctaHref: string
 const { title, text, ctaLabel, ctaHref } = Astro.props;
 ---
 <section class="ds-hero on-gradient" aria-labelledby="hero-titel">
+  <span class="ds-hero__orb ds-hero__orb--a" aria-hidden="true"></span>
+  <span class="ds-hero__orb ds-hero__orb--b" aria-hidden="true"></span>
   <div class="container ds-hero__grid">
     <div class="ds-hero__text">
       <h1 id="hero-titel" class="hero-title">{title}</h1>
@@ -16,6 +18,23 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  // Parallax nur am Desktop und nur ohne "weniger Bewegung": Scrollweg als CSS-Variable --py, die Ebenen bewegen sich verschieden schnell
+  const hero = document.querySelector<HTMLElement>(".ds-hero");
+  const ok = window.matchMedia("(min-width: 56rem) and (prefers-reduced-motion: no-preference)");
+  if (hero) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = ok.matches ? Math.min(window.scrollY, hero.offsetHeight) : 0;
+      hero.style.setProperty("--py", String(y));
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    ok.addEventListener("change", update);
+    update();
+  }
+</script>
 
 <style>
   .ds-hero {
@@ -29,8 +48,29 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
   .ds-hero h1 { color: #fff; font-size: var(--text-hero); max-width: 14ch; }
   .ds-hero__lead { font-size: var(--text-lg); max-width: 32ch; margin-bottom: var(--space-5); }
   .ds-hero__media { padding-bottom: var(--space-4); min-width: 0; }
+  /* Handy: Die App steckt stark durchscheinend halb hinter dem Text und schaut unten rechts herein */
+  @media (max-width: 55.9375rem) {
+    .ds-hero { position: relative; min-height: 120vh; min-height: 120svh; padding-bottom: var(--space-9); display: flex; align-items: flex-start; }
+    .ds-hero__grid { width: 100%; }
+    .ds-hero__text { position: relative; z-index: 1; }
+    .ds-hero__media {
+      position: absolute; z-index: 0; right: -14%; bottom: 2%; width: 100%; padding: 0;
+      opacity: 0.17; pointer-events: none;
+    }
+    .ds-hero__media :global(.mock) { perspective: 800px; }
+    .ds-hero__media :global(.mock__window) { transform: rotateY(-28deg) rotateX(16deg) rotateZ(-4deg); transform-origin: 50% 50%; }
+  }
+  .ds-hero__orb { display: none; }
   /* Ab 896 px steht die App neben dem Text, nicht darunter */
   @media (min-width: 56rem) {
+    .ds-hero { position: relative; --py: 0; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; }
+    .ds-hero__grid { width: 100%; }
+    /* Parallax: Text läuft hinterher und blendet aus, App und Lichtkreise ziehen mit eigener Geschwindigkeit */
+    .ds-hero__text { position: relative; z-index: 2; transform: translate3d(0, calc(var(--py) * 0.3px), 0); opacity: calc(1 - var(--py) / 900); will-change: transform; }
+    .ds-hero__media { position: relative; z-index: 1; transform: translate3d(0, calc(var(--py) * -0.08px), 0) scale(calc(1 + var(--py) * 0.00008)); will-change: transform; }
+    .ds-hero__orb { display: block; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; will-change: transform; filter: blur(2px); }
+    .ds-hero__orb--a { width: 34rem; height: 34rem; left: -10rem; top: 4rem; background: radial-gradient(circle, rgb(255 255 255 / 0.20), transparent 68%); transform: translate3d(0, calc(var(--py) * 0.45px), 0); }
+    .ds-hero__orb--b { width: 28rem; height: 28rem; right: 8%; bottom: -6rem; background: radial-gradient(circle, rgb(255 255 255 / 0.16), transparent 68%); transform: translate3d(0, calc(var(--py) * -0.22px), 0); }
     .ds-hero { padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8); }
     .ds-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
     .ds-hero__media { margin-right: calc(var(--gutter) * -0.75); }

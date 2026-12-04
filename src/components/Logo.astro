@@ -1,5 +1,5 @@
 ---
-// Logo Daily Space: App-Icon Kalender plus Wortmarke "DAILY.SPACE" (immer Versalien, Variante Hell B).
+// Logo Daily Space: App-Icon Kalender plus Wortmarke "DAILY.SPACE" (immer Versalien; hell: Variante Hell A mit schwarzer Wortmarke, dunkel: Textverlauf auf .SPACE).
 // Werte aus Branding/Branding-Generator/daily-space-brand-spec.md.
 // Größenverhältnis: Icon-Höhe 1,3 × Grundgröße, Wortmarke 0,7 ×, Abstand 0,4 ×.
 interface Props {
@@ -60,7 +60,9 @@ const gradId = `${id}-verlauf`;
   }
   .logo--white { color: #fff; }
   .logo--white .logo__space { background: none; -webkit-text-fill-color: #fff; color: #fff; }
-  .logo__space {
+  /* Hell: Logo-Variante Hell A, Wortmarke komplett Fast-Schwarz. Dunkel: .SPACE im Textverlauf, damit es lesbar bleibt */
+  .logo__space { color: var(--color-on-light); -webkit-text-fill-color: var(--color-on-light); }
+  :global(:root[data-theme='dark']) .logo:not(.logo--white) .logo__space {
     background: var(--gradient-text); -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
   }

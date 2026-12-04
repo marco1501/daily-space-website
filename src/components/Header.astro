@@ -2,6 +2,7 @@
 // Header: Logo links, rechts Hell/Dunkel-Schalter und Hamburger-Menü. Die Links stehen nur im aufklappenden Menü.
 // overlay: Leiste liegt transparent über dem Hero (weißes Logo, weiße Icons) und wird beim Scrollen weiß/deckend mit Farblogo.
 import Logo from './Logo.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface Link { label: string; href: string; }
 interface Props {
@@ -41,6 +42,7 @@ const { links, homeHref, current, overlay = false, menuLabel = 'Menü', themeLab
           </li>
         ))}
       </ul>
+      <div class="nav-social" style={`--i: ${links.length}`}><SocialLinks compact /></div>
     </nav>
   </div>
 </header>
@@ -131,6 +133,8 @@ const { links, homeHref, current, overlay = false, menuLabel = 'Menü', themeLab
     opacity: 1; visibility: visible; pointer-events: auto;
     transition: opacity var(--duration-base) var(--ease-soft), visibility 0s;
   }
+  .nav-social { position: absolute; left: 0; right: 0; bottom: var(--space-6); display: flex; justify-content: center; padding-inline: var(--space-4); opacity: 0; transform: translateY(16px); transition: opacity var(--duration-base) var(--ease-soft), transform var(--duration-base) var(--ease-soft); }
+  .site-header__nav[data-open='true'] .nav-social { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i) * 60ms); }
   .site-header__nav ul { display: grid; gap: var(--space-2); width: 100%; }
 
   /* Menüpunkte: groß in Comfortaa Light, kommen versetzt herein */
@@ -157,6 +161,6 @@ const { links, homeHref, current, overlay = false, menuLabel = 'Menü', themeLab
   @media (prefers-reduced-motion: reduce) {
     .site-header, .site-header__theme, .site-header__burger, .site-header__burger span,
     .site-header__nav, .site-header__nav li { transition: none; }
-    .site-header__nav li { transform: none; }
+    .site-header__nav li, .nav-social { transform: none; transition: none; }
   }
 </style>

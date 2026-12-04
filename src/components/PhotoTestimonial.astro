@@ -1,10 +1,10 @@
 ---
-// Foto-Stimme: Porträtfoto füllt die Karte, unten läuft das Foto in die Flächenfarbe (Grau) aus, darauf stehen Zitat, Name und Rolle.
+// Foto-Stimme: Porträtfoto füllt die Karte, unten läuft das Foto in die Flächenfarbe (sehr helle Farbtönung in Blau oder Himbeere) aus, darauf stehen Zitat, Name und Rolle.
 // Position und Zoom des Fotos über fx/fy (Prozent) und zoom einstellbar.
-interface Props { src: string; alt: string; quote: string; name: string; role: string; fx?: string; fy?: string; zoom?: number; shiftY?: string; }
-const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = '0%' } = Astro.props;
+interface Props { src: string; alt: string; quote: string; name: string; role: string; fx?: string; fy?: string; zoom?: number; shiftY?: string; tint?: 'blue' | 'raspberry'; }
+const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = '0%', tint = 'blue' } = Astro.props;
 ---
-<figure class="ds-voice" style={`--fx: ${fx}; --fy: ${fy}; --zoom: ${zoom}; --shift: ${shiftY}`}>
+<figure class={`ds-voice ds-voice--${tint}`} style={`--fx: ${fx}; --fy: ${fy}; --zoom: ${zoom}; --shift: ${shiftY}`}>
   <img src={src} alt={alt} loading="lazy" />
   <div class="ds-voice__scrim" aria-hidden="true"></div>
   <figcaption>
@@ -14,8 +14,10 @@ const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = 
 </figure>
 
 <style>
+  .ds-voice--blue { --tint: color-mix(in srgb, var(--color-blue) 14%, var(--color-surface)); }
+  .ds-voice--raspberry { --tint: color-mix(in srgb, var(--color-raspberry) 14%, var(--color-surface)); }
   .ds-voice {
-    position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-soft);
+    position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--tint);
     aspect-ratio: 4 / 5; display: flex; align-items: flex-end; box-shadow: var(--shadow-soft);
     transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
   }
@@ -27,7 +29,7 @@ const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = 
   /* Verlauf zum Grau: oben Foto, unten volle Flächenfarbe, damit der Text ruhig steht und 4,5 : 1 behält */
   .ds-voice__scrim {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, var(--color-soft) 0%, var(--color-soft) 34%, color-mix(in srgb, var(--color-soft) 85%, transparent) 50%, color-mix(in srgb, var(--color-soft) 0%, transparent) 72%);
+    background: linear-gradient(to top, var(--tint) 0%, var(--tint) 34%, color-mix(in srgb, var(--tint) 85%, transparent) 50%, color-mix(in srgb, var(--tint) 0%, transparent) 72%);
   }
   figcaption { position: relative; padding: var(--space-5); display: grid; gap: var(--space-3); }
   blockquote { margin: 0; }
