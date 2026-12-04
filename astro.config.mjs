@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Versteckte Seiten: nicht in sitemap.xml, zusätzlich noindex im Layout.
 // Die Root-Weiterleitung "/" fliegt ebenfalls raus.
-const HIDDEN = /^\/$|\/(download|danke|thanks|start|404|tokentest)\/?$/;
+const HIDDEN = /^\/$|\/(download|danke|thanks|start|404|tokentest|bausteine)\/?$/;
 
 export default defineConfig({
   // Eigene Domain (gekauft 03.12.2026). Muss noch im Vercel-Projekt verbunden werden.

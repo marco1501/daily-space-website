@@ -221,3 +221,75 @@ Details: `referenzen.md`. Farben und Schriften stammen aus dem Markenhandbuch.
 - [ ] Verlauf als Fläche; als Schrift nur in der Wortmarke und höchstens einem Teil der Hero-Überschrift.
 - [ ] Handy-Ansicht bei 375 px zuerst geprüft, kein Querscrollen, Text ab 16 px.
 - [ ] Texte in Du-Form, keine Hype-Wörter, keine erfundenen Zahlen.
+
+## 8 Bausteine
+
+Stand: 04.12.2026. Aus diesen Bausteinen werden alle Seiten gebaut. Sie ergänzen Anhang A (Komponenten) und ändern keine Regel aus den Abschnitten 1 bis 7. Code: `src/components/`, Werte: `src/styles/tokens.css` (Abschnitt „Bausteine“), Raster-Klassen `.grid` / `.col` in `src/styles/base.css`. Stil-Board aller Bausteine: Seite `/de/bausteine` (`src/pages/de/bausteine.astro`, versteckt).
+
+**Referenz für die Bausteine:** Revolut Business (revolut.com/de-DE/business, nur Design-Sprache, ausgelesen am 04.12.2026). Wir nehmen: FAQ als Zeilen ohne Kartenrahmen mit großem Abstand, zwei Buttons nebeneinander (voll und leer) im Seitenkopf jeder Section, Link mit Pfeil am Kartenende, Produkt-Ansicht (später App-Screen) direkt in der Karte, einen Seitenkopf mit Logo links, Menü in der Mitte und CTA rechts. Wir lassen: Pillenform der Buttons (bei uns 12 px Radius), schwarzen Seitenton, zentrierten Hero, Foto-Hero als Vollbild. Xiaomi Watch 5 und apple.com gelten weiter wie in Abschnitt 7. Sap.com spielt für die Bausteine keine Rolle.
+
+### 8.1 Raster
+
+- Desktop (ab 1024 px): 12 Spalten, Abstand 24 px. Tablet (640 bis 1023 px): 8 Spalten, Abstand 16 px. Handy (unter 640 px): 4 Spalten, Abstand 16 px. Mobile first.
+- Maximale Breite 1152 px (`--container-max`), zentriert, Seitenrand 16 bis 32 px (`--gutter`). Darüber wächst nur der Hintergrund der Section, nie der Inhalt.
+- Im Code: `.grid` setzt die Spalten (`--cols` wechselt 4 / 8 / 12), `.col` mit `--span-m`, `--span-t`, `--span-d` legt die Breite je Breakpoint fest.
+
+### 8.2 Bausteine
+
+**Header mit Menü und CTA** (`Header.astro`)
+- Aussehen: weiße Leiste, 72 px hoch (Handy 64 px), Logo links, Links Home, Angebot, Über uns, Kontakt in Inter 400 Fast-Schwarz, rechts Sprachumschalter und kleiner Primärbutton „Download“ (Verlauf, 44 px hoch). Aktive Seite in Blau 500. Leiste bleibt oben stehen (`sticky`) mit `--shadow-soft`.
+- Hover: Link bekommt `#EEEEF0` als Fläche, Button hebt sich 2 px. Handy: Links hinter einem Burger-Menü (44 × 44 px), das unter der Leiste aufklappt, mit Esc schließbar; Sprachumschalter und Download-Button bleiben in der Leiste sichtbar.
+
+**Footer** (`Footer.astro`)
+- Aussehen: Fläche `#EEEEF0`, Logo mit Claim „Getrennt, wo nötig. Verbunden, wo hilfreich.“ in Zweittext, rechts Impressum und Datenschutz, darunter © Daily Space in Klein. Keine dunkle Fläche.
+- Hover: Link wird Blau (Unterstreichung bleibt). Handy: alles untereinander, jeder Link mindestens 44 px hoch.
+
+**Button primär und sekundär** (`Button.astro`, Anhang A gilt weiter)
+- Aussehen: Primär Markenverlauf mit weißer Schrift Inter 500, Sekundär weiße Fläche mit `--shadow-soft` und Fast-Schwarz; 48 px hoch, 12 px Radius, kein Rand. Auf Verlaufsflächen ist der Primärbutton weiß. Pro Section ein Primärbutton, der Sekundärbutton steht rechts daneben (z. B. „Free laden“ und „Angebot ansehen“).
+- Hover: 2 px nach oben und `--shadow-lift`, 250 ms; Fokusring 2 px Blau. Handy: auf dem Handy stehen die Buttons untereinander, Abstand 16 px, jeder mindestens 48 px hoch.
+
+**Karte** (`Card.astro`)
+- Aussehen: weiß mit `--shadow-soft` oder `#EEEEF0` ohne Schatten, 28 px Radius, Innenabstand 24 px (ab 640 px 32 px). Aufbau: Tag, Titel in Comfortaa H3, höchstens 40 Wörter in Zweittext, am Ende ein Link mit Pfeil in Blau 500. Space-Karten tragen ihre Farbe als Tag.
+- Hover: ganze Karte 2 px nach oben, `--shadow-lift`, Pfeil rückt 4 px nach rechts. Handy: eine Spalte, 16 px Abstand, Karte füllt die Breite.
+
+**Akkordeon** (`Accordion.astro`)
+- Aussehen: Zeilen ohne Kartenrahmen, nur eine feine Linie `#E6E6E6` dazwischen. Frage in Comfortaa 700 H3, rechts ein Plus in Blau, das beim Öffnen zum Minus wird; Antwort in Zweittext. Zeilenhöhe mindestens 72 px, ein Eintrag offen.
+- Hover: Zeile bekommt `#EEEEF0` als Fläche, 250 ms. Handy: volle Breite, Plus bleibt 44 px tippbar, Fragen dürfen auf zwei Zeilen umbrechen.
+
+**Testimonial** (`Testimonial.astro`)
+- Aussehen: weiße Karte, Zitat in Comfortaa 700 H3, darunter Name in Inter 500 und Rolle in Klein, kein Foto und keine Sterne. Solange es keine echte Stimme gibt, trägt der Baustein das Tag „Beispieltext“. Keine erfundenen Zitate auf der Live-Seite.
+- Hover: keiner, das Zitat ist kein Link. Handy: volle Breite, Innenabstand 24 px, Zitat bleibt höchstens vier Zeilen lang.
+
+**Formularfeld** (`FormField.astro`)
+- Aussehen: Label immer darüber in Inter 500, Feld weiß, 48 px hoch, 12 px Radius, 1 px Kante in `#5B5F66` (bewusste Ausnahme zur Regel „keine Ränder“, damit das Feld mit mindestens 3 : 1 erkennbar ist), Hinweis in Klein darunter. Fehler: Kante 2 px Himbeere, Ausrufezeichen-Icon und Text in Du-Form („Bitte gib eine gültige E-Mail-Adresse ein.“), nie nur Farbe.
+- Hover: leichter `--shadow-soft`, Fokus mit Blauring 2 px und `--shadow-lift`. Handy: volle Breite, Schrift mindestens 16 px (verhindert Zoom auf dem iPhone), Feld und Button untereinander.
+
+**Mini-Pop-up „Danke, gesendet“** (`Toast.astro`)
+- Aussehen: kleine weiße Karte (20 px Radius, `--shadow-lift`) mit rundem Häkchen im Markenverlauf, Text „Danke, gesendet.“ in Inter 500 und einem Schließen-Button. Keine dunkle Fläche. Erscheint 350 ms mit Einblenden und 16 px Weg, bleibt 5 Sekunden, `role="status"`.
+- Hover: Schließen-Button bekommt `#EEEEF0`. Handy: unten mittig mit 16 px Abstand zum Rand (über der festen Leiste), Desktop unten rechts; Tap-Fläche zum Schließen 44 × 44 px.
+
+### 8.3 Section-Typen
+
+Reihenfolge und Hintergründe wechseln (Abschnitt 5); jede Section hat eine Aussage und höchstens einen Primärbutton.
+
+**Text und Bild** (`SectionTextImage.astro`)
+- Aussehen: 12 Spalten, Text 5 und Bild 6 Spalten, Abstand eine Spalte; Überschrift H2, Text, ein Button. Position wechselt von Section zu Section (`reverse`). Bild mit 28 px Radius oder Platzhalter `.ph`.
+- Hover: Button wie oben. Handy: Text zuerst, Bild darunter, 32 px Abstand, Bild in voller Breite.
+
+**Drei Karten** (`SectionCards.astro`)
+- Aussehen: Titel und Einleitung oben, darunter drei Karten zu je 4 Spalten; für die Spaces-Section eine große (8) und zwei kleine (4). Fläche der Section weiß oder `#F6F6F7`, Karten im Gegenton.
+- Hover: Karten wie oben. Handy: eine Spalte; Tablet: erste Karte volle Breite, zwei weitere nebeneinander.
+
+**Zitat** (`SectionQuote.astro`)
+- Aussehen: ein Testimonial in 8 von 12 Spalten, linksbündig, Fläche `#EEEEF0`, viel Weißraum (72 bis 112 px oben und unten).
+- Hover: keiner. Handy: volle Breite, Weißraum 72 px.
+
+**CTA-Band** (`SectionCta.astro`)
+- Aussehen: volle Verlaufsfläche (135°), H2 in Weiß, ein Satz, ein weißer Button mit Fast-Schwarz. Letzte Section vor dem Footer, linksbündig, 8 von 12 Spalten.
+- Hover: Button hebt sich 2 px mit `--shadow-lift`. Handy: Button in voller Breite, Text linksbündig, Fokusring in Weiß.
+
+### 8.4 Was neu ist
+
+- Neue Tokens in `tokens.css`: `--cols`, `--grid-gap`, `--header-height`, `--tap-min`, `--field-height`, `--field-border`, `--color-error` (= Himbeere), `--accordion-pad`, `--toast-width`.
+- Bewusste Ausnahme: das Formularfeld hat eine sichtbare Kante (Abschnitt 4 verbietet Ränder um Buttons, Tags und Karten, nicht um Felder).
+- Offen: Glas-Effekt ist in keinem Baustein eingesetzt. Sticky-Header ist noch mit deckender Fläche gebaut, ohne Unschärfe.

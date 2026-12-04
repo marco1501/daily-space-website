@@ -1,0 +1,27 @@
+---
+// Section "Text und Bild": 12-Spalten-Raster, Text 5 + Bild 6 Spalten. Slots: Standard = Text, "media" = Bild.
+// Position wechselt von Section zu Section (reverse). Hintergrund wechselt (bg), nie zwei gleiche untereinander.
+interface Props { title: string; bg?: 'bg' | 'white' | 'soft'; reverse?: boolean; id?: string; }
+const { title, bg = 'bg', reverse = false, id } = Astro.props;
+---
+<section class={`section section--${bg}`} id={id}>
+  <div class="container grid ds-ti" data-reverse={reverse}>
+    <div class="col ds-ti__text" style="--span-d: 5; --span-t: 8">
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    <div class="col ds-ti__media" style="--span-d: 6; --span-t: 8">
+      <slot name="media" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-ti { align-items: center; row-gap: var(--space-6); }
+  .ds-ti__text :global(.btn) { margin-top: var(--space-3); }
+  @media (min-width: 64rem) {
+    .ds-ti__media { grid-column-end: -1; }
+    .ds-ti[data-reverse='true'] .ds-ti__text { order: 2; grid-column: 8 / span 5; }
+    .ds-ti[data-reverse='true'] .ds-ti__media { order: 1; grid-column: 1 / span 6; }
+  }
+</style>

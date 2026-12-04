@@ -1,0 +1,21 @@
+---
+// Button: Primär (Verlauf), Sekundär, auf Verlauf (weiß) oder Space-Farbe. Styles liegen in base.css (.btn).
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'second' | 'on-gradient' | 'privat' | 'arbeit' | 'studium';
+  small?: boolean;
+  type?: 'button' | 'submit';
+}
+const { href, variant = 'primary', small = false, type = 'button' } = Astro.props;
+const cls = ['btn', `btn--${variant}`, small && 'btn--small'].filter(Boolean).join(' ');
+---
+{href
+  ? <a class={cls} href={href}><slot /></a>
+  : <button class={cls} type={type}><slot /></button>}
+
+<style is:global>
+  .btn--privat { background: var(--color-space-privat); color: var(--color-on-space); }
+  .btn--arbeit { background: var(--color-space-arbeit); color: var(--color-on-space); }
+  .btn--studium { background: var(--color-space-studium); color: var(--color-on-space); }
+  .btn--on-gradient:hover, .btn--second:hover { color: var(--color-ink); }
+</style>

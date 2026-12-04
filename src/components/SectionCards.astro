@@ -1,0 +1,21 @@
+---
+// Section "drei Karten": Titel plus Karten im Slot. Desktop 4 + 4 + 4 Spalten, Tablet 8 / 4 + 4, Handy untereinander.
+// Karten dürfen unterschiedlich groß sein: Wrapper mit --span-d (z. B. 8 und 4) setzen.
+interface Props { title: string; intro?: string; bg?: 'bg' | 'white' | 'soft'; id?: string; }
+const { title, intro, bg = 'white', id } = Astro.props;
+---
+<section class={`section section--${bg}`} id={id}>
+  <div class="container">
+    <h2>{title}</h2>
+    {intro && <p>{intro}</p>}
+    <div class="grid ds-cards"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .ds-cards { margin-top: var(--space-6); }
+  /* Standard: Kinder des Slots nehmen 4 von 12 Spalten */
+  .ds-cards > :global(*) { grid-column: span var(--span-m, 4); }
+  @media (min-width: 40rem) { .ds-cards > :global(*) { grid-column: span var(--span-t, 4); } }
+  @media (min-width: 64rem) { .ds-cards > :global(*) { grid-column: span var(--span-d, 4); } }
+</style>

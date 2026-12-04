@@ -1,0 +1,48 @@
+---
+// Mini-Pop-up "Danke, gesendet". Weiße Fläche mit Schatten (keine dunkle Vollfläche), Häkchen im Markenverlauf.
+// Anzeigen: Element mit data-toast="open" versehen (z. B. nach erfolgreichem Absenden). Schließt nach 5 s oder per Button.
+interface Props { message?: string; closeLabel?: string; open?: boolean; }
+const { message = 'Danke, gesendet.', closeLabel = 'Schließen', open = false } = Astro.props;
+---
+<div class="ds-toast" role="status" aria-live="polite" data-toast={open ? 'open' : 'closed'}>
+  <span class="ds-toast__icon" aria-hidden="true">✓</span>
+  <span class="ds-toast__text">{message}</span>
+  <button class="ds-toast__close" type="button" aria-label={closeLabel}>×</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ds-toast').forEach((toast) => {
+    const close = () => toast.setAttribute('data-toast', 'closed');
+    toast.querySelector('.ds-toast__close')?.addEventListener('click', close);
+    new MutationObserver(() => {
+      if (toast.getAttribute('data-toast') === 'open') setTimeout(close, 5000);
+    }).observe(toast, { attributes: true, attributeFilter: ['data-toast'] });
+  });
+</script>
+
+<style>
+  .ds-toast {
+    position: fixed; z-index: 30; left: var(--space-4); right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: var(--space-3);
+    max-width: var(--toast-width); margin-inline: auto;
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-lift);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity var(--duration-base) var(--ease-soft), transform var(--duration-base) var(--ease-soft);
+  }
+  .ds-toast[data-toast='open'] { opacity: 1; transform: none; pointer-events: auto; }
+  .ds-toast__icon {
+    flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    background: var(--gradient-brand); color: #fff; font-weight: var(--weight-strong);
+  }
+  .ds-toast__text { flex: 1; font-weight: var(--weight-strong); }
+  .ds-toast__close {
+    flex: none; width: var(--tap-min); height: var(--tap-min); border: 0; border-radius: var(--radius-sm);
+    background: transparent; font-size: 1.5rem; line-height: 1; color: var(--color-ink); cursor: pointer;
+  }
+  .ds-toast__close:hover { background: var(--color-soft); }
+  /* Desktop: unten rechts statt mittig */
+  @media (min-width: 64rem) { .ds-toast { left: auto; right: var(--space-6); bottom: var(--space-6); margin: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ds-toast { transition: none; transform: none; } }
+</style>

@@ -1,0 +1,102 @@
+---
+// Header: Logo, Menü, Sprachumschalter, Download-Button. Handy: Links im Burger-Menü, Button und Sprache bleiben sichtbar.
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+interface Link { label: string; href: string; }
+interface Props {
+  links: Link[];
+  homeHref: string;
+  ctaLabel: string;
+  ctaHref: string;
+  langHref: string; // Adresse der anderen Sprache
+  langLabel: string; // "EN" oder "DE"
+  current?: string; // href der aktuellen Seite
+  menuLabel?: string;
+}
+const { links, homeHref, ctaLabel, ctaHref, langHref, langLabel, current, menuLabel = 'Menü' } = Astro.props;
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <Logo href={homeHref} size="1.25rem" />
+    <nav class="site-header__nav" id="hauptmenue" aria-label="Hauptmenü" data-open="false">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__lang" href={langHref} lang={langLabel.toLowerCase()}>{langLabel}</a>
+      <Button href={ctaHref} small>{ctaLabel}</Button>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="hauptmenue" aria-label={menuLabel}>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>('.site-header__burger');
+  const nav = document.querySelector<HTMLElement>('#hauptmenue');
+  burger?.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    nav?.setAttribute('data-open', String(open));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && burger?.getAttribute('aria-expanded') === 'true') {
+      burger.setAttribute('aria-expanded', 'false');
+      nav?.setAttribute('data-open', 'false');
+      burger.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--color-surface); box-shadow: var(--shadow-soft); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--space-2); min-height: var(--header-height); }
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+  .site-header__actions :global(.btn) { padding: 0 var(--space-3); }
+  @media (min-width: 40rem) { .site-header__actions { gap: var(--space-3); } .site-header__actions :global(.btn) { padding: 0 var(--space-4); } }
+  .site-header__lang {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: var(--tap-min); min-height: var(--tap-min);
+    color: var(--color-ink); font-weight: var(--weight-strong); text-decoration: none; border-radius: var(--radius-sm);
+  }
+  .site-header__lang:hover { background: var(--color-soft); }
+
+  .site-header__nav ul { display: flex; gap: var(--space-2); }
+  .site-header__nav a {
+    display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-3);
+    color: var(--color-ink); text-decoration: none; border-radius: var(--radius-sm);
+    transition: background var(--duration-fast) var(--ease-soft);
+  }
+  .site-header__nav a:hover { background: var(--color-soft); }
+  .site-header__nav a[aria-current='page'] { color: var(--color-blue); font-weight: var(--weight-strong); }
+
+  .site-header__burger {
+    display: none; width: var(--tap-min); height: var(--tap-min); padding: 0;
+    border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  .site-header__burger span { width: 22px; height: 2px; background: var(--color-ink); border-radius: 2px; transition: transform var(--duration-fast) var(--ease-soft), opacity var(--duration-fast) var(--ease-soft); }
+  .site-header__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .site-header__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .site-header__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Handy und Tablet: Links klappen unter der Leiste auf */
+  @media (max-width: 63.99rem) {
+    .site-header__burger { display: inline-flex; }
+    .site-header__nav {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--color-surface); box-shadow: var(--shadow-lift);
+      padding: var(--space-3) var(--gutter) var(--space-5); display: none;
+    }
+    .site-header__nav[data-open='true'] { display: block; }
+    .site-header__nav ul { flex-direction: column; gap: 0; }
+    .site-header__nav a { width: 100%; }
+  }
+  @media (min-width: 64rem) { .site-header__actions { margin-left: auto; } .site-header__nav { margin-left: var(--space-5); } }
+  @media (prefers-reduced-motion: reduce) { .site-header__burger span, .site-header__nav a { transition: none; } }
+</style>

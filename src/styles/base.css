@@ -116,6 +116,12 @@ a { color: var(--color-blue); }
 .card--soft { background: var(--color-soft); box-shadow: none; }
 .card--bg { background: var(--color-bg); box-shadow: none; }
 
+/* Raster: 4 / 8 / 12 Spalten (Spaltenzahl in tokens.css). Breite je Breakpoint über --span-m, --span-t, --span-d */
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--grid-gap); }
+.col { grid-column: span var(--span-m, 4); }
+@media (min-width: 40rem) { .col { grid-column: span var(--span-t, 8); } }
+@media (min-width: 64rem) { .col { grid-column: span var(--span-d, 12); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }

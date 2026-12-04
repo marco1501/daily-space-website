@@ -1,0 +1,99 @@
+---
+// Stil-Board der Bausteine (DESIGN.md Abschnitt 8). Versteckt: noindex, nicht in der Sitemap.
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import Accordion from '../../components/Accordion.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import FormField from '../../components/FormField.astro';
+import Toast from '../../components/Toast.astro';
+import SectionTextImage from '../../components/SectionTextImage.astro';
+import SectionCards from '../../components/SectionCards.astro';
+import SectionQuote from '../../components/SectionQuote.astro';
+import SectionCta from '../../components/SectionCta.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+const links = [
+  { label: 'Home', href: '/de/' },
+  { label: 'Angebot', href: '/de/angebot' },
+  { label: 'Über uns', href: '/de/ueber-uns' },
+  { label: 'Kontakt', href: '/de/kontakt' },
+];
+const faq = [
+  { question: 'Was kostet Daily Space?', answer: 'Beispieltext. Preise stehen noch nicht fest.' },
+  { question: 'Wo liegen meine Daten?', answer: 'Beispieltext. Der Speicherort ist noch offen.' },
+  { question: 'Gibt es eine Free-Version?', answer: 'Beispieltext. Free und Premium werden noch aufgeteilt.' },
+];
+---
+<Base title="Bausteine" lang="de" noindex>
+  <Header links={links} homeHref="/de/" ctaLabel="Download" ctaHref="/de/download" langHref="/en/" langLabel="EN" current="/de/" />
+
+  <main>
+    <section class="section section--bg">
+      <div class="container">
+        <span class="tag">Stil-Board · 04.12.2026</span>
+        <h1 class="hero-title" style="margin-top: var(--space-3)">Bausteine</h1>
+        <p>Alles, woraus die Seiten gebaut werden. Werte aus <code>tokens.css</code>, Regeln in DESIGN.md Abschnitt 8.</p>
+        <div class="btns" style="display:flex;flex-wrap:wrap;gap:var(--space-4)">
+          <Button>Free-Version laden</Button>
+          <Button variant="second">Angebot ansehen</Button>
+        </div>
+      </div>
+    </section>
+
+    <SectionCards title="Karten und Space-Farben" intro="Drei Karten im 12er-Raster: eine große und zwei kleine." bg="white">
+      <div style="--span-d: 8; --span-t: 8">
+        <Card title="Privat" tag="Space Privat" space="privat" href="#" linkLabel="Mehr zum Space">
+          <p>Familie, Haushalt, Hobbys. Alles an einem Ort, getrennt von der Arbeit.</p>
+        </Card>
+      </div>
+      <div style="--span-d: 4; --span-t: 8; display: grid; gap: var(--grid-gap)">
+        <Card title="Arbeit" tag="Space Arbeit" space="arbeit" tone="soft"><p>Projekte, Kunden, Zeiterfassung.</p></Card>
+        <Card title="Studium" tag="Space Studium" space="studium" tone="soft"><p>Kurse, Fristen, Notizen.</p></Card>
+      </div>
+    </SectionCards>
+
+    <SectionTextImage title="Text und Bild" bg="soft">
+      <p>Eine Aussage pro Section, ein Haupt-Handlungsschritt. Bild und Text wechseln die Seite.</p>
+      <Button>Free-Version laden</Button>
+      <figure slot="media" class="ph ph--white"><strong>Platzhalter</strong><span>App-Screen folgt</span></figure>
+    </SectionTextImage>
+
+    <SectionTextImage title="Gespiegelt" bg="bg" reverse>
+      <p>Auf dem Desktop steht das Bild links, auf dem Handy bleibt der Text zuerst.</p>
+      <figure slot="media" class="ph"><strong>Platzhalter</strong><span>Mockup folgt</span></figure>
+    </SectionTextImage>
+
+    <section class="section section--white">
+      <div class="container grid">
+        <div class="col" style="--span-d: 5; --span-t: 8">
+          <h2>Formular und Akkordeon</h2>
+          <FormField label="Name" name="name" required autocomplete="name" />
+          <div style="height:var(--space-4)"></div>
+          <FormField label="E-Mail" name="mail" type="email" required hint="Wir schreiben dir nur zur Warteliste." />
+          <div style="height:var(--space-4)"></div>
+          <FormField label="E-Mail (Fehlerfall)" name="mail2" type="email" error="Bitte gib eine gültige E-Mail-Adresse ein." />
+          <div style="height:var(--space-5)"></div>
+          <Button type="submit">Auf die Warteliste</Button>
+        </div>
+        <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
+          <Accordion items={faq} />
+        </div>
+      </div>
+    </section>
+
+    <SectionQuote quote="Beispieltext: Hier steht später eine echte Stimme aus der Warteliste." name="Name folgt" role="Rolle folgt" example />
+
+    <SectionCta title="Hol dir Ruhe in den Alltag." text="Free-Version laden, in zwei Minuten startklar." ctaLabel="Free-Version laden" ctaHref="/de/download" />
+  </main>
+
+  <Footer homeHref="/de/" claim="Getrennt, wo nötig. Verbunden, wo hilfreich." links={[{ label: 'Impressum', href: '/de/impressum' }, { label: 'Datenschutz', href: '/de/datenschutz' }]} />
+
+  <Toast open message="Danke, gesendet." />
+</Base>

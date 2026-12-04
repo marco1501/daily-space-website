@@ -81,6 +81,25 @@
   --duration-fast: 0.25s;
   --duration-base: 0.35s;
   --ease-soft: cubic-bezier(0.5, 0, 0, 0.75);
+
+  /* Bausteine (DESIGN.md Abschnitt 8) */
+  --cols: 4; /* Spalten: 4 Handy, 8 Tablet (ab 40rem), 12 Desktop (ab 64rem), siehe Media Queries unten */
+  --grid-gap: var(--space-4); /* 16 px Handy, 24 px ab 64rem */
+  --header-height: 4rem; /* 72 px ab 64rem */
+  --tap-min: 2.75rem; /* 44 px: kleinste Tap-Fläche */
+  --field-height: 3rem;
+  --field-border: var(--color-ink-muted); /* Ausnahme zur Regel "keine Ränder": Feldkante braucht 3:1 (hier 5,9:1) */
+  --color-error: var(--color-raspberry); /* 6,4:1 auf Weiß, immer mit Text und Icon */
+  --accordion-pad: var(--space-5);
+  --toast-width: 22rem;
+}
+
+@media (min-width: 40rem) {
+  :root { --cols: 8; }
+}
+
+@media (min-width: 64rem) {
+  :root { --cols: 12; --grid-gap: var(--space-5); --header-height: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

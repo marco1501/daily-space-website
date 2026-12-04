@@ -1,0 +1,38 @@
+---
+// Akkordeon: Zeilen ohne Kartenrahmen, mit feiner Trennlinie (Idee: Revolut FAQ). Natives <details>, ohne JavaScript.
+// name sorgt dafür, dass immer nur eine Zeile offen ist.
+interface Item { question: string; answer: string; }
+interface Props { items: Item[]; name?: string; }
+const { items, name = 'faq' } = Astro.props;
+---
+<div class="ds-accordion">
+  {items.map((it, i) => (
+    <details name={name} open={i === 0}>
+      <summary><span>{it.question}</span><span class="ds-accordion__icon" aria-hidden="true"></span></summary>
+      <p>{it.answer}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .ds-accordion details { border-bottom: 1px solid var(--color-line); }
+  .ds-accordion details:first-child { border-top: 1px solid var(--color-line); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    min-height: var(--tap-min); padding: var(--accordion-pad) var(--space-3);
+    font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-lg); line-height: var(--leading-tight);
+    cursor: pointer; list-style: none; border-radius: var(--radius-sm);
+    transition: background var(--duration-fast) var(--ease-soft);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--color-soft); }
+  .ds-accordion__icon { position: relative; flex: none; width: 1.5rem; height: 1.5rem; }
+  .ds-accordion__icon::before, .ds-accordion__icon::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px;
+    background: var(--color-blue); border-radius: 2px; transition: transform var(--duration-fast) var(--ease-soft);
+  }
+  .ds-accordion__icon::after { transform: rotate(90deg); }
+  details[open] .ds-accordion__icon::after { transform: rotate(0deg); }
+  details p { margin: 0; padding: 0 var(--space-3) var(--accordion-pad); color: var(--color-ink-muted); }
+  @media (prefers-reduced-motion: reduce) { summary, .ds-accordion__icon::before, .ds-accordion__icon::after { transition: none; } }
+</style>

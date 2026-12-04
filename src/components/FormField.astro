@@ -1,0 +1,45 @@
+---
+// Formularfeld: Label immer sichtbar, Hinweis und Fehlertext in Du-Form. Feldkante in --field-border (3:1 Kontrast).
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea';
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  autocomplete?: string;
+}
+const { label, name, type = 'text', hint, error, required = false, autocomplete } = Astro.props;
+const id = `feld-${name}`;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+---
+<div class={`ds-field${error ? ' ds-field--error' : ''}`}>
+  <label for={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+  {type === 'textarea'
+    ? <textarea id={id} name={name} rows="4" required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy}></textarea>
+    : <input id={id} name={name} type={type} required={required} autocomplete={autocomplete} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} />}
+  {hint && <p class="ds-field__hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="ds-field__error" id={`${id}-error`}><span aria-hidden="true">!</span> {error}</p>}
+</div>
+
+<style>
+  .ds-field { display: flex; flex-direction: column; gap: var(--space-2); }
+  label { font-weight: var(--weight-strong); }
+  input, textarea {
+    width: 100%; min-height: var(--field-height); padding: var(--space-3) var(--space-4);
+    font: var(--weight-body) var(--text-base)/var(--leading-body) var(--font-body); color: var(--color-ink);
+    background: var(--color-surface); border: 1px solid var(--field-border); border-radius: var(--radius-sm);
+    transition: box-shadow var(--duration-fast) var(--ease-soft);
+  }
+  input:hover, textarea:hover { box-shadow: var(--shadow-soft); }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; box-shadow: var(--shadow-lift); }
+  .ds-field--error input, .ds-field--error textarea { border-color: var(--color-error); border-width: 2px; }
+  .ds-field__hint, .ds-field__error { margin: 0; font-size: var(--text-sm); }
+  .ds-field__hint { color: var(--color-ink-muted); }
+  .ds-field__error { color: var(--color-error); display: flex; gap: var(--space-2); align-items: baseline; }
+  .ds-field__error span {
+    flex: none; display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%;
+    background: var(--color-error); color: #fff; font-weight: var(--weight-strong); font-size: 0.75rem;
+  }
+  @media (prefers-reduced-motion: reduce) { input, textarea { transition: none; } }
+</style>

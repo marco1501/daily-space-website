@@ -1,0 +1,45 @@
+---
+// Karte: weiß oder grau, 28 px Radius. Optional Tag (neutral oder Space), Titel (H3), Text im Slot, Link mit Pfeil.
+interface Props {
+  title: string;
+  tag?: string;
+  space?: 'privat' | 'arbeit' | 'studium';
+  tone?: 'white' | 'soft';
+  href?: string;
+  linkLabel?: string;
+}
+const { title, tag, space, tone = 'white', href, linkLabel } = Astro.props;
+const tagClass = space ? `tag tag--${space}` : 'tag';
+---
+<article class={`ds-card ds-card--${tone}`}>
+  {tag && <span class={tagClass}>{tag}</span>}
+  <h3>{title}</h3>
+  <div class="ds-card__body"><slot /></div>
+  {href && linkLabel && <a class="ds-card__link" href={href}>{linkLabel} <span aria-hidden="true">→</span></a>}
+</article>
+
+<style>
+  .ds-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+    height: 100%; padding: var(--space-5); border-radius: var(--radius-lg);
+    transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
+  }
+  .ds-card--white { background: var(--color-surface); box-shadow: var(--shadow-soft); }
+  .ds-card--soft { background: var(--color-soft); box-shadow: none; }
+  .ds-card:hover { transform: translateY(-2px); }
+  .ds-card--white:hover { box-shadow: var(--shadow-lift); }
+  .ds-card h3 { margin: 0; }
+  .ds-card__body { color: var(--color-ink-muted); }
+  .ds-card__body :global(p) { margin: 0; }
+  .ds-card__link {
+    margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-2);
+    min-height: var(--tap-min); font-weight: var(--weight-strong); color: var(--color-blue);
+  }
+  .ds-card__link span { transition: transform var(--duration-fast) var(--ease-soft); }
+  .ds-card__link:hover span { transform: translateX(4px); }
+  @media (min-width: 40rem) { .ds-card { padding: var(--space-6); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-card, .ds-card__link span { transition: none; }
+    .ds-card:hover, .ds-card__link:hover span { transform: none; }
+  }
+</style>

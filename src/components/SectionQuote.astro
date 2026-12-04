@@ -1,0 +1,13 @@
+---
+// Section "Zitat": ein Zitat, linksbündig, 8 von 12 Spalten. Nur echte Zitate (siehe Testimonial).
+import Testimonial from './Testimonial.astro';
+interface Props { quote: string; name: string; role: string; example?: boolean; bg?: 'bg' | 'white' | 'soft'; id?: string; }
+const { quote, name, role, example = false, bg = 'soft', id } = Astro.props;
+---
+<section class={`section section--${bg}`} id={id}>
+  <div class="container grid">
+    <div class="col" style="--span-d: 8; --span-t: 8">
+      <Testimonial quote={quote} name={name} role={role} example={example} />
+    </div>
+  </div>
+</section>
