@@ -1,0 +1,39 @@
+---
+// Foto-Stimme: Porträtfoto füllt die Karte, unten läuft das Foto in die Flächenfarbe (Grau) aus, darauf stehen Zitat, Name und Rolle.
+// Position und Zoom des Fotos über fx/fy (Prozent) und zoom einstellbar.
+interface Props { src: string; alt: string; quote: string; name: string; role: string; fx?: string; fy?: string; zoom?: number; shiftY?: string; }
+const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = '0%' } = Astro.props;
+---
+<figure class="ds-voice" style={`--fx: ${fx}; --fy: ${fy}; --zoom: ${zoom}; --shift: ${shiftY}`}>
+  <img src={src} alt={alt} loading="lazy" />
+  <div class="ds-voice__scrim" aria-hidden="true"></div>
+  <figcaption>
+    <blockquote><p>{quote}</p></blockquote>
+    <p class="ds-voice__who"><strong>{name}</strong><span>{role}</span></p>
+  </figcaption>
+</figure>
+
+<style>
+  .ds-voice {
+    position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-soft);
+    aspect-ratio: 4 / 5; display: flex; align-items: flex-end; box-shadow: var(--shadow-soft);
+    transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
+  }
+  .ds-voice:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .ds-voice img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx) var(--fy);
+    transform: translateY(var(--shift)) scale(var(--zoom)); transform-origin: var(--fx) var(--fy);
+  }
+  /* Verlauf zum Grau: oben Foto, unten volle Flächenfarbe, damit der Text ruhig steht und 4,5 : 1 behält */
+  .ds-voice__scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--color-soft) 0%, var(--color-soft) 34%, color-mix(in srgb, var(--color-soft) 85%, transparent) 50%, color-mix(in srgb, var(--color-soft) 0%, transparent) 72%);
+  }
+  figcaption { position: relative; padding: var(--space-5); display: grid; gap: var(--space-3); }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-sm); font-size: var(--text-base); line-height: 1.45; }
+  .ds-voice__who { margin: 0; display: flex; flex-direction: column; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .ds-voice__who strong { color: var(--color-ink); font-size: var(--text-base); }
+  @media (min-width: 64rem) { .ds-voice { aspect-ratio: 3 / 4; } }
+  @media (prefers-reduced-motion: reduce) { .ds-voice { transition: none; } .ds-voice:hover { transform: none; } }
+</style>

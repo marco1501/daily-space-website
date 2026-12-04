@@ -1,0 +1,39 @@
+---
+// Hero Variante A: Markenverlauf als volle Fläche, Text links, App-Ansicht rechts daneben (ab 896 px), eine H1, ein Satz, ein Button.
+// Slot "media": App-Ansicht (AppMockup). Unterkante mit --radius-xl.
+interface Props { title: string; text: string; ctaLabel: string; ctaHref: string; }
+const { title, text, ctaLabel, ctaHref } = Astro.props;
+---
+<section class="ds-hero on-gradient" aria-labelledby="hero-titel">
+  <div class="container ds-hero__grid">
+    <div class="ds-hero__text">
+      <h1 id="hero-titel" class="hero-title">{title}</h1>
+      <p class="ds-hero__lead">{text}</p>
+      <a class="btn btn--on-gradient btn--brand-font" href={ctaHref}>{ctaLabel}</a>
+    </div>
+    <div class="ds-hero__media">
+      <slot name="media" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-hero {
+    background: var(--gradient-brand); color: #fff;
+    /* oben Platz für die transparente Kopfleiste, die über dem Hero liegt */
+    padding-block: calc(var(--header-height) + var(--space-6)) var(--space-8);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    overflow: hidden; /* der schräge Mockup darf die Fläche nicht überragen */
+  }
+  .ds-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .ds-hero h1 { color: #fff; font-size: var(--text-hero); max-width: 14ch; }
+  .ds-hero__lead { font-size: var(--text-lg); max-width: 32ch; margin-bottom: var(--space-5); }
+  .ds-hero__media { padding-bottom: var(--space-4); min-width: 0; }
+  /* Ab 896 px steht die App neben dem Text, nicht darunter */
+  @media (min-width: 56rem) {
+    .ds-hero { padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8); }
+    .ds-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
+    .ds-hero__media { margin-right: calc(var(--gutter) * -0.75); }
+  }
+  @media (min-width: 64rem) { .ds-hero { padding-block: calc(var(--header-height) + var(--space-8)) var(--space-9); } }
+</style>

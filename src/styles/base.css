@@ -29,15 +29,15 @@ h1, h2, h3 {
 }
 h1 { font-size: var(--text-2xl); }
 h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-lg); font-weight: var(--weight-heading-sm); }
 
 p { margin: 0 0 var(--space-4); max-width: 70ch; }
 strong { font-weight: var(--weight-strong); }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
-a { color: var(--color-blue); }
+a { color: var(--color-link); }
 
-:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
 .on-gradient :focus-visible { outline-color: #fff; }
 
 .skip {
@@ -71,14 +71,19 @@ a { color: var(--color-blue); }
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3rem; padding: 0 var(--space-5);
   border: 0; border-radius: var(--radius-sm);
-  font: var(--weight-strong) var(--text-base)/1.2 var(--font-body);
+  font: var(--weight-heading-sm) var(--text-base)/1.2 var(--font-heading);
   text-decoration: none; cursor: pointer; text-align: center;
-  transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft);
+  transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), background-color var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft);
 }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 .btn--primary { background: var(--gradient-brand); color: #fff; }
 .btn--small { min-height: 2.75rem; padding: 0 var(--space-4); }
-.btn--on-gradient { background: #fff; color: var(--color-ink); }
+.btn--on-gradient { background: #fff; color: var(--color-on-light); }
+/* Hover auf Verlaufsflächen: Himbeere mit weißer Schrift (6,4 : 1) */
+.btn.btn--on-gradient:hover, .btn.btn--primary:hover, .btn.btn--second:hover { background: var(--color-raspberry); color: #fff; }
+.btn--on-gradient { transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), background-color var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft); }
+/* Hero- und CTA-Button in Comfortaa */
+.btn--brand-font { font-family: var(--font-heading); font-weight: var(--weight-heading-sm); }
 .btn--second { background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-soft); }
 
 .tag {

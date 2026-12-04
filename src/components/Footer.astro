@@ -1,6 +1,7 @@
 ---
 // Footer: Logo, Claim, Impressum, Datenschutz. Hellgrau, damit die Seite nicht mit einer dunklen Fläche endet.
 import Logo from './Logo.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface Link { label: string; href: string; }
 interface Props {
@@ -17,7 +18,8 @@ const { homeHref, claim, links, copyright = '© Daily Space' } = Astro.props;
       <Logo href={homeHref} id="ds-logo-footer" />
       <p>{claim}</p>
     </div>
-    <nav aria-label="Rechtliches">
+    <div class="site-footer__social"><SocialLinks /></div>
+    <nav aria-label="Footer">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
@@ -28,17 +30,14 @@ const { homeHref, claim, links, copyright = '© Daily Space' } = Astro.props;
 
 <style>
   .site-footer { background: var(--color-soft); padding-block: var(--space-7); }
-  .site-footer__inner { display: grid; gap: var(--space-5); }
+  .site-footer__inner { display: grid; gap: var(--space-5); justify-items: center; text-align: center; }
+  .site-footer__brand { display: grid; justify-items: center; }
   .site-footer__brand p { margin: var(--space-2) 0 0; color: var(--color-ink-muted); }
-  .site-footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); }
   .site-footer a {
     display: inline-flex; align-items: center; min-height: var(--tap-min);
     color: var(--color-ink); text-underline-offset: 0.2em;
   }
-  .site-footer a:hover { color: var(--color-blue); }
+  .site-footer a:hover { color: var(--color-link); }
   .site-footer__copy { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
-  @media (min-width: 64rem) {
-    .site-footer__inner { grid-template-columns: 1fr auto; align-items: start; }
-    .site-footer__copy { grid-column: 1 / -1; }
-  }
 </style>

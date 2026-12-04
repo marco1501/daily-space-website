@@ -1,0 +1,149 @@
+---
+// App-Ansicht "Heute" als Illustration (HTML, kein Bild): Aufgaben, Monatskalender, Zeitplan (Gantt).
+// Keine echten Daten. Für Screenreader steht ein kurzer Beschreibungstext am Element.
+interface Props { label?: string; }
+const { label = 'App-Ansicht „Heute“ mit Aufgaben aus den Spaces Arbeit, Privat und Studium, einem Monatskalender und einem Zeitplan.' } = Astro.props;
+const tasks = [
+  { title: 'Angebot freigeben', space: 'arbeit', name: 'Arbeit' },
+  { title: 'Mail zum Projekt Relaunch', space: 'arbeit', name: 'Arbeit', mail: true },
+  { title: 'Elternabend vorbereiten', space: 'privat', name: 'Privat' },
+  { title: 'Lernplan: Kapitel 3', space: 'studium', name: 'Studium' },
+];
+// Dezember 2026 beginnt an einem Dienstag: ein leeres Feld vor dem 1.
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+const marks: Record<number, string> = { 2: 'arbeit', 8: 'privat', 11: 'studium', 15: 'arbeit', 18: 'privat', 22: 'studium' };
+const plan = [
+  { name: 'Konzept', from: 1, to: 6 },
+  { name: 'Design', from: 4, to: 9 },
+  { name: 'Umsetzung', from: 7, to: 13 },
+];
+---
+<figure class="mock" role="img" aria-label={label}>
+  <div class="mock__window" aria-hidden="true">
+    <div class="mock__bar"><i></i><i></i><i></i></div>
+    <div class="mock__body">
+      <aside class="mock__side">
+        <p class="mock__side-title">Spaces</p>
+        <ul>
+          <li class="is-active"><span class="dot dot--all"></span>Heute</li>
+          <li><span class="dot dot--privat"></span>Privat</li>
+          <li><span class="dot dot--arbeit"></span>Arbeit</li>
+          <li><span class="dot dot--studium"></span>Studium</li>
+        </ul>
+      </aside>
+      <div class="mock__main">
+        <div class="mock__top">
+          <section class="mock__panel">
+            <p class="mock__h">Heute</p>
+            <ul class="mock__tasks">
+              {tasks.map((t) => (
+                <li>
+                  <span class="check"></span>
+                  <span class="mock__task-title">
+                    {t.title}
+                    {t.mail && <small>Aus Mail erzeugt</small>}
+                  </span>
+                  <span class={`tag tag--${t.space}`}>{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section class="mock__panel mock__cal">
+            <p class="mock__h">Dezember</p>
+            <div class="cal">
+              {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d) => <span class="cal__wd">{d}</span>)}
+              <span></span>
+              {days.map((d) => (
+                <span class={`cal__d${d === 4 ? ' is-today' : ''}`}>
+                  {d}
+                  {marks[d] && <i class={`cal__mark dot--${marks[d]}`}></i>}
+                </span>
+              ))}
+            </div>
+          </section>
+        </div>
+        <section class="mock__panel mock__gantt">
+          <p class="mock__h">Projekt Relaunch</p>
+          <div class="gantt">
+            <span class="gantt__label"></span>
+            <div class="gantt__weeks"><span>KW 49</span><span>KW 50</span><span>KW 51</span><span>KW 52</span></div>
+            {plan.map((p) => (
+              <>
+                <span class="gantt__label">{p.name}</span>
+                <div class="gantt__row"><i style={`grid-column: ${p.from} / ${p.to}`}></i></div>
+              </>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .mock { margin: 0; perspective: 1800px; }
+  .mock__window {
+    background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-lg);
+    font-size: 0.8125rem; line-height: 1.35;
+    /* Schlagschatten: kleiner, harter Schatten nah am Fenster plus weicher, großer in der Tiefe */
+    box-shadow: -6px 10px 18px rgb(8 16 60 / 0.28), -28px 36px 70px rgb(8 16 60 / 0.35);
+    overflow: hidden;
+    transform: rotateY(-8deg) rotateX(3deg); transform-origin: 100% 50%;
+  }
+  .mock__bar { display: flex; gap: 6px; padding: var(--space-2) var(--space-3); background: var(--color-soft); }
+  .mock__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-line); }
+  .mock__body { display: grid; grid-template-columns: 1fr; }
+  .mock__side { display: none; padding: var(--space-3); background: var(--color-bg); }
+  .mock__side-title { margin: 0 0 var(--space-2); font-size: 0.75rem; color: var(--color-ink-muted); }
+  .mock__side ul { display: grid; gap: 2px; }
+  .mock__side li { display: flex; align-items: center; gap: var(--space-2); padding: 6px var(--space-2); border-radius: 8px; }
+  .mock__side li.is-active { background: var(--color-surface); font-weight: var(--weight-strong); box-shadow: var(--shadow-soft); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .dot--all { background: var(--gradient-brand); }
+  .dot--privat { background: var(--color-space-privat); }
+  .dot--arbeit { background: var(--color-space-arbeit); }
+  .dot--studium { background: var(--color-space-studium); }
+
+  .mock__main { display: grid; gap: var(--space-3); padding: var(--space-3); }
+  .mock__top { display: grid; gap: var(--space-3); }
+  .mock__panel { padding: var(--space-3); border-radius: 12px; background: var(--color-bg); min-width: 0; }
+  .mock__h { margin: 0 0 var(--space-2); font-family: var(--font-heading); font-weight: var(--weight-heading-sm); font-size: 1rem; line-height: var(--leading-tight); }
+
+  .mock__tasks { display: grid; gap: 6px; }
+  .mock__tasks li { display: flex; align-items: center; gap: var(--space-2); padding: 7px var(--space-2); border-radius: 8px; background: var(--color-surface); }
+  .check { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+  .mock__task-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .mock__task-title small { font-size: 0.6875rem; color: var(--color-ink-muted); }
+  .mock .tag { padding: 1px 8px; font-size: 0.6875rem; line-height: 1.6; }
+
+  /* Kalender: Handy ausgeblendet, damit es nicht überladen wirkt */
+  .mock__cal { display: none; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .cal__wd { font-size: 0.625rem; color: var(--color-ink-muted); padding-bottom: 2px; }
+  .cal__d { position: relative; padding: 4px 0; font-size: 0.6875rem; border-radius: 6px; }
+  .cal__d.is-today { background: var(--gradient-brand); color: #fff; font-weight: var(--weight-strong); }
+  .cal__mark { position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; }
+
+  /* Gantt */
+  .gantt { display: grid; grid-template-columns: 4.5rem 1fr; gap: 6px var(--space-2); align-items: center; }
+  .gantt__label { font-size: 0.6875rem; color: var(--color-ink-muted); }
+  .gantt__weeks { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 0.625rem; color: var(--color-ink-muted); }
+  .gantt__row {
+    display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; height: 14px;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--color-line) calc(25% - 1px) 25%);
+  }
+  .gantt__row i { height: 10px; border-radius: var(--radius-pill); background: var(--gradient-brand); }
+
+  @media (min-width: 40rem) {
+    .mock__body { grid-template-columns: 8.5rem 1fr; }
+    .mock__side { display: block; padding: var(--space-4) var(--space-3); }
+    .mock__main { padding: var(--space-4); }
+    .mock__top { grid-template-columns: 1.15fr 1fr; }
+    .mock__cal { display: block; }
+    .mock__window { transform: rotateY(-12deg) rotateX(4deg); }
+  }
+  @media (min-width: 64rem) {
+    .mock__window { transform: rotateY(-16deg) rotateX(5deg) rotateZ(0.5deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mock__window { transform: none; } }
+</style>

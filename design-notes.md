@@ -36,6 +36,17 @@ Quelle der Werte: im Browser geladen und per Computed Styles gemessen (Kennzeich
 
 `public/images/hero-laptop.jpg`: Foto von Corinne Kutz auf Unsplash (https://unsplash.com/de/fotos/person-die-einen-laptop-neben-aloe-vera-benutzt-tMI2_-r5Nfo), Unsplash-Lizenz (kostenlos, Namensnennung nicht verpflichtend, aber erwünscht). Draufsicht, aufgeräumter Tisch, Hände beim Tun, helles Licht, passt zur Bildwelt aus dem Brand-Board. Platzhalter: zeigt keine Software auf dem Bildschirm; später durch ein Foto mit echtem App-Screen oder ein Mockup ersetzen.
 
+## Fotos der Beispielstimmen (04.12.2026)
+
+Beide Fotos stehen unter der Unsplash-Lizenz. Die Personen auf den Fotos sind keine Kund:innen von Daily Space; Namen, Rollen und Zitate in den Karten „Das kann Daily Space“ sind erfunden (Beispielstimmen). Die Unsplash-Lizenz erlaubt keine Darstellung, die eine Empfehlung durch die abgebildete Person nahelegt. Vor einem echten Launch ersetzen durch echte Stimmen mit schriftlicher Freigabe, oder die Karten ausblenden.
+
+| Datei | Fotograf:in | Quelle |
+|---|---|---|
+| `public/images/stimme-frau.jpg` | LinkedIn Sales Solutions | https://unsplash.com/photos/wS73LE0GnKs |
+| `public/images/stimme-mann.jpg` | Brooke Cagle | https://unsplash.com/photos/LCcFI_26diA |
+
+Social-Icons im Footer: Pfade aus simple-icons (CC0), Marken gehören den jeweiligen Anbietern. Die Links zeigen noch auf `#`, bis es Profile gibt (`SocialLinks.astro`, Prop `urls`).
+
 ## Beispielfotos Homepage (03.12.2026)
 
 Alle Fotos stehen unter der Unsplash-Lizenz (kostenlos, Namensnennung nicht verpflichtend). Es sind Beispielbilder, sie werden später durch eigene Fotos und Mockups ersetzt. Die Lizenzangabe stammt von der jeweiligen Fotoseite.

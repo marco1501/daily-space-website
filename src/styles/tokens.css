@@ -27,17 +27,21 @@
   --color-soft: #eeeef0; /* abgeleitet: weiches Grau, Sections, Karten, Tags, Platzhalter */
   --color-ink-muted: #5b5f66; /* abgeleitet: Zweittext, Kontrast auf #f6f6f7 ca. 5,9:1 */
   --color-line: #e6e6e6; /* abgeleitet: dünne Kontur, nur wo nötig */
+  --color-link: var(--color-blue); /* Links, Fokus, Akzent in Schrift; im Dark Mode heller */
+  --color-on-light: #16181c; /* feste dunkle Schrift auf weißen Buttons (bleibt auch im Dark Mode dunkel) */
 
   /* Schriften */
   --font-heading: "Comfortaa", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  --weight-heading: 700;
-  --weight-body: 400;
-  --weight-strong: 500;
+  --weight-heading: 300; /* Comfortaa Light: H1, H2 */
+  --weight-heading-sm: 400; /* Comfortaa Regular: H3 und kleine Überschriften, damit sie bei 18 px tragen */
+  --weight-body: 300; /* Inter Light: Fließtext */
+  --weight-strong: 400; /* Inter Regular: Buttons, Betonung */
+  --weight-logo: 700; /* Wortmarke bleibt Comfortaa Bold (Markenhandbuch) */
 
-  /* Hero-Überschrift: Comfortaa gibt es nur bis 700, die Kontur macht sie kräftiger */
-  --hero-stroke: 0.03em;
+  /* Hero-Überschrift: bei der dünnen Schrift keine Kontur mehr */
+  --hero-stroke: 0em;
 
   /* Wortmarke "DAILY.SPACE" (immer Versalien) */
   --logo-tracking: 0.1em;
@@ -48,6 +52,7 @@
   --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
   --text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
   --text-2xl: clamp(2.25rem, 1.6rem + 3.2vw, 4.25rem);
+  --text-hero: clamp(2rem, 1.3rem + 2.4vw, 3.5rem); /* Hero-H1 neben dem App-Bild: 32 px Handy, 56 px Maximum */
 
   --leading-tight: 1.15;
   --leading-body: 1.6;
@@ -92,6 +97,21 @@
   --color-error: var(--color-raspberry); /* 6,4:1 auf Weiß, immer mit Text und Icon */
   --accordion-pad: var(--space-5);
   --toast-width: 22rem;
+}
+
+/* Dark Mode: Fast-Schwarz als Fläche (Markenhandbuch), Verlauf der Schrift auf Dunkel. Schalter in der Kopfleiste, Wahl in localStorage "ds-theme". */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0f1013;
+  --color-surface: #1a1c21;
+  --color-soft: #23262c;
+  --color-ink: #f2f3f5;
+  --color-ink-muted: #a9aeb8; /* auf #0f1013 ca. 8,3:1, auf #1a1c21 ca. 7,3:1 */
+  --color-line: #30343b;
+  --color-link: #7da6ea; /* Links und Fokus: Blau aufgehellt, auf #1a1c21 ca. 7,0:1 */
+  --gradient-text: var(--gradient-text-dark);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 36px rgb(0 0 0 / 0.5);
 }
 
 @media (min-width: 40rem) {

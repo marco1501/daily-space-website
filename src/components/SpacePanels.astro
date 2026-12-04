@@ -1,0 +1,73 @@
+---
+// Space-Flächen: drei gleich große Flächen in den Space-Farben. Hover, Fokus oder Tippen lässt eine Fläche breiter
+// (Handy: höher) werden, die anderen werden schmaler. Text steht immer im Dokument und ist per Tastatur erreichbar.
+interface Item { space: 'privat' | 'arbeit' | 'studium'; name: string; hook: string; text: string; topics: string[]; }
+interface Props { items: Item[]; label?: string; }
+const { items, label = 'Spaces' } = Astro.props;
+---
+<div class="ds-panels" role="group" aria-label={label}>
+  {items.map((it) => (
+    <article class={`ds-panel ds-panel--${it.space}`} tabindex="0">
+      <div class="ds-panel__inner">
+        <h3>{it.name}</h3>
+        <p class="ds-panel__hook">{it.hook}</p>
+        <p class="ds-panel__text">{it.text}</p>
+        <ul class="ds-panel__topics">
+          {it.topics.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  // Auf Touchgeräten (kein Hover) öffnet Tippen eine Fläche; erneutes Tippen schließt sie wieder.
+  document.querySelectorAll<HTMLElement>('.ds-panels').forEach((box) => {
+    const panels = Array.from(box.querySelectorAll<HTMLElement>('.ds-panel'));
+    panels.forEach((p) => p.addEventListener('click', () => {
+      const open = p.classList.contains('is-open');
+      panels.forEach((q) => q.classList.remove('is-open'));
+      if (!open) p.classList.add('is-open');
+    }));
+  });
+</script>
+
+<style>
+  .ds-panels { display: flex; flex-direction: column; gap: var(--space-2); }
+  .ds-panel {
+    position: relative; overflow: hidden; color: var(--color-on-space); border-radius: var(--radius-lg);
+    height: 7.5rem; cursor: pointer; outline-offset: 3px;
+    transition: height var(--duration-base) var(--ease-soft), flex-grow var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft);
+  }
+  .ds-panel--privat { background: var(--color-space-privat); }
+  .ds-panel--arbeit { background: var(--color-space-arbeit); }
+  .ds-panel--studium { background: var(--color-space-studium); }
+  /* weiche Tiefe auf der Fläche, damit sie nicht flach wirkt */
+  .ds-panel::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.16)); pointer-events: none; }
+  .ds-panel__inner { position: relative; padding: var(--space-5); display: grid; gap: var(--space-3); align-content: start; }
+  .ds-panel h3 { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-heading); line-height: var(--leading-tight); }
+  .ds-panel__hook { margin: calc(var(--space-2) * -1) 0 0; font-size: var(--text-base); opacity: 0.9; }
+  .ds-panel__text, .ds-panel__topics { opacity: 0; transform: translateY(8px); transition: opacity var(--duration-base) var(--ease-soft), transform var(--duration-base) var(--ease-soft); }
+  .ds-panel__text { margin: 0; max-width: 28ch; }
+  .ds-panel__topics { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ds-panel__topics li { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.18); font-size: var(--text-sm); }
+  .ds-panel.is-open, .ds-panel:focus-visible { height: 21rem; box-shadow: var(--shadow-lift); }
+  .ds-panel.is-open :is(.ds-panel__text, .ds-panel__topics),
+  .ds-panel:focus-visible :is(.ds-panel__text, .ds-panel__topics) { opacity: 1; transform: none; transition-delay: 120ms; }
+
+  @media (min-width: 48rem) {
+    .ds-panels { flex-direction: row; height: 26rem; gap: var(--space-3); }
+    .ds-panel { height: auto; flex: 1 1 0; min-width: 0; }
+    /* Text bekommt feste Breite, damit er beim Ausfahren nicht umbricht */
+    .ds-panel__inner { width: 20rem; padding: var(--space-6); }
+    .ds-panel.is-open, .ds-panel:focus-visible { height: auto; flex-grow: 2.6; }
+  }
+  @media (min-width: 48rem) and (hover: hover) {
+    .ds-panels:hover .ds-panel { flex-grow: 1; }
+    .ds-panels:hover .ds-panel:hover { flex-grow: 2.6; box-shadow: var(--shadow-lift); }
+    .ds-panels:hover .ds-panel:hover :is(.ds-panel__text, .ds-panel__topics) { opacity: 1; transform: none; transition-delay: 120ms; }
+    .ds-panels:hover .ds-panel:not(:hover) :is(.ds-panel__text, .ds-panel__topics) { opacity: 0; transform: translateY(8px); transition-delay: 0s; }
+    .ds-panels:hover .ds-panel:not(:hover):focus-visible { flex-grow: 1; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-panel, .ds-panel__text, .ds-panel__topics { transition: none; } }
+</style>

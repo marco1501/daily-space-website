@@ -53,7 +53,7 @@ Werte mit **(abgeleitet)** sind Vorschläge und stehen nicht im Markenhandbuch. 
 | Kontur `#E6E6E6` auf `#F6F6F7` / Weiß | 1,2 / 1,3 : 1 | nur Deko, nie als einziges Erkennungsmerkmal |
 
 **Regeln**
-- Der Seitenton ist hell (Weiß und helles Grau). Dunkle Vollflächen in `#16181C` gibt es vorerst nicht.
+- Der Seitenton ist hell (Weiß und helles Grau). Seit 04.12.2026 gibt es zusätzlich einen **Dark Mode** (Schalter in der Kopfleiste, Wahl in `localStorage` unter `ds-theme`, Standard folgt der Systemeinstellung). Er kippt nur die neutralen Tokens (`:root[data-theme='dark']` in `tokens.css`): Seite `#0F1013`, Fläche `#1A1C21`, weiches Grau `#23262C`, Text `#F2F3F5`, Zweittext `#A9AEB8` (8,3 : 1 auf Seite), Linien `#30343B`, Links und Fokus `--color-link` `#7DA6EA` (7,0 : 1 auf Fläche). Space-Farben, Flächenverlauf und weiße Schrift darauf bleiben gleich; Textverlauf wird `--gradient-text-dark`. Weiße Buttons auf Verlauf behalten dunkle Schrift (`--color-on-light`).
 - Alle Verläufe laufen im Winkel von 135°. Der Flächenverlauf füllt Buttons, Hero und Abschluss. Der Textverlauf ist nur für „.SPACE“ in der Wortmarke und höchstens einen Teil einer Hero-Überschrift (z. B. „Und endlich Ruhe.“) erlaubt, nie für Fließtext. Der schmale Verlaufsbalken oben gilt nur für Social-Media-Posts, nicht für die Website.
 - Spaces haben feste Farben: Privat Blau, Arbeit Violett (Selbständigkeit gehört zu Arbeit), Studium Himbeere. Fläche in der Space-Farbe, Schrift darauf immer weiß.
 - Pro Motiv eine Space-Farbe. Ausnahme: die Spaces-Section, die die Trennung der Bereiche zeigt. Inhalte ohne Space-Bezug nutzen nur Verlauf, Weiß, Grau und Fast-Schwarz.
@@ -64,8 +64,13 @@ Werte mit **(abgeleitet)** sind Vorschläge und stehen nicht im Markenhandbuch. 
 
 | Rolle | Schrift | Gewicht | Token |
 |---|---|---|---|
-| Überschriften, Wortmarke | Comfortaa | 700 | `--font-heading` |
-| Text, Navigation, Buttons | Inter | 400 (Text), 500 (Buttons, Betonung) | `--font-body` |
+| Überschriften H1, H2 | Comfortaa | 300 (Light) | `--font-heading`, `--weight-heading` |
+| H3, Zitate, Akkordeon-Fragen | Comfortaa | 400 (Regular) | `--weight-heading-sm` |
+| Wortmarke | Comfortaa | 700 (unverändert, Markenhandbuch) | `--weight-logo` |
+| Text, Navigation | Inter | 300 (Light) | `--font-body`, `--weight-body` |
+| Buttons, Betonung | Inter | 400 (Regular) | `--weight-strong` |
+
+Seit 04.12.2026 filigraner: Überschriften und Text sind dünner als in Version 1.1 (vorher Comfortaa 700, Inter 400/500). Nur die Wortmarke bleibt bei Comfortaa 700.
 
 Beide lokal über `@fontsource`, kein Google-Fonts-Aufruf (Datenschutz). Fallback: `system-ui, sans-serif`.
 
@@ -79,7 +84,7 @@ Beide lokal über `@fontsource`, kein Google-Fonts-Aufruf (Datenschutz). Fallbac
 
 Die Größen laufen fließend (`clamp`, Werte aus `tokens.css` berechnet). Zeilenhöhe: Überschriften 1,15, Text 1,6. Zeilenlänge Fließtext 60 bis 70 Zeichen. Comfortaa-Überschriften maximal 8 Wörter und 2 Zeilen. Kein Blocksatz.
 
-**Hero-Überschrift:** Comfortaa gibt es höchstens in 700. Für mehr Kraft bekommt die H1 im Hero eine Kontur in Schriftfarbe: `-webkit-text-stroke: .03em currentColor` (Klasse `.hero-title`, Token `--hero-stroke`). Ein Teil im Textverlauf (`.text-gradient`) bekommt die Kontur `transparent`.
+**Hero-Überschrift:** Mit der dünnen Schrift (Comfortaa 300) gibt es keine Kontur mehr (`--hero-stroke: 0em`, Klasse `.hero-title` bleibt für spätere Änderungen). Vorher: Kontur `.03em` für mehr Kraft bei Comfortaa 700. Ein Teil im Textverlauf (`.text-gradient`) bleibt erlaubt.
 
 ## 4. Abstände und Raster
 
@@ -147,6 +152,7 @@ Regeln: Zwei Sections mit gleichem Hintergrund stehen nie direkt untereinander. 
   - **Glas-Effekt:** zugelassen, aber auf der Website noch nicht eingesetzt. Wo und wie stark (Transparenz, Unschärfe, Rand) wird beim Feinschliff festgelegt und hier eingetragen. Bis dahin gilt: Text darauf muss mindestens 4,5 : 1 Kontrast behalten, und die feste Leiste bleibt vorerst deckend.
 - Keine Emojis als Icons. Icons sind einheitliche Vektor-Icons, 24 px, eine Strichstärke.
 - Kein zentrierter Hero mit drei gleichen Karten darunter. Hero ist linksbündig, Karten haben unterschiedliche Größen und Inhalte.
+- **Keine drei Kacheln nebeneinander** (gilt überall, seit 04.12.2026: wirkt wie KI-Standard). Statt drei Karten: Slideshow, aufklappende Flächen, zwei große Karten oder eine Liste. Siehe 8.5.
 - Keine Floskeln und Hype-Wörter („revolutionär“, „nahtlos“, „alles-in-einem“, „next level“). Keine erfundenen Zahlen, Logos, Bewertungen.
 - Kein Blocksatz, keine langen zentrierten Textabsätze.
 
@@ -172,6 +178,8 @@ Details: `referenzen.md`. Farben und Schriften stammen aus dem Markenhandbuch.
 - 03.12.2026: Klein (14 px) nur für Tags und Bildunterschriften. Lesetext ist mindestens 16 px.
 - 03.12.2026 (Abgleich mit Markenhandbuch): Verlaufsbalken nur für Social Media, Verlauf im Logo bleibt; H1/H2 in Fast-Schwarz; Akzentbuttons mit dunkler Schrift, Primärbutton mit Verlauf und weißer Schrift.
 - 03.12.2026 · **Rebranding auf Daily Space:** neue Farben (Blau `#0D4390`, Violett `#623170`, Himbeere `#B61F50`, Fast-Schwarz `#16181C`), Verläufe 135°, Space-Farben Privat/Arbeit/Studium mit weißer Schrift, neutrale Grauflächen statt Lavendel, neues Logo (App-Icon Kalender + „DAILY.SPACE“, Wortmarke immer in Versalien). Textverlauf jetzt auch für einen Teil der Hero-Überschrift erlaubt, Hero-H1 mit Kontur.
+- 04.12.2026 · **Filigranere Schrift:** Comfortaa 300 (H3 und kleine Überschriften 400), Inter 300 (Buttons und Betonung 400), Hero-Kontur entfällt, Wortmarke bleibt Comfortaa 700. Hero: Variante A (Verlaufsfläche) mit App-Ansicht in Perspektive.
+- 04.12.2026 · **Hero überarbeitet:** App-Ansicht steht ab 896 px neben dem Text (nicht darunter), Hero-H1 kleiner (`--text-hero`, 32 bis 56 px), Überschrift „Alles an einem Ort, ohne Chaos.“, Unterzeile „Daily Space ist dein täglicher Begleiter. Im Alltag, bei der Arbeit und im Studium.“ Weiße Buttons auf Verlaufsflächen (Hero, CTA-Band) in Comfortaa 400, Hover Himbeere `#B61F50` mit weißer Schrift. App-Ansicht zeigt Aufgaben, Monatskalender und Zeitplan mit Schlagschatten.
 - Seitenhintergrund `#F6F6F7`, weiches Grau `#EEEEF0`, Zweittext `#5B5F66` und Kontur `#E6E6E6` sind abgeleitet und noch nicht im Markenhandbuch.
 
 **Version:** 1.1 · **Datum:** 03.12.2026
@@ -236,9 +244,9 @@ Stand: 04.12.2026. Aus diesen Bausteinen werden alle Seiten gebaut. Sie ergänze
 
 ### 8.2 Bausteine
 
-**Header mit Menü und CTA** (`Header.astro`)
-- Aussehen: weiße Leiste, 72 px hoch (Handy 64 px), Logo links, Links Home, Angebot, Über uns, Kontakt in Inter 400 Fast-Schwarz, rechts Sprachumschalter und kleiner Primärbutton „Download“ (Verlauf, 44 px hoch). Aktive Seite in Blau 500. Leiste bleibt oben stehen (`sticky`) mit `--shadow-soft`.
-- Hover: Link bekommt `#EEEEF0` als Fläche, Button hebt sich 2 px. Handy: Links hinter einem Burger-Menü (44 × 44 px), das unter der Leiste aufklappt, mit Esc schließbar; Sprachumschalter und Download-Button bleiben in der Leiste sichtbar.
+**Header mit Menü** (`Header.astro`; seit 04.12.2026 ohne Menüleiste, ohne CTA-Button und ohne Sprachumschalter)
+- Aussehen: Logo links, rechts ein kleiner Hell/Dunkel-Schalter (flaches 20-px-Icon, Mond oder Sonne, Strich 2 px) und daneben das Hamburger-Menü (24 px). Auf dem Hero liegt die Leiste transparent, Logo (Variante Weiß mit ausgestanzten Punkten) und Icons sind weiß. Nach 40 px Scrollen wird sie deckend (`--color-surface`, `--shadow-soft`) mit Farblogo und dunklen Icons. Höhe 72 px (Handy 64 px).
+- Hover: Icons bekommen eine leichte graue Fläche. Das Menü fährt als **Vollbild mit Glaseffekt** über die ganze Seite (Fläche `--color-surface` mit 72 % Deckkraft, Unschärfe 28 px, Sättigung 1,4; Einblenden 350 ms). Menüpunkte Home, Angebot, Über uns, Kontakt zentriert in Comfortaa 300, `--text-xl`, mindestens 64 px hoch (Desktop 80 px), sie kommen versetzt herein (60 ms Abstand). Hover und Tastaturfokus: nur die Schrift wird dicker (Comfortaa 700), ohne Fläche, Pfeil oder Verschiebung; die fette Breite ist reserviert, damit nichts springt. Die aktuelle Seite steht in Link-Blau. Schließt mit Esc, Klick auf eine freie Stelle, Klick auf einen Link oder erneutem Tippen auf das Icon; die Seite dahinter scrollt nicht. Logo und Icons bleiben darüber bedienbar (Farblogo, dunkle Icons). Warteliste-Button und DE/EN-Umschalter sind vorerst entfernt und kommen später wieder.
 
 **Footer** (`Footer.astro`)
 - Aussehen: Fläche `#EEEEF0`, Logo mit Claim „Getrennt, wo nötig. Verbunden, wo hilfreich.“ in Zweittext, rechts Impressum und Datenschutz, darunter © Daily Space in Klein. Keine dunkle Fläche.
@@ -276,7 +284,7 @@ Reihenfolge und Hintergründe wechseln (Abschnitt 5); jede Section hat eine Auss
 - Aussehen: 12 Spalten, Text 5 und Bild 6 Spalten, Abstand eine Spalte; Überschrift H2, Text, ein Button. Position wechselt von Section zu Section (`reverse`). Bild mit 28 px Radius oder Platzhalter `.ph`.
 - Hover: Button wie oben. Handy: Text zuerst, Bild darunter, 32 px Abstand, Bild in voller Breite.
 
-**Drei Karten** (`SectionCards.astro`)
+**Drei Karten** (`SectionCards.astro`, nicht mehr für drei Karten nebeneinander verwenden, nur für zwei Spalten oder 8 + 4; Ersatz siehe 8.5)
 - Aussehen: Titel und Einleitung oben, darunter drei Karten zu je 4 Spalten; für die Spaces-Section eine große (8) und zwei kleine (4). Fläche der Section weiß oder `#F6F6F7`, Karten im Gegenton.
 - Hover: Karten wie oben. Handy: eine Spalte; Tablet: erste Karte volle Breite, zwei weitere nebeneinander.
 
@@ -292,4 +300,22 @@ Reihenfolge und Hintergründe wechseln (Abschnitt 5); jede Section hat eine Auss
 
 - Neue Tokens in `tokens.css`: `--cols`, `--grid-gap`, `--header-height`, `--tap-min`, `--field-height`, `--field-border`, `--color-error` (= Himbeere), `--accordion-pad`, `--toast-width`.
 - Bewusste Ausnahme: das Formularfeld hat eine sichtbare Kante (Abschnitt 4 verbietet Ränder um Buttons, Tags und Karten, nicht um Felder).
-- Offen: Glas-Effekt ist in keinem Baustein eingesetzt. Sticky-Header ist noch mit deckender Fläche gebaut, ohne Unschärfe.
+- Glas-Effekt: seit 04.12.2026 im Vollbild-Menü des Headers (Werte siehe 8.2). Die Kopfleiste selbst bleibt beim Scrollen deckend. Andere Bausteine haben keinen Glas-Effekt.
+
+### 8.5 Statt drei Kacheln (neu am 04.12.2026)
+
+**Slideshow** (`Slideshow.astro`), z. B. „So geht’s“
+- Aussehen: bildfüllende Folien (Foto bis zum Rand, Lesbarkeits-Schleier in Seitenfarbe links bzw. unten, Tag „Schritt 1 von 3“, H3 und ein Satz), unter dem Bild Punkte (aktiver Punkt als Strich in Link-Blau) und rechts runde Knöpfe für Pause, Zurück, Weiter. Radius 28 px, `--shadow-soft`.
+- Verhalten: wechselt alle 7 s automatisch, stoppt bei Hover, Fokus, Pause-Knopf und bei „weniger Bewegung“ (dann gar nicht automatisch); Pfeiltasten, Punkte und Wischen am Handy steuern ebenfalls. Handy: Schleier von unten, Text unten im Bild, Tap-Flächen mindestens 44 px.
+
+**Space-Flächen** (`SpacePanels.astro`), z. B. „Was Daily Space anders macht“
+- Aussehen: drei gleich große Flächen in den Space-Farben (Privat Blau, Arbeit Violett, Studium Himbeere), weiße Schrift, Name in Comfortaa 300 groß. Beim Hover (Fokus per Tastatur) wird eine Fläche breiter (2,6 : 1), die anderen schmaler; Text und Themen-Pillen blenden ein.
+- Handy: untereinander, je 96 px hoch, Tippen öffnet eine Fläche auf 336 px, erneutes Tippen schließt sie.
+
+**Foto-Stimme** (`PhotoTestimonial.astro`), z. B. „Das kann Daily Space“
+- Aussehen: Porträtfoto füllt die Karte (Radius 28 px), unten läuft das Foto in die Flächenfarbe `--color-soft` (Grau) aus, darauf Zitat in Comfortaa 400, Name und Rolle. Zwei Karten nebeneinander, am Handy untereinander. Hover: 2 px anheben.
+- Bewusste Abweichung (Entscheidung 04.12.2026): Die Karten zeigen erfundene Beispielstimmen mit Stockfotos, obwohl „Nicht so“ erfundene Bewertungen und Stock-Gesichter ausschließt. Gilt nur, solange es keine echten Stimmen gibt; vor einem echten Launch ersetzen oder ausblenden (Irreführung, Bildrechte), siehe `design-notes.md`.
+
+**Social-Icons** (`SocialLinks.astro`, im Footer)
+- Aussehen: Facebook, Instagram, YouTube, Reddit, TikTok, Xing, LinkedIn als einfarbige 22-px-Icons in Fast-Schwarz, Tap-Fläche 44 × 44 px. Hover: Kreisfläche in Weiß, Icon Link-Blau, 2 px nach oben. Links zeigen bis zu echten Profilen auf `#`.
+

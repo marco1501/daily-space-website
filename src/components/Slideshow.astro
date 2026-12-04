@@ -1,0 +1,143 @@
+---
+// Slideshow: bildfüllende Folien, Pfeile, Punkte, Wischen, Pfeiltasten und automatischer Wechsel (alle 7 s).
+// Der automatische Wechsel stoppt bei Hover, Fokus, Pause-Knopf und bei "weniger Bewegung" im System.
+// Folien sind Kinder im Slot: <article class="ds-slide"> mit .ds-slide__img, .ds-slide__scrim, .ds-slide__text.
+interface Props { label: string; prevLabel?: string; nextLabel?: string; pauseLabel?: string; playLabel?: string; interval?: number; }
+const { label, prevLabel = 'Zurück', nextLabel = 'Weiter', pauseLabel = 'Automatischen Wechsel anhalten', playLabel = 'Automatischen Wechsel starten', interval = 7000 } = Astro.props;
+---
+<section class="ds-slideshow" aria-roledescription="Karussell" aria-label={label} data-interval={interval} data-pause-label={pauseLabel} data-play-label={playLabel}>
+  <div class="ds-slideshow__viewport">
+    <div class="ds-slideshow__track" aria-live="off"><slot /></div>
+  </div>
+  <div class="ds-slideshow__controls">
+    <div class="ds-slideshow__dots" role="group" aria-label="Folie wählen"></div>
+    <div class="ds-slideshow__buttons">
+      <button type="button" class="ds-slideshow__btn" data-action="toggle" aria-label={pauseLabel}>
+        <svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <svg class="i-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+      </button>
+      <button type="button" class="ds-slideshow__btn" data-action="prev" aria-label={prevLabel}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="ds-slideshow__btn" data-action="next" aria-label={nextLabel}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ds-slideshow').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.ds-slideshow__track')!;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const dotsBox = root.querySelector<HTMLElement>('.ds-slideshow__dots')!;
+    const toggleBtn = root.querySelector<HTMLButtonElement>('[data-action="toggle"]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const interval = Number(root.dataset.interval) || 7000;
+    let index = 0;
+    let timer: number | undefined;
+    let userPaused = reduce.matches; // wer weniger Bewegung will, bekommt keinen automatischen Wechsel
+    let hovering = false;
+
+    slides.forEach((s, i) => {
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', 'Folie');
+      s.setAttribute('aria-label', `${i + 1} von ${slides.length}`);
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'ds-slideshow__dot';
+      dot.setAttribute('aria-label', `Folie ${i + 1}`);
+      dot.addEventListener('click', () => go(i, true));
+      dotsBox.appendChild(dot);
+    });
+    const dots = Array.from(dotsBox.children) as HTMLElement[];
+
+    const render = () => {
+      track.style.transform = `translateX(${-index * 100}%)`;
+      slides.forEach((s, i) => { s.toggleAttribute('inert', i !== index); s.setAttribute('aria-hidden', String(i !== index)); });
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+    };
+    const go = (i: number, user = false) => {
+      index = (i + slides.length) % slides.length;
+      render();
+      if (user) restart();
+    };
+    const running = () => !userPaused && !hovering && !document.hidden;
+    const stop = () => { if (timer) window.clearInterval(timer); timer = undefined; };
+    const restart = () => { stop(); if (running()) timer = window.setInterval(() => go(index + 1), interval); };
+    const syncToggle = () => {
+      root.dataset.paused = String(userPaused);
+      toggleBtn.setAttribute('aria-label', userPaused ? root.dataset.playLabel! : root.dataset.pauseLabel!);
+      track.setAttribute('aria-live', userPaused || hovering ? 'polite' : 'off');
+    };
+
+    root.querySelector('[data-action="prev"]')!.addEventListener('click', () => go(index - 1, true));
+    root.querySelector('[data-action="next"]')!.addEventListener('click', () => go(index + 1, true));
+    toggleBtn.addEventListener('click', () => { userPaused = !userPaused; syncToggle(); restart(); });
+    root.addEventListener('pointerenter', () => { hovering = true; syncToggle(); restart(); });
+    root.addEventListener('pointerleave', () => { hovering = false; syncToggle(); restart(); });
+    root.addEventListener('focusin', () => { hovering = true; syncToggle(); restart(); });
+    root.addEventListener('focusout', () => { hovering = false; syncToggle(); restart(); });
+    document.addEventListener('visibilitychange', restart);
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { go(index - 1, true); }
+      if (e.key === 'ArrowRight') { go(index + 1, true); }
+    });
+
+    // Wischen auf Touchgeräten
+    let startX = 0;
+    track.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    track.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 48 && e.pointerType !== 'mouse') go(index + (dx < 0 ? 1 : -1), true);
+    });
+
+    syncToggle(); render(); restart();
+  });
+</script>
+
+<style>
+  .ds-slideshow { position: relative; }
+  .ds-slideshow__viewport { overflow: hidden; border-radius: var(--radius-lg); background: var(--color-soft); box-shadow: var(--shadow-soft); touch-action: pan-y; }
+  .ds-slideshow__track { display: flex; transition: transform 600ms var(--ease-soft); }
+  .ds-slideshow__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); }
+  .ds-slideshow__dots { display: flex; gap: var(--space-1); }
+  .ds-slideshow :global(.ds-slideshow__dot) { position: relative; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .ds-slideshow :global(.ds-slideshow__dot::before) {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 0.625rem; height: 0.625rem; margin: -0.3125rem 0 0 -0.3125rem;
+    border-radius: var(--radius-pill); background: var(--color-ink-muted); opacity: 0.45;
+    transition: width var(--duration-base) var(--ease-soft), margin var(--duration-base) var(--ease-soft), opacity var(--duration-fast) var(--ease-soft), background-color var(--duration-fast) var(--ease-soft);
+  }
+  .ds-slideshow :global(.ds-slideshow__dot[aria-current='true']::before) { width: 1.75rem; margin-left: -0.875rem; background: var(--color-link); opacity: 1; }
+  .ds-slideshow :global(.ds-slideshow__dot:hover::before) { opacity: 0.9; }
+  .ds-slideshow__buttons { display: flex; gap: var(--space-2); }
+  .ds-slideshow__btn {
+    display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); height: var(--tap-min);
+    border: 0; border-radius: 50%; background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-soft); cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft);
+  }
+  .ds-slideshow__btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); color: var(--color-link); }
+  .i-play { display: none; }
+  .ds-slideshow[data-paused='true'] .i-play { display: block; }
+  .ds-slideshow[data-paused='true'] .i-pause { display: none; }
+
+  /* Folien (Kinder im Slot) */
+  .ds-slideshow :global(.ds-slide) { position: relative; flex: 0 0 100%; min-height: 26rem; display: flex; align-items: flex-end; overflow: hidden; }
+  .ds-slideshow :global(.ds-slide__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Lesbarkeits-Schleier wie im Hero: Seitenfarbe von unten bzw. links, damit Text mindestens 4,5 : 1 behält */
+  .ds-slideshow :global(.ds-slide__scrim) {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 94%, transparent) 45%, color-mix(in srgb, var(--color-bg) 0%, transparent) 85%);
+  }
+  .ds-slideshow :global(.ds-slide__text) { position: relative; padding: var(--space-5); max-width: 36rem; }
+  .ds-slideshow :global(.ds-slide__text h3) { font-size: var(--text-xl); font-weight: var(--weight-heading); margin: var(--space-3) 0 var(--space-2); }
+  .ds-slideshow :global(.ds-slide__text p) { margin: 0; }
+  @media (min-width: 48rem) {
+    .ds-slideshow :global(.ds-slide) { min-height: 30rem; }
+    .ds-slideshow :global(.ds-slide__scrim) {
+      background: linear-gradient(to right, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 94%, transparent) 38%, color-mix(in srgb, var(--color-bg) 0%, transparent) 72%);
+    }
+    .ds-slideshow :global(.ds-slide__text) { padding: var(--space-8) var(--space-7); align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-slideshow__track, .ds-slideshow :global(.ds-slideshow__dot::before), .ds-slideshow__btn { transition: none; } .ds-slideshow__btn:hover { transform: none; } }
+</style>
