@@ -1,0 +1,26 @@
+{
+  "_hinweis": "Texte für die Sales-Page /start für alle drei Zielgruppen (Stand 04.12.2026, Brand-Check eingearbeitet: keine absoluten Versprechen, kein „Jetzt“-Druck). Die Seite selbst ist noch ein Gerüst und liest diese Datei noch nicht. Die Sätze je Zielgruppe stammen aus dem Markenhandbuch, der Studium-Satz ist ein Entwurf. „Kostenlos“ setzt voraus, dass die Free-Version bei 0 € bleibt (Preise noch vorläufig). Preis und Kundenstimme sind Platzhalter.",
+  "meta": {
+    "titel": "Kostenlose Organisations-App für Alltag, Arbeit und Studium",
+    "beschreibung": "Privat, Arbeit und Studium in einer App: getrennte Bereiche, ein gemeinsames Heute. Trag dich auf die Warteliste ein und starte kostenlos."
+  },
+  "hero": {
+    "titel": "Alltag, Arbeit und Studium. Ein Ort, drei Bereiche.",
+    "text": "Privat, Arbeit und Studium bekommen je einen eigenen Space und teilen ein gemeinsames „Heute“. Du siehst morgens, was ansteht, ohne alles zu vermischen."
+  },
+  "zielgruppen": [
+    { "space": "privat", "name": "Privat", "satz": "Familie, Haushalt, Job – ein Ort. Du weißt am Sonntagabend, was die Woche bringt." },
+    { "space": "arbeit", "name": "Arbeit", "satz": "Vier Kunden, ein Ort. Du weißt vor jedem Call, wo ihr stehengeblieben seid." },
+    { "space": "studium", "name": "Studium", "satz": "Skripte, Fristen, Nebenjob – ein Ort. Du weißt vor der Prüfungsphase, was zuerst dran ist." }
+  ],
+  "nutzen": [
+    { "titel": "Getrennte Bereiche.", "text": "Jeder Space hat seinen Platz, und du verlinkst nur, was zusammengehört." },
+    { "titel": "Ein gemeinsames Heute.", "text": "Ein Blick am Morgen zeigt dir, was über alle Bereiche hinweg ansteht." },
+    { "titel": "Mail wird zur Aufgabe.", "text": "Du hängst sie ans Projekt. Dort bleibt sie, nicht im Postfach." }
+  ],
+  "platzhalter": {
+    "preis": "[Preis und Umfang der Free-Version, noch offen]",
+    "kundenstimme": "[Kundenstimme, erst wenn echt vorhanden]"
+  },
+  "cta": { "label": "Auf die Warteliste", "href": "/de/download/" }
+}

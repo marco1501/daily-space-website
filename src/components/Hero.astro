@@ -20,9 +20,9 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
 </section>
 
 <script>
-  // Parallax nur am Desktop und nur ohne "weniger Bewegung": Scrollweg als CSS-Variable --py, die Ebenen bewegen sich verschieden schnell
+  // Parallax nur ohne "weniger Bewegung": Scrollweg als CSS-Variable --py. Am Desktop bewegen sich die Ebenen verschieden schnell, am Handy schiebt sich das Handy-Mockup leicht nach oben
   const hero = document.querySelector<HTMLElement>(".ds-hero");
-  const ok = window.matchMedia("(min-width: 56rem) and (prefers-reduced-motion: no-preference)");
+  const ok = window.matchMedia("(prefers-reduced-motion: no-preference)");
   if (hero) {
     let ticking = false;
     const update = () => {
@@ -45,25 +45,33 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
     overflow: hidden; /* der schräge Mockup darf die Fläche nicht überragen */
   }
   .ds-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; }
-  .ds-hero h1 { color: #fff; font-size: var(--text-hero); max-width: 14ch; }
+  .ds-hero h1 { color: #fff; font-size: var(--text-hero); max-width: 18ch; }
   .ds-hero__lead { font-size: var(--text-lg); max-width: 32ch; margin-bottom: var(--space-5); }
   .ds-hero__media { padding-bottom: var(--space-4); min-width: 0; }
-  /* Handy: Die App steckt stark durchscheinend halb hinter dem Text und schaut unten rechts herein */
+  /* Handy: Statt des Desktop-Fensters steht das Handy-Mockup stark durchscheinend hinter dem Text und schaut unten rechts herein; beim Scrollen schiebt es sich leicht nach oben */
+  .ds-hero { --py: 0; }
   @media (max-width: 55.9375rem) {
-    .ds-hero { position: relative; min-height: 120vh; min-height: 120svh; padding-bottom: var(--space-9); display: flex; align-items: flex-start; }
+    /* Text vertikal zentriert: Der Hero ist 120 % der Bildschirmhöhe hoch, die zusätzlichen 20 % kommen als Innenabstand unten dazu, damit der Text in der Mitte des ersten Bildschirms steht */
+    .ds-hero { position: relative; min-height: 120vh; min-height: 120svh; padding-bottom: calc(var(--space-9) + 20vh); padding-bottom: calc(var(--space-9) + 20svh); display: flex; align-items: center; }
     .ds-hero__grid { width: 100%; }
     .ds-hero__text { position: relative; z-index: 1; }
     .ds-hero__media {
-      position: absolute; z-index: 0; right: -14%; bottom: 2%; width: 100%; padding: 0;
-      opacity: 0.17; pointer-events: none;
+      /* Das Handy beginnt unter dem zentrierten Textblock (Mitte des ersten Bildschirms plus Platz für den halben Text) und ragt unten aus dem Hero heraus */
+      position: absolute; z-index: 0; right: 6%; top: calc(50vh + 12rem); top: calc(50svh + 12rem); width: min(74%, 18rem); padding: 0;
+      opacity: 0.2; pointer-events: none;
+      transform: translate3d(0, calc(var(--py) * -0.1px), 0); will-change: transform;
     }
-    .ds-hero__media :global(.mock) { perspective: 800px; }
-    .ds-hero__media :global(.mock__window) { transform: rotateY(-28deg) rotateX(16deg) rotateZ(-4deg); transform-origin: 50% 50%; }
+    .ds-hero__media :global(.mock) { display: none; }
+  }
+  /* Tablet (640 bis 895 px): Das Handy wird größer */
+  @media (min-width: 40rem) and (max-width: 55.9375rem) {
+    .ds-hero__media { right: 8%; width: min(54%, 26rem); }
   }
   .ds-hero__orb { display: none; }
   /* Ab 896 px steht die App neben dem Text, nicht darunter */
   @media (min-width: 56rem) {
-    .ds-hero { position: relative; --py: 0; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; }
+    .ds-hero__media :global(.phone) { display: none; }
+    .ds-hero { position: relative; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; }
     .ds-hero__grid { width: 100%; }
     /* Parallax: Text läuft hinterher und blendet aus, App und Lichtkreise ziehen mit eigener Geschwindigkeit */
     .ds-hero__text { position: relative; z-index: 2; transform: translate3d(0, calc(var(--py) * 0.3px), 0); opacity: calc(1 - var(--py) / 900); will-change: transform; }

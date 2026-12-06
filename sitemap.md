@@ -1,6 +1,6 @@
 # Sitemap · Daily Space
 
-**Website-Job:** Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+**Website-Job:** Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 **Hauptziel:** Download der Free-Version · **Folgeziel:** Premium (angeboten auf Angebot und Danke).
 

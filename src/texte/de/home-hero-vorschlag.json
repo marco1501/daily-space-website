@@ -1,0 +1,9 @@
+{
+  "_hinweis": "Vorschlag für den Home-Hero für alle drei Zielgruppen (Privat, Arbeit, Studium), Stand 04.12.2026. Noch nicht live: home.json enthält weiterhin den bisherigen Hero. Der Titel „… ohne Chaos.“ bleibt bewusst (Marco: In „Alles an einem Ort, ohne alles zu vermischen“ käme „alles“ zweimal vor). Zum Umschalten hero.text in home.json ersetzen und optional die Eyebrow ergänzen.",
+  "kernnutzen": "Daily Space bringt Alltag, Arbeit und Studium an einen Ort: getrennt in eigenen Bereichen, verbunden in einem gemeinsamen „Heute“.",
+  "eyebrow": "Organisations-App für Alltag, Arbeit und Studium",
+  "titel": "Alles an einem Ort, ohne Chaos.",
+  "text": "Daily Space bringt Alltag, Arbeit und Studium an einen Ort: getrennt in eigenen Bereichen, verbunden in einem gemeinsamen „Heute“.",
+  "cta": { "label": "Auf die Warteliste", "href": "/de/download/" },
+  "ctaZweit": { "label": "So funktioniert’s", "href": "#so-titel" }
+}

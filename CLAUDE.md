@@ -3,7 +3,7 @@
 Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo und Vercel-Projekt `daily-space-website`, live unter https://daily-space-website.vercel.app; Domain daily.space ist gekauft, noch nicht verbunden. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
 
 ## Website-Job
-Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 ## Feste Entscheidungen
 - Sitemap Variante B: Home, Angebot, Über uns, Kontakt · Footer: Impressum, Datenschutz · versteckt: Download, Danke, Landingpage (`/start`), 404. Diagramm: `public/sitemap.html` (online unter /sitemap.html).

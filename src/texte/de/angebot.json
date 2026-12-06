@@ -1,0 +1,68 @@
+{
+  "seiteTitel": "Aufgaben, Notizen und Projekte in einer App",
+  "kopf": {
+    "titel": "Aufgaben, Notizen und Projekte in einer App",
+    "text": "Fertig statt Baukasten: Daily Space bringt Struktur mit. Ein Projekt pro Kunde oder Vorhaben, getrennte Bereiche für Arbeit, Privates und Studium und ein ruhiges „Heute“. Du musst nichts bauen, bevor du anfangen kannst. Daily Space kommt als Desktop-App und als Web-App."
+  },
+  "funktionen": {
+    "titel": "Was Daily Space kann",
+    "karten": [
+      { "titel": "Projektakte", "text": "Alles, was zu einem Projekt gehört, liegt an einer Stelle: Notizen, Aufgaben und Mails. Du öffnest das Projekt, statt zu suchen." },
+      { "titel": "Mail zu Aufgabe", "text": "Hänge eine Mail an ein Projekt und mach daraus eine Aufgabe. Sie bleibt am Projekt, nicht im Postfach." },
+      { "titel": "Zeiterfassung", "text": "Erfasse Zeiten direkt am Projekt, ohne in ein weiteres Tool zu wechseln. [Platzhalter: Grenze in Free noch offen]" },
+      { "titel": "Spaces", "text": "Arbeit, Privates und Studium bleiben getrennt. Wenn es hilft, verknüpfst du, was zusammengehört." },
+      { "titel": "Heute", "text": "Eine Ansicht zeigt, was über alle Spaces hinweg ansteht. Ein Blick am Morgen zeigt es dir." },
+      { "titel": "Vorlagen", "text": "Du startest mit fertigen Vorlagen statt bei null. In Free sind es Basis-Vorlagen. [Platzhalter: Auswahl noch offen]" },
+      { "titel": "Outlook bleibt", "text": "Daily Space dockt an Outlook an, statt es zu ersetzen. In Free mit einem Mail-Konto, in Premium mit mehreren." },
+      { "titel": "Deine Daten gehören dir", "text": "Exportiere deine Daten als JSON, Markdown oder CSV. [Platzhalter: Speicherort der Daten noch offen]" }
+    ]
+  },
+  "spaces": {
+    "titel": "Drei Spaces für Studium, Familie und Projekte",
+    "karten": [
+      { "space": "privat", "tag": "Space Privat", "titel": "Familie und Haushalt organisieren", "text": "Familie, Haushalt, Umzug, Urlaub und Fristen an einem Ort, getrennt von der Arbeit und doch im selben „Heute“." },
+      { "space": "arbeit", "tag": "Space Arbeit", "titel": "Projekte und Kunden verwalten", "text": "Ein Projekt pro Kunde oder Vorhaben, mit Mails, Notizen, Aufgaben und Zeiten. Auch deine Selbständigkeit gehört hierher." },
+      { "space": "studium", "tag": "Space Studium", "titel": "Studium organisieren", "text": "Kurse, Fristen und Notizen für Prüfungsphase und Nebenjob, getrennt und trotzdem in einem „Heute“." }
+    ]
+  },
+  "mail": {
+    "titel": "E-Mails Projekten zuordnen",
+    "text": "Outlook kommuniziert, Daily Space ordnet. Du hängst eine Mail an das passende Projekt und machst daraus eine Aufgabe, wenn etwas zu tun ist. Die Mail bleibt am Projekt, und du findest sie vor dem nächsten Termin dort wieder. Outlook bleibt, wie es ist. In der Free-Version nutzt du ein Mail-Konto, in Premium mehrere.",
+    "bildAlt": "Hände auf der Tastatur eines Laptops, daneben ein Notizbuch"
+  },
+  "preise": {
+    "titel": "Daily Space Preise: Free und Premium",
+    "text": "Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr, jeweils inklusive Mehrwertsteuer. Preise und Umfang sind ein erster Stand. Wir ändern sie nicht heimlich: Was du heute siehst, steht hier, und was sich ändert, sagen wir dir.",
+    "tabelle": {
+      "beschriftung": "Free und Premium im Vergleich (vorläufiger Stand, Preise inklusive Mehrwertsteuer)",
+      "kopf": ["", "Free · 0 €", "Premium · 9 € im Monat oder 99 € im Jahr"],
+      "zeilen": [
+        ["Spaces", "ein bis zwei", "unbegrenzt"],
+        ["Projektakte", "ja", "ja"],
+        ["„Heute“-Ansicht", "ja", "ja"],
+        ["Zeiterfassung", "ja [Platzhalter: Grenze offen]", "ja"],
+        ["Export (JSON, Markdown, CSV)", "ja", "ja"],
+        ["Vorlagen", "Basis-Vorlagen [Platzhalter: Auswahl offen]", "alle Vorlagen"],
+        ["Outlook-Anbindung und Mail zu Aufgabe", "ein Mail-Konto", "mehrere Mail-Konten"]
+      ]
+    },
+    "hinweis": "Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann es soweit ist."
+  },
+  "vergleich": {
+    "titel": "Was uns von anderen unterscheidet",
+    "text": "[Platzhalter: Vergleich mit Outlook, Notion und Todoist folgt, sobald die Aussagen belegt sind]"
+  },
+  "faq": {
+    "titel": "Häufige Fragen zum Angebot",
+    "fragen": [
+      { "frage": "Was kostet Daily Space?", "antwort": "Die Free-Version kostet 0 €, Premium 9 € im Monat oder 99 € im Jahr, jeweils inklusive Mehrwertsteuer. Das ist ein erster Stand. Premium gibt es vorerst nicht zu kaufen." },
+      { "frage": "Was kann Daily Space?", "antwort": "Spaces mit Vorlagen, ein „Heute“ über alle Spaces, Anbindung an Outlook und Export als JSON, Markdown oder CSV. Dazu kommen Projektakte und Zeiterfassung. Daily Space kommt als Desktop-App und als Web-App." },
+      { "frage": "Kann ich E-Mails aus Outlook einem Projekt zuordnen?", "antwort": "Ja, Daily Space dockt an Outlook an, und „Mail zu Aufgabe“ ist auch in Free enthalten, begrenzt auf ein Mail-Konto. Du hängst die Mail ans Projekt und machst eine Aufgabe daraus." },
+      { "frage": "Noch ein Tool, das ich pflegen muss?", "antwort": "Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist. Wie viel Pflege es im Alltag braucht, wissen wir erst nach den ersten Tests. [Platzhalter: Erfahrungen aus den Tests]" }
+    ]
+  },
+  "abschluss": {
+    "titel": "Probier Daily Space aus",
+    "text": "Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist."
+  }
+}

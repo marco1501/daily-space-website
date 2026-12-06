@@ -10,15 +10,13 @@ Quellen: `sitemap.md`, `homepage.md`, `warteliste.md`, `crm/README.md`, `design-
 
 ## 1. Website-Job
 
-> Erklärt Selbständigen (Prio 1) und Privatleuten (Prio 2), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
+> Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
 
 | | |
 |---|---|
 | **Hauptziel** | Download der Free-Version. Solange die App nicht fertig ist: Eintrag auf die **Warteliste**. |
 | **Folgeziel** | Premium (vorläufig 9 € im Monat oder 99 € im Jahr). Vorerst nur als Info, kein Kauf. |
-| **Prio 1** | Solo-Selbständige mit mehreren Kunden. Persona Sarah (38, UX-Designerin) **[Annahme, nicht durch Interviews geprüft]** |
-| **Prio 2** | Privatleute mit Ordnungswunsch. Sie kommen über den Space „Privat“ dazu, nicht über einen eigenen Abschnitt. |
-| **Nebengruppe** | Studierende, nur im Angebot als Space erwähnt. |
+| **Zielgruppen (gleich wichtig, seit 04.12.2026)** | Drei Gruppen, je ein Space: **Arbeit** (Solo-Selbständige mit mehreren Kunden, Persona Sarah, 38, UX-Designerin), **Privat** (Privatleute mit Ordnungswunsch, Persona Markus, 44), **Studium** (Studierende, Persona Lea, 23). Alle Personas **[Annahme, nicht durch Interviews geprüft]** |
 | **Kernbotschaft** | Alles an einem Ort, ohne alles zu vermischen. |
 | **Claim** | Getrennt, wo nötig. Verbunden, wo hilfreich. |
 | **Leitprinzip** | UX geht vor. Design und Animation haben hohe Priorität, aber klare Navigation, Download-CTA immer sichtbar, `prefers-reduced-motion` respektieren. |
@@ -306,3 +304,46 @@ Nicht übernommen: Orange als Akzent, schwarze Abschnitte, Hardware-Fotografie. 
 - Persona Sarah, „zehn Minuten Suchzeit“ und die Einwände (Interviews)
 - Wettbewerber-Vergleich (Outlook, Notion, Todoist, Microsoft To Do)
 - Zahlungsbereitschaft bei 9 € im Monat
+
+---
+
+## Keyword-Map
+
+Stand: 06.12.2026. Details und Wettbewerbs-Gap: `keyword-map.md`, `seo-geo-wettbewerber.md`. **Kein Suchvolumen belegt** (nur Google-Suche, Suggest-Stichprobe und Wettbewerbs-Lesung von Notion, ClickUp, Todoist). Alle Begriffe sind **[Vorschlag]**, Antworten übernehmen den Stand aus diesem Brief (**[vorläufig]** bleibt vorläufig).
+
+**Chancen aus dem Gap (keiner der drei Wettbewerber besetzt sie):** Arbeit und Privatleben trennen · Solo-Selbständige mit mehreren Kunden · Familie und Haushalt · Studium organisieren · E-Mails Projekten zuordnen · Datenspeicherort verständlich erklärt **[offen]**.
+
+| Seite | Hauptkeyword | Long-Tails | Suchabsicht |
+|---|---|---|---|
+| Home | Organisations-App | Alltag und Arbeit organisieren App · Arbeit und Privatleben trennen App · App für Alltag, Arbeit und Studium · Selbständig mehrere Kunden organisieren | orientieren |
+| Angebot | Aufgaben, Notizen und Projekte in einer App | Studium organisieren App · Familie und Haushalt organisieren App · Projekte und Kunden verwalten App · E-Mails Projekten zuordnen · Daily Space Preise | vergleichen |
+| Über uns | Daily Space | Daily Space Gründer · Daily Space Erfahrungen · Wer steckt hinter Daily Space | vertrauen |
+| Kontakt | Daily Space Kontakt | Daily Space Support · Daily Space Feedback · Daily Space Kontaktformular | handeln |
+| Sales-Page `/start` | Notion Alternative kostenlos | Daily Space Warteliste · Organisations-App Free-Version · kostenlose App für Aufgaben und Notizen | kaufen |
+
+### GEO-Fragen (für FAQ und Antwort-Absätze)
+
+**Home**
+1. *Wie kann ich Arbeit und Privatleben in einer App trennen?* Daily Space gibt Arbeit, Privat und Studium je einen eigenen Space, ein gemeinsames „Heute“ zeigt trotzdem, was über alle Bereiche ansteht.
+2. *Gibt es eine App für Alltag, Arbeit und Studium zusammen?* Ja, Daily Space bündelt alle drei Bereiche an einem Ort, ohne sie zu vermischen.
+3. *Wie organisiere ich als Selbständige:r mehrere Kunden?* In Daily Space gibt es ein Projekt pro Kunde oder Vorhaben, getrennt von Privatem und verbunden durch ein gemeinsames „Heute“.
+
+**Angebot**
+1. *Was kostet Daily Space?* Die Free-Version kostet 0 €, Premium 9 € im Monat oder 99 € im Jahr **[vorläufig]**.
+2. *Was kann Daily Space?* Spaces mit Vorlagen, ein „Heute“ über alle Spaces, Anbindung an Outlook und Export der Daten als JSON, Markdown oder CSV, als Desktop-App und als Web-App.
+3. *Kann ich E-Mails aus Outlook einem Projekt zuordnen?* Daily Space dockt an Outlook an, statt es zu ersetzen, und die Funktion „Mail zu Aufgabe“ ist auch in Free enthalten, begrenzt auf ein Mail-Konto **[vorläufig]**.
+
+**Über uns**
+1. *Wer steckt hinter Daily Space?* Ein Gründer, den man direkt fragen kann **[Platzhalter, Name und Geschichte folgen]**.
+2. *Warum gibt es Daily Space?* Für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen **[Geschichte folgt]**.
+3. *Gibt es Erfahrungen mit Daily Space?* Noch nicht, die App ist nicht erschienen **[echte Stimmen später ergänzen, nichts erfinden]**.
+
+**Kontakt**
+1. *Wie erreiche ich Daily Space?* Über das Kontaktformular auf der Kontaktseite **[offen, Kanal nicht entschieden]**.
+2. *Wo gebe ich Feedback zu Daily Space?* Auf der Kontaktseite, der Gründer liest direkt mit **[offen]**.
+3. *Wo bekomme ich Support?* Über die Kontaktseite **[offen, kein eigener Support-Kanal festgelegt]**.
+
+**Sales-Page `/start`**
+1. *Gibt es eine kostenlose Alternative zu Notion für Alltag und Arbeit?* Daily Space bringt die Struktur mit (Spaces, Projektakte, „Heute“), und die Free-Version kostet 0 €.
+2. *Wie komme ich an die Free-Version?* Bis zum Release über die Warteliste, danach per Download **[vorläufig]**.
+3. *Was passiert mit meinen Daten?* Export jederzeit als JSON, Markdown oder CSV, der Speicherort ist noch nicht entschieden **[offen]**.

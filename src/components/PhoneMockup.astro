@@ -1,0 +1,91 @@
+---
+// Handy-Ansicht "Heute" als Illustration (HTML, kein Bild): Aufgaben aus allen Spaces, unten die Tab-Leiste mit den Spaces.
+// Gegenstück zu AppMockup (Desktop). Der Hero zeigt unter 896 px dieses Handy statt des Desktop-Fensters.
+// Keine echten Daten. Für Screenreader steht ein kurzer Beschreibungstext am Element.
+interface Props { label?: string; }
+const { label = 'Handy-Ansicht „Heute“ mit Aufgaben aus den Spaces Arbeit, Privat und Studium und einer Leiste zum Wechseln zwischen den Spaces.' } = Astro.props;
+const tasks = [
+  { title: 'Angebot freigeben', space: 'arbeit', name: 'Arbeit' },
+  { title: 'Mail zum Projekt Relaunch', space: 'arbeit', name: 'Arbeit', mail: true },
+  { title: 'Elternabend vorbereiten', space: 'privat', name: 'Privat' },
+  { title: 'Lernplan: Kapitel 3', space: 'studium', name: 'Studium' },
+];
+const tabs = [
+  { key: 'all', name: 'Heute', active: true },
+  { key: 'privat', name: 'Privat' },
+  { key: 'arbeit', name: 'Arbeit' },
+  { key: 'studium', name: 'Studium' },
+];
+---
+<figure class="phone" role="img" aria-label={label}>
+  <div class="phone__device" aria-hidden="true">
+    <span class="phone__island"></span>
+    <div class="phone__screen">
+      <header class="phone__head">
+        <p class="phone__date">Freitag, 4. Dezember</p>
+        <p class="phone__h">Heute</p>
+      </header>
+      <ul class="phone__tasks">
+        {tasks.map((t) => (
+          <li>
+            <span class="check"></span>
+            <span class="phone__task-title">
+              {t.title}
+              {t.mail && <small>Aus Mail erzeugt</small>}
+            </span>
+            <span class={`tag tag--${t.space}`}>{t.name}</span>
+          </li>
+        ))}
+      </ul>
+      <nav class="phone__tabs">
+        {tabs.map((t) => (
+          <span class={t.active ? 'is-active' : ''}><i class={`dot dot--${t.key}`}></i>{t.name}</span>
+        ))}
+      </nav>
+    </div>
+  </div>
+</figure>
+
+<style>
+  /* Gleiche Perspektive wie das Desktop-Fenster (AppMockup): schräg von links, Drehpunkt rechts.
+     Am schmalen Handy kräftiger (engere Perspektive, stärkere Drehung), damit die Schräge auch dort klar zu sehen ist */
+  .phone { margin: 0; perspective: 900px; }
+  .phone__device {
+    position: relative; width: 100%; aspect-ratio: 9 / 18.5;
+    padding: 0.5rem; border-radius: 2.4rem; background: var(--color-ink);
+    box-shadow: -6px 10px 18px rgb(8 16 60 / 0.28), -28px 36px 70px rgb(8 16 60 / 0.35);
+    transform: rotateY(-24deg) rotateX(10deg) rotateZ(-2deg); transform-origin: 100% 50%;
+  }
+  /* Tablet: Werte des Desktop-Fensters (ab 1024 px dort -16°/5°) */
+  @media (min-width: 40rem) { .phone { perspective: 1800px; } .phone__device { transform: rotateY(-16deg) rotateX(5deg) rotateZ(0.5deg); } }
+  @media (prefers-reduced-motion: reduce) { .phone__device { transform: none; } }
+  .phone__island { position: absolute; z-index: 1; top: 0.95rem; left: 50%; width: 28%; height: 0.7rem; margin-left: -14%; border-radius: var(--radius-pill); background: var(--color-ink); }
+  .phone__screen {
+    display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    padding: 2.6rem var(--space-3) 0; border-radius: 1.9rem;
+    background: var(--color-bg); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.35;
+  }
+  .phone__head { margin-bottom: var(--space-3); }
+  .phone__date { margin: 0; font-size: 0.6875rem; color: var(--color-ink-muted); }
+  .phone__h { margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-sm); font-size: 1.5rem; line-height: var(--leading-tight); }
+
+  .phone__tasks { display: grid; gap: 6px; align-content: start; flex: 1; min-height: 0; }
+  .phone__tasks li { display: flex; align-items: center; gap: var(--space-2); padding: 9px var(--space-2); border-radius: 10px; background: var(--color-surface); box-shadow: var(--shadow-soft); }
+  .check { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+  .phone__task-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .phone__task-title small { font-size: 0.6875rem; color: var(--color-ink-muted); }
+  .phone .tag { padding: 1px 8px; font-size: 0.6875rem; line-height: 1.6; }
+
+  .phone__tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: var(--space-2) calc(var(--space-3) * -1) 0;
+    padding: var(--space-2) var(--space-2) var(--space-3); background: var(--color-surface); border-top: 1px solid var(--color-line);
+    font-size: 0.625rem; color: var(--color-ink-muted); text-align: center;
+  }
+  .phone__tabs span { display: grid; justify-items: center; gap: 3px; }
+  .phone__tabs span.is-active { color: var(--color-ink); font-weight: var(--weight-strong); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot--all { background: var(--gradient-brand); }
+  .dot--privat { background: var(--color-space-privat); }
+  .dot--arbeit { background: var(--color-space-arbeit); }
+  .dot--studium { background: var(--color-space-studium); }
+</style>

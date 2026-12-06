@@ -1,6 +1,105 @@
 ---
+// Angebot /de/angebot/ · Texte in src/texte/de/angebot.json, Navigation und Footer aus home.json
 import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionCards from '../../components/SectionCards.astro';
+import SectionTextImage from '../../components/SectionTextImage.astro';
+import SectionCta from '../../components/SectionCta.astro';
+import Card from '../../components/Card.astro';
+import Accordion from '../../components/Accordion.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+import home from '../../texte/de/home.json';
+import t from '../../texte/de/angebot.json';
+
+const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 ---
-<Base title="Angebot" lang="de">
-  <h1>Angebot</h1>
+<Base title={t.seiteTitel} lang="de">
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+  <Header links={home.navigation} homeHref="/de/" current="/de/angebot/" />
+
+  <main id="inhalt">
+    <PageHead title={t.kopf.titel} text={t.kopf.text} />
+
+    <SectionCards title={t.funktionen.titel} bg="white">
+      {t.funktionen.karten.map((k) => (
+        <div style="--span-d: 6; --span-t: 4">
+          <Card title={k.titel} tone="soft"><p>{k.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <SectionCards title={t.spaces.titel} bg="soft">
+      {t.spaces.karten.map((k) => (
+        <div style="--span-d: 4; --span-t: 8">
+          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'}><p>{k.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <SectionTextImage title={t.mail.titel} bg="white">
+      <p>{t.mail.text}</p>
+      <img slot="media" class="photo" src="/images/haende-laptop.jpg" alt={t.mail.bildAlt} width="1400" height="933" loading="lazy" />
+    </SectionTextImage>
+
+    <section class="section section--bg" aria-labelledby="preise-titel">
+      <div class="container">
+        <h2 id="preise-titel">{t.preise.titel}</h2>
+        <p class="intro">{t.preise.text}</p>
+        <div class="table-wrap">
+          <table class="preise">
+            <caption>{t.preise.tabelle.beschriftung}</caption>
+            <thead>
+              <tr>{t.preise.tabelle.kopf.map((h, i) => <th scope="col">{i === 0 ? 'Funktion' : h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {t.preise.tabelle.zeilen.map((z) => (
+                <tr>
+                  <th scope="row">{z[0]}</th>
+                  <td>{z[1]}</td>
+                  <td>{z[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="intro">{t.preise.hinweis}</p>
+      </div>
+    </section>
+
+    <section class="section section--white" aria-labelledby="vergleich-titel">
+      <div class="container">
+        <h2 id="vergleich-titel">{t.vergleich.titel}</h2>
+        <p class="intro">{t.vergleich.text}</p>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="faq-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">{t.faq.titel}</h2></div>
+        <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>
+      </div>
+    </section>
+
+    <SectionCta title={t.abschluss.titel} text={t.abschluss.text} ctaLabel={home.cta.label} ctaHref={home.cta.href} />
+  </main>
+
+  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+  .intro { max-width: 60ch; margin-bottom: var(--space-6); }
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+  .table-wrap { overflow-x: auto; margin-bottom: var(--space-5); }
+  .preise { width: 100%; border-collapse: collapse; min-width: 36rem; }
+  .preise caption { text-align: left; padding-bottom: var(--space-3); color: var(--color-ink-muted); }
+  .preise th, .preise td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line, #E6E6E6); vertical-align: top; }
+  .preise thead th { font-family: var(--font-heading); }
+</style>

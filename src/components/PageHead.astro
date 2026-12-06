@@ -1,0 +1,18 @@
+---
+// Seitenkopf der Unterseiten (Angebot, Über uns, Kontakt): genau eine H1 und ein einleitender Absatz, kein CTA.
+interface Props { title: string; text: string; }
+const { title, text } = Astro.props;
+---
+<section class="section section--bg ds-pagehead">
+  <div class="container grid">
+    <div class="col" style="--span-d: 8; --span-t: 8">
+      <h1 class="hero-title">{title}</h1>
+      <p class="ds-pagehead__lead">{text}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ds-pagehead { padding-top: clamp(7rem, 5rem + 6vw, 10rem); }
+  .ds-pagehead__lead { font-size: var(--text-lg); max-width: 60ch; }
+</style>

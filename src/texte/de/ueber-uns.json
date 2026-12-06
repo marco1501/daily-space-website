@@ -1,0 +1,36 @@
+{
+  "seiteTitel": "Daily Space: Wer dahintersteckt",
+  "kopf": {
+    "titel": "Daily Space: Wer dahintersteckt",
+    "text": "Hinter Daily Space steht ein Gründer, den du direkt fragen kannst. [Platzhalter: Name und ein Satz zu dir]"
+  },
+  "warum": {
+    "titel": "Warum es Daily Space gibt",
+    "text": "Daily Space ist für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen: einen, an dem alles zusammenkommt, ohne zu verschwimmen. [Platzhalter: deine Geschichte, was dich dazu gebracht hat, Daily Space zu bauen]",
+    "bildAlt": "Marco, Gründer von Daily Space, lehnt mit verschränkten Armen an einer Betonwand"
+  },
+  "haltung": {
+    "titel": "Wofür wir stehen",
+    "karten": [
+      { "titel": "Ruhig", "text": "Daily Space soll Ruhe in den Alltag bringen, nicht noch eine Baustelle sein. Wir arbeiten ohne Countdowns und ohne Drängeln." },
+      { "titel": "Ehrlich", "text": "Wir sagen dir, was feststeht und was nicht. Preise und Umfang sind ein erster Stand, und wir ändern sie nicht heimlich." },
+      { "titel": "Ordentlich", "text": "Jeder Bereich hat seinen Platz, und deine Daten gehören dir: Du kannst sie als JSON, Markdown oder CSV exportieren." }
+    ]
+  },
+  "erfahrungen": {
+    "titel": "Erfahrungen mit Daily Space",
+    "text": "Es gibt noch keine Erfahrungen, denn die App ist nicht erschienen. Wir erfinden keine Stimmen. Sobald echte Rückmeldungen vorliegen, stehen sie hier. [Platzhalter: echte Stimmen aus den Interviews]"
+  },
+  "faq": {
+    "titel": "Fragen an den Gründer",
+    "fragen": [
+      { "frage": "Wer steckt hinter Daily Space?", "antwort": "Ein Gründer, den du direkt fragen kannst. [Platzhalter: Name und Hintergrund]" },
+      { "frage": "Warum gibt es Daily Space?", "antwort": "Für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen. [Platzhalter: Geschichte]" },
+      { "frage": "Gibt es Erfahrungen mit Daily Space?", "antwort": "Noch nicht, die App ist nicht erschienen. [Platzhalter: echte Stimmen, sobald vorhanden]" }
+    ]
+  },
+  "abschluss": {
+    "titel": "Sag uns, wofür du es brauchst",
+    "text": "Trag dich auf die Warteliste ein. In der ersten Mail fragen wir dich, wofür du Daily Space nutzen würdest. Deine Antwort hilft uns, es besser zu machen."
+  }
+}

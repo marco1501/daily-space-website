@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Hero from '../../components/Hero.astro';
 import AppMockup from '../../components/AppMockup.astro';
+import PhoneMockup from '../../components/PhoneMockup.astro';
 import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
 import Accordion from '../../components/Accordion.astro';
@@ -19,64 +20,52 @@ import '@fontsource/inter/500.css';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 
-const cta = 'Mich eintragen';
-const links = [
-  { label: 'Home', href: '/de/' },
-  { label: 'Angebot', href: '/de/angebot/' },
-  { label: 'Über uns', href: '/de/ueber-uns/' },
-  { label: 'Kontakt', href: '/de/kontakt/' },
+// Alle Texte stehen in src/texte/de/home.json (getrennt vom Layout). Hier nur Zuordnung auf die Props der Bausteine.
+import home from '../../texte/de/home.json';
+
+const cta = home.cta.label;
+const links = home.navigation;
+const faq = home.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
+const spaces = home.loesung.spaces.map((s) => ({ space: s.space as 'privat' | 'arbeit' | 'studium', name: s.name, hook: s.hook, text: s.text, topics: s.themen }));
+const steps = home.schritte.schritte.map((s) => ({ title: s.titel, text: s.text, img: s.bild }));
+const belege = home.belege.punkte;
+// Bildausschnitt und Tönung der Stimmen gehören zum Layout, die Texte kommen aus der Inhaltsdatei
+const stimmenLayout = [
+  { src: '/images/stimme-frau.jpg', fx: '60%', fy: '100%', zoom: 1.7, tint: 'blue' as const },
+  { src: '/images/stimme-mann.jpg', fx: '54%', fy: '30%', zoom: 1.25, shiftY: '-10%', tint: 'raspberry' as const },
 ];
-const faq = [
-  { question: 'Noch ein Tool, das ich pflegen muss?', answer: 'Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist.' },
-  { question: 'Warum nicht einfach Notion?', answer: 'Notion baust du dir erst selbst. Daily Space bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten.' },
-  { question: 'Bleibt Outlook?', answer: 'Ja. Daily Space dockt an Outlook an, statt es zu ersetzen.' },
-  { question: 'Was passiert mit meinen Daten?', answer: 'Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden, steht noch nicht fest.' },
-  { question: 'Was kostet es?', answer: 'Die Free-Version kostet 0 €. Premium kostet 9 € im Monat oder 99 € im Jahr. Die Preise sind ein erster Stand. Was in Free und Premium steckt, steht auf der Angebotsseite.' },
-];
-const spaces = [
-  { space: 'privat', name: 'Privat', hook: 'Dein Alltag, für sich.', text: 'Familie, Haushalt und Hobbys, getrennt von der Arbeit und doch im selben „Heute“.', topics: ['Familie', 'Haushalt', 'Hobbys'] },
-  { space: 'arbeit', name: 'Arbeit', hook: 'Projekte im Griff.', text: 'Projekte, Kunden und Zeiten an einem Ort. Auch deine Selbständigkeit gehört hierher.', topics: ['Projekte', 'Kunden', 'Zeiten'] },
-  { space: 'studium', name: 'Studium', hook: 'Fristen im Blick.', text: 'Kurse, Fristen und Notizen, damit nichts zwischen Vorlesung und Alltag verloren geht.', topics: ['Kurse', 'Fristen', 'Notizen'] },
-] as const;
-const steps = [
-  { title: 'Auf die Warteliste', text: 'Trag dich ein und bekomm Bescheid, sobald es losgeht.', img: '/images/hero-laptop.jpg' },
-  { title: 'Space wählen', text: 'Einen Space mit Vorlage wählen, zum Beispiel für Selbständigkeit oder Privates.', img: '/images/tablet-kalender.jpg' },
-  { title: 'Loslegen', text: 'Projekt anlegen, Mail anhängen, Aufgabe daraus erzeugen.', img: '/images/ein-ort-schreibtisch.jpg' },
-];
-const belege = [
-  'Projekt-Postfach: Mail anhängen, Aufgabe daraus erzeugen',
-  'Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces',
-  'Outlook-Anbindung',
-  'Export als JSON, Markdown und CSV',
-];
+const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s.bildAlt, quote: s.zitat, name: s.name, role: s.rolle }));
 ---
-<Base title="Home" lang="de">
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<Base title={home.seiteTitel} lang="de">
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={links} homeHref="/de/" current="/de/" overlay />
 
   <main id="inhalt">
     <!-- 1 · Hero: Was ist das, und ist es etwas für mich? -->
     <Hero
-      title="Alles an einem Ort, ohne Chaos."
-      text="Daily Space ist dein täglicher Begleiter. Im Alltag, bei der Arbeit und im Studium."
+      title={home.hero.titel}
+      text={home.hero.text}
       ctaLabel={cta}
-      ctaHref="/de/download/"
+      ctaHref={home.cta.href}
     >
-      <AppMockup slot="media" />
+      <Fragment slot="media">
+        <AppMockup />
+        <PhoneMockup />
+      </Fragment>
     </Hero>
 
     <!-- 2 · Problem: Kennst du das? -->
-    <SectionTextImage title="Wo war nochmal diese Mail?" bg="bg">
-      <p>Mails in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Und vor jedem Call suchst du zehn Minuten nach dem, was ihr besprochen habt.</p>
-      <p class="quote">„Ich weiß, dass wir darüber gesprochen haben. Ich weiß nur nicht mehr, wo.“</p>
-      <img slot="media" class="photo" src="/images/schreibtisch-aufsicht.jpg" alt="Schreibtisch von oben mit Laptop, Kaffeetasse, Stiften, Farben und Notizbuch" width="1400" height="931" loading="lazy" />
+    <SectionTextImage title={home.problem.titel} bg="bg">
+      <p>{home.problem.text}</p>
+      <p class="quote">{home.problem.zitat}</p>
+      <img slot="media" class="photo" src="/images/schreibtisch-aufsicht.jpg" alt={home.problem.bildAlt} width="1400" height="931" loading="lazy" />
     </SectionTextImage>
 
     <!-- 3 · Lösung: Was macht Daily Space anders? -->
     <section class="section section--white" aria-labelledby="loesung-titel">
       <div class="container">
-        <h2 id="loesung-titel">Ein Ort für Arbeit und Alltag</h2>
-        <p class="intro">Ein Ort. Getrennte Bereiche. Deins, ohne Umbau. Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt, und ein „Heute“ verbindet deine Spaces. Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du jederzeit exportieren.</p>
+        <h2 id="loesung-titel">{home.loesung.titel}</h2>
+        <p class="intro">{home.loesung.einleitung}</p>
         <SpacePanels items={spaces} />
       </div>
     </section>
@@ -84,8 +73,8 @@ const belege = [
     <!-- 4 · So geht's: Wie fange ich an, und wie aufwendig ist das? -->
     <section class="section section--soft" aria-labelledby="so-titel">
       <div class="container">
-        <h2 id="so-titel">In drei Schritten startklar</h2>
-        <Slideshow label="So geht’s in drei Schritten">
+        <h2 id="so-titel">{home.schritte.titel}</h2>
+        <Slideshow label={home.schritte.label}>
           {steps.map((s, i) => (
             <article class="ds-slide">
               <img class="ds-slide__img" src={s.img} alt="" width="1400" height="933" loading={i === 0 ? 'eager' : 'lazy'} />
@@ -105,68 +94,47 @@ const belege = [
     <section class="section section--white" aria-labelledby="beweise-titel">
       <div class="container grid">
         <div class="col" style="--span-d: 4; --span-t: 8">
-          <h2 id="beweise-titel">Was Daily Space heute kann</h2>
-          <p>Wir zeigen dir, was Daily Space kann, und sagen dir ehrlich, was noch nicht feststeht.</p>
+          <h2 id="beweise-titel">{home.belege.titel}</h2>
+          <p>{home.belege.einleitung}</p>
           <ul class="checks">
             {belege.map((b) => <li>{b}</li>)}
           </ul>
         </div>
         <div class="col voices" style="--span-d: 8; --span-t: 8">
-          <PhotoTestimonial
-            src="/images/stimme-frau.jpg"
-            alt="Selbständige Beraterin arbeitet am Laptop"
-            quote="Vor jedem Kundentermin öffne ich einfach das Projekt. Mails, Notizen und Aufgaben liegen schon dort, und die Sucherei ist vorbei."
-            name="Katrin M."
-            role="Selbständige Beraterin"
-            fx="60%" fy="100%" zoom={1.7} tint="blue"
-          />
-          <PhotoTestimonial
-            src="/images/stimme-mann.jpg"
-            alt="Lachende Person mit Laptop auf dem Sofa"
-            quote="Beruf, Familie, Weiterbildung: Jedes hat seinen Space, und das Heute zeigt mir, was wirklich ansteht. Das beruhigt den Kopf."
-            name="Alex W."
-            role="Selbständig im Marketing"
-            fx="54%" fy="30%" zoom={1.25} shiftY="-10%" tint="raspberry"
-          />
+          {stimmen.map((s) => <PhotoTestimonial {...s} />)}
         </div>
       </div>
     </section>
 
     <!-- 6 · Über uns: Wer steckt dahinter? -->
-    <SectionTextImage title="Wer hinter Daily Space steckt" bg="bg">
-      <p>Daily Space gibt Menschen, die Arbeit und Alltag in einem Kopf tragen, einen ruhigen Ort, an dem alles zusammenkommt, ohne zu verschwimmen. Dahinter steht ein Gründer, den du direkt fragen kannst.</p>
-      <Button href="/de/ueber-uns/" variant="second">Mehr über uns</Button>
-      <img slot="media" class="photo photo--portrait" src="/images/gruender.jpg" alt="Marco, Gründer von Daily Space, lehnt mit verschränkten Armen an einer Betonwand" width="1200" height="1200" loading="lazy" />
+    <SectionTextImage title={home.ueberUns.titel} bg="bg">
+      <p>{home.ueberUns.text}</p>
+      <Button href="/de/ueber-uns/" variant="second">{home.ueberUns.buttonLabel}</Button>
+      <img slot="media" class="photo photo--portrait" src="/images/gruender.jpg" alt={home.ueberUns.bildAlt} width="1200" height="1200" loading="lazy" />
     </SectionTextImage>
 
     <!-- 7 · FAQ: Was hält mich noch vom Download ab? -->
     <section class="section section--white" aria-labelledby="faq-titel">
       <div class="container grid">
-        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">Deine Fragen, ehrlich beantwortet</h2></div>
+        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">{home.faq.titel}</h2></div>
         <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>
       </div>
     </section>
 
     <!-- 8 · Haupt-CTA: Was ist mein nächster Schritt? -->
     <SectionCta
-      title="Probier Daily Space aus"
-      text="Setz dich auf die Warteliste. Die Free-Version kostet nichts, und du bekommst eine Mail, sobald sie bereit ist."
+      title={home.abschluss.titel}
+      text={home.abschluss.text}
       ctaLabel={cta}
-      ctaHref="/de/download/"
+      ctaHref={home.cta.href}
     />
   </main>
 
   <!-- 9 · Footer: Wo finde ich den Rest? -->
   <Footer
     homeHref="/de/"
-    claim="Getrennt, wo nötig. Verbunden, wo hilfreich."
-    links={[
-      { label: 'Impressum', href: '/de/impressum/' },
-      { label: 'Datenschutz', href: '/de/datenschutz/' },
-      { label: 'Angebot', href: '/de/angebot/' },
-      { label: 'Über uns', href: '/de/ueber-uns/' },
-      { label: 'Kontakt', href: '/de/kontakt/' },
-    ]}
+    claim={home.footer.claim}
+    links={home.footer.links}
   />
 </Base>
 

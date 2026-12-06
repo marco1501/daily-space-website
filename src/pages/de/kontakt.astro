@@ -1,6 +1,60 @@
 ---
+// Kontakt /de/kontakt/ · Texte in src/texte/de/kontakt.json, Navigation und Footer aus home.json
+// Kanal (Formular oder Mail) ist offen: bis zur Entscheidung steht hier ein Platzhalter statt eines Formulars.
 import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionCta from '../../components/SectionCta.astro';
+import Accordion from '../../components/Accordion.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+import home from '../../texte/de/home.json';
+import t from '../../texte/de/kontakt.json';
+
+const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 ---
-<Base title="Kontakt" lang="de">
-  <h1>Kontakt</h1>
+<Base title={t.seiteTitel} lang="de">
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+  <Header links={home.navigation} homeHref="/de/" current="/de/kontakt/" />
+
+  <main id="inhalt">
+    <PageHead title={t.kopf.titel} text={t.kopf.text} />
+
+    <section class="section section--white" id="kanal" aria-labelledby="kanal-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 4; --span-t: 8">
+          <h2 id="kanal-titel">{t.kanal.titel}</h2>
+          <p>{t.kanal.text}</p>
+        </div>
+        <div class="col" style="--span-d: 4; --span-t: 4">
+          <h2>{t.feedback.titel}</h2>
+          <p>{t.feedback.text}</p>
+        </div>
+        <div class="col" style="--span-d: 4; --span-t: 4">
+          <h2>{t.support.titel}</h2>
+          <p>{t.support.text}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="faq-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">{t.faq.titel}</h2></div>
+        <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>
+      </div>
+    </section>
+
+    <SectionCta title={t.abschluss.titel} text={t.abschluss.text} ctaLabel={t.abschluss.button} ctaHref="#kanal" />
+  </main>
+
+  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+</style>

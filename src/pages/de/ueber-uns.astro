@@ -1,6 +1,67 @@
 ---
+// Über uns /de/ueber-uns/ · Texte in src/texte/de/ueber-uns.json, Navigation und Footer aus home.json
 import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionCards from '../../components/SectionCards.astro';
+import SectionTextImage from '../../components/SectionTextImage.astro';
+import SectionCta from '../../components/SectionCta.astro';
+import Card from '../../components/Card.astro';
+import Accordion from '../../components/Accordion.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+import home from '../../texte/de/home.json';
+import t from '../../texte/de/ueber-uns.json';
+
+const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 ---
-<Base title="Über uns" lang="de">
-  <h1>Über uns</h1>
+<Base title={t.seiteTitel} lang="de">
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+  <Header links={home.navigation} homeHref="/de/" current="/de/ueber-uns/" />
+
+  <main id="inhalt">
+    <PageHead title={t.kopf.titel} text={t.kopf.text} />
+
+    <SectionTextImage title={t.warum.titel} bg="white">
+      <p>{t.warum.text}</p>
+      <img slot="media" class="photo" src="/images/gruender.jpg" alt={t.warum.bildAlt} width="1200" height="1200" loading="lazy" />
+    </SectionTextImage>
+
+    <SectionCards title={t.haltung.titel} bg="soft">
+      {t.haltung.karten.map((k) => (
+        <div style="--span-d: 4; --span-t: 8">
+          <Card title={k.titel}><p>{k.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <section class="section section--white" aria-labelledby="erfahrungen-titel">
+      <div class="container">
+        <h2 id="erfahrungen-titel">{t.erfahrungen.titel}</h2>
+        <p class="intro">{t.erfahrungen.text}</p>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="faq-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">{t.faq.titel}</h2></div>
+        <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>
+      </div>
+    </section>
+
+    <SectionCta title={t.abschluss.titel} text={t.abschluss.text} ctaLabel={home.cta.label} ctaHref={home.cta.href} />
+  </main>
+
+  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+  .intro { max-width: 60ch; margin-bottom: var(--space-6); }
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
+</style>

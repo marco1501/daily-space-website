@@ -1,0 +1,32 @@
+{
+  "seiteTitel": "Daily Space Kontakt: Schreib uns",
+  "kopf": {
+    "titel": "Daily Space Kontakt: Schreib uns",
+    "text": "Du schreibst direkt dem Gründer. [Platzhalter: Antwortzeit, zum Beispiel „innerhalb von … Werktagen“]"
+  },
+  "kanal": {
+    "titel": "So erreichst du uns",
+    "text": "[Platzhalter: Kontaktkanal (Formular oder Mail) ist noch nicht entschieden]"
+  },
+  "feedback": {
+    "titel": "Feedback zu Daily Space",
+    "text": "Sag uns, was dir fehlt, was nicht klar ist oder was dich stört. Der Gründer liest mit. [Platzhalter: Kanal für Feedback]"
+  },
+  "support": {
+    "titel": "Support",
+    "text": "Die App ist noch nicht erschienen. Fragen zur Warteliste und zum Start kannst du uns stellen. [Platzhalter: eigener Support-Kanal ist offen]"
+  },
+  "faq": {
+    "titel": "Fragen zum Kontakt",
+    "fragen": [
+      { "frage": "Wie erreiche ich Daily Space?", "antwort": "Über die Kontaktseite. [Platzhalter: Kanal, Formular oder Mail, noch nicht entschieden]" },
+      { "frage": "Wo gebe ich Feedback zu Daily Space?", "antwort": "Auf dieser Seite, der Gründer liest mit. [Platzhalter: Kanal noch offen]" },
+      { "frage": "Wo bekomme ich Support?", "antwort": "Über diese Seite. [Platzhalter: eigener Support-Kanal noch offen]" }
+    ]
+  },
+  "abschluss": {
+    "titel": "Nachricht senden",
+    "text": "Schreib uns, was dich beschäftigt. [Platzhalter: Formular folgt, sobald der Kanal feststeht]",
+    "button": "Nachricht senden"
+  }
+}

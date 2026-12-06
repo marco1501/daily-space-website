@@ -3,7 +3,7 @@
 Quellen: `sitemap.md` (Aufbau, Haupt-CTA), Cockpit-Fundament (Positionierung, Kernbotschaft, Brand Voice).
 Stand: Textentwurf 1. Das Produkt, Kunden und Interviews gibt es noch nicht. Nichts Erfundenes steht als Tatsache da; echte Belege (Stimmen, Zahlen, Antworten) sind als **[offen]** markiert und werden in späteren Übungen ersetzt.
 
-**Schwerpunkt:** Hero und Problem sprechen Selbständige an (Prio 1). Privatleute (Prio 2) kommen über die Spaces in der Lösung dazu.
+**Schwerpunkt:** Drei gleich wichtige Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende; seit 04.12.2026). Hero und Lösung sprechen alle drei an, die Spaces machen die Gruppen sichtbar. Das Problem-Beispiel (Mails, Notizen, Zeiten) stammt aus dem Arbeitsalltag und braucht Pendants für Privat und Studium.
 
 **Navigation (nicht Teil der neun Sections):** Logo · Home · Angebot · Über uns · Kontakt · Button „Kostenlos herunterladen“ (→ `/de/download/`) · Sprache DE/EN.
 
