@@ -1,0 +1,18 @@
+---
+// Checkbox mit sichtbarem Label und optionalem Link (z. B. zur Datenschutzerklärung). Größe mindestens Tap-Ziel.
+interface Props { name: string; label: string; linkLabel?: string; linkHref?: string; required?: boolean; }
+const { name, label, linkLabel, linkHref, required = false } = Astro.props;
+const id = `feld-${name}`;
+---
+<div class="ds-check">
+  <input id={id} name={name} type="checkbox" required={required} />
+  <label for={id}>{label}{linkLabel && linkHref && <> <a href={linkHref}>{linkLabel}</a></>}</label>
+</div>
+
+<style>
+  .ds-check { display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap-min); }
+  input { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; accent-color: var(--color-link); }
+  input:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  label { font-weight: var(--weight-body); }
+  a { color: var(--color-link); text-decoration: underline; }
+</style>

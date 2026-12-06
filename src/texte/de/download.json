@@ -1,0 +1,19 @@
+{
+  "seiteTitel": "Auf die Warteliste",
+  "kopf": {
+    "titel": "Trag dich auf die Warteliste ein",
+    "text": "Du bekommst eine Mail, sobald die Free-Version bereit ist. Dafür brauchen wir nur deine E-Mail-Adresse."
+  },
+  "formular": {
+    "titel": "Auf die Warteliste setzen",
+    "vorschau": "Vorschau: Das Formular ist noch ohne Funktion. Die Warteliste wird später angebunden.",
+    "mail": {
+      "label": "E-Mail-Adresse",
+      "hinweis": "Wir schreiben dir nur zum Start. Keine Countdowns, kein Drängeln."
+    },
+    "zustimmung": "Ich möchte per Mail über den Start informiert werden.",
+    "datenschutzLabel": "Datenschutzerklärung",
+    "button": "Auf die Warteliste setzen",
+    "hinweis": "Du bekommst eine Mail, sobald die Free-Version bereit ist."
+  }
+}

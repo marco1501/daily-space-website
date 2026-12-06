@@ -1,6 +1,52 @@
 ---
+// Download / Warteliste /de/download/ · versteckt (noindex, nicht in der Sitemap). Formular ist ein Dummy ohne Funktion.
 import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import FormField from '../../components/FormField.astro';
+import FormCheckbox from '../../components/FormCheckbox.astro';
+import Button from '../../components/Button.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+import home from '../../texte/de/home.json';
+import t from '../../texte/de/download.json';
 ---
-<Base title="Download" lang="de" noindex>
-  <h1>Download</h1>
+<Base title={t.seiteTitel} lang="de" noindex>
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+  <Header links={home.navigation} homeHref="/de/" current="/de/download/" />
+
+  <main id="inhalt">
+    <PageHead title={t.kopf.titel} text={t.kopf.text} />
+
+    <section class="section section--white" aria-labelledby="formular-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 5; --span-t: 8">
+          <h2 id="formular-titel">{t.formular.titel}</h2>
+          <p class="dummy-note"><span class="tag">Vorschau</span> {t.formular.vorschau}</p>
+        </div>
+        <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
+          <!-- Dummy ohne Funktion: kein action, Absenden ist abgeschaltet (Button type="button") -->
+          <form class="dummy-form" onsubmit="return false" novalidate>
+            <FormField label={t.formular.mail.label} name="mail" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
+            <FormCheckbox name="zustimmung" label={t.formular.zustimmung} linkLabel={t.formular.datenschutzLabel} linkHref="/de/datenschutz/" required />
+            <Button type="button">{t.formular.button}</Button>
+            <p class="dummy-note">{t.formular.hinweis}</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+  .dummy-note { color: var(--color-ink-muted); }
+  .dummy-form { display: grid; gap: var(--space-5); }
+</style>

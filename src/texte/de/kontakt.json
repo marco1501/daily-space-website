@@ -19,14 +19,41 @@
   "faq": {
     "titel": "Fragen zum Kontakt",
     "fragen": [
-      { "frage": "Wie erreiche ich Daily Space?", "antwort": "Über die Kontaktseite. [Platzhalter: Kanal, Formular oder Mail, noch nicht entschieden]" },
-      { "frage": "Wo gebe ich Feedback zu Daily Space?", "antwort": "Auf dieser Seite, der Gründer liest mit. [Platzhalter: Kanal noch offen]" },
-      { "frage": "Wo bekomme ich Support?", "antwort": "Über diese Seite. [Platzhalter: eigener Support-Kanal noch offen]" }
+      {
+        "frage": "Wie erreiche ich Daily Space?",
+        "antwort": "Über die Kontaktseite. [Platzhalter: Kanal, Formular oder Mail, noch nicht entschieden]"
+      },
+      {
+        "frage": "Wo gebe ich Feedback zu Daily Space?",
+        "antwort": "Auf dieser Seite, der Gründer liest mit. [Platzhalter: Kanal noch offen]"
+      },
+      {
+        "frage": "Wo bekomme ich Support?",
+        "antwort": "Über diese Seite. [Platzhalter: eigener Support-Kanal noch offen]"
+      }
     ]
   },
   "abschluss": {
     "titel": "Nachricht senden",
-    "text": "Schreib uns, was dich beschäftigt. [Platzhalter: Formular folgt, sobald der Kanal feststeht]",
+    "text": "Schreib uns, was dich beschäftigt.",
+    "button": "Nachricht senden"
+  },
+  "formular": {
+    "titel": "Schreib uns eine Nachricht",
+    "vorschau": "Vorschau: Das Formular ist noch ohne Funktion. Der Kanal steht noch nicht fest.",
+    "name": {
+      "label": "Name",
+      "hinweis": "Freiwillig"
+    },
+    "mail": {
+      "label": "E-Mail-Adresse",
+      "hinweis": "Damit wir dir antworten können."
+    },
+    "nachricht": {
+      "label": "Deine Nachricht"
+    },
+    "zustimmung": "Ich habe die Datenschutzerklärung gelesen. [Platzhalter: Wortlaut rechtlich prüfen]",
+    "datenschutzLabel": "Datenschutzerklärung",
     "button": "Nachricht senden"
   }
 }
