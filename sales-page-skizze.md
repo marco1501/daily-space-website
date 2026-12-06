@@ -1,26 +1,27 @@
-# Sales-Page `/start` · Skizze
+# Sales-Page `/start` · Skizze nach Teil 4 des Seiten-Fahrplans
 
-Stand: 06.12.2026. Nur Skizze (Kernbotschaft und Aufbau), gebaut wird die Seite später. Der Seiten-Fahrplan (Teil 4) lag nicht vor, der Aufbau folgt `BRIEF.md` und `src/texte/de/start.json`. **[Platzhalter]** = noch nicht bekannt.
+Stand: 06.12.2026. Nur Skizze, gebaut wird die Seite später. **offen** = noch nicht entschieden oder nicht belegt. Nichts Erfundenes.
 
-**Hauptkeyword:** Notion Alternative kostenlos
-**Suchabsicht:** kaufen (hier: auf die Warteliste setzen)
-**Haltung:** ruhig, ehrlich, ohne Druck. Kein „Jetzt“, keine Verknappung.
+**Angebot:** Free-Version von Daily Space, bis zum Release über die Warteliste (`/de/download/`). Premium kommt auf dieser Seite nicht als Kauf vor.
+**Hauptkeyword:** Notion Alternative kostenlos (Suchabsicht: kaufen, hier: eintragen)
+**Zielgruppe:** **offen.** Der Fahrplan will „Du an genau eine Zielgruppe“, der Brief hat drei gleich wichtige. Vorschlag: Arbeit (Solo-Selbständige mit mehreren Kunden), weil „Notion Alternative“ am ehesten von dort gesucht wird. Die Entscheidung liegt bei Marco. Bis dahin bleibt der Text für alle drei Gruppen (`start.json`).
+**Haltung:** fokussiert, direkt, Du, verbindlich, nie marktschreierisch. Kein „Jetzt“-Druck, keine Verknappung.
+**Versprechen als H1 (Vorschlag):** „Notion Alternative kostenlos: fertig statt Baukasten“. Das Muster „[Ergebnis] in [Zeit] ohne [Schmerz]“ passt nicht, eine Zeitangabe ist **offen** und nicht belegt.
+**CTA (genau einer, wiederholt nach jedem zweiten Abschnitt):** „Auf die Warteliste“
 
-## Kernbotschaft
-Alltag, Arbeit und Studium bekommen je einen eigenen Space und teilen ein gemeinsames „Heute“. Fertig statt Baukasten, und die Free-Version kostet 0 €.
+Kein Menü, Footer nur mit Impressum und Datenschutz.
 
-## Aufbau
+## Die zehn Sections
 
-| # | Section | Inhalt | Beleg |
-|---|---|---|---|
-| 1 | **H1** Hero | Notion Alternative kostenlos für Alltag, Arbeit und Studium. Unterzeile aus `start.json`. | – |
-| 2 | Drei Zielgruppen | Privat, Arbeit, Studium, je ein Satz (aus dem Markenhandbuch) | Markenhandbuch |
-| 3 | Nutzen | Getrennte Bereiche, ein gemeinsames Heute, Mail wird zur Aufgabe | Funktionsumfang `BRIEF.md` |
-| 4 | Warum nicht Notion? | Fertig statt Baukasten, ehrlich: Wer gern selbst baut, ist bei Notion gut aufgehoben | Annahme, [Platzhalter: Belege aus Wettbewerber-Daten] |
-| 5 | Preis | Free 0 €, Premium 9 € im Monat oder 99 € im Jahr, vorläufig | [Platzhalter: Umfang von Free offen] |
-| 6 | Stimme | [Platzhalter: echte Kundenstimme, erst wenn vorhanden] | – |
-| 7 | Daten | Export als JSON, Markdown, CSV. [Platzhalter: Speicherort offen] | `BRIEF.md` |
-| 8 | FAQ | Gibt es eine kostenlose Alternative zu Notion? Wie komme ich an die Free-Version? Was passiert mit meinen Daten? | GEO-Fragen im Brief |
-| 9 | CTA | Ein Button: „Auf die Warteliste“ → `/de/download/` | – |
-
-Offen: Soll `/start` eigenen Text bekommen oder nur ein Job sein (Entscheidung steht in `BRIEF.md` unter „Offene Punkte“).
+| # | Section | Ein Satz Inhalt |
+|---|---|---|
+| 1 | Hero mit Versprechen | H1 wie oben, ein Satz zu Spaces und „Heute“, Button, Vertrauenssignal **offen** (keine echte Stimme, keine Zahl) |
+| 2 | Das Problem | „Kennst du das?“ mit drei Situationen in den Worten der Zielgruppe, z. B. vor jedem Call suchen, wo ihr stehengeblieben seid |
+| 3 | Was es kostet, nichts zu tun | Ein ehrlicher Absatz: Mails, Notizen und Zeiten bleiben verstreut und die Sucherei bleibt, ohne Angstmache |
+| 4 | Die Lösung | „So wird Ordnung möglich“: ein Ort, getrennte Spaces, ein gemeinsames „Heute“ als Weg, keine Funktionsliste |
+| 5 | Was du bekommst | Projektakte, Mail zu Aufgabe, Heute, Vorlagen, Outlook-Anbindung, Export; Free-Grenzen **offen**; kein Bonus (nur wenn echt) |
+| 6 | Beweise | Platzhalter, bis echte Stimmen oder Ergebnisse da sind (nach den Interviews) |
+| 7 | Für wen, für wen nicht | Zwei Spalten: für wen es passt (Arbeit, Privat, Studium) und wer sich seinen Baukasten lieber selbst baut |
+| 8 | Das Angebot | Free 0 € (inkl. MwSt.), Premium 9 € im Monat oder 99 € im Jahr als vorläufiger Stand, Umfang **offen**, keine Frist; CTA |
+| 9 | Einwände | 5 bis 6 als FAQ: Noch ein Tool?, Warum nicht Notion?, Bleibt Outlook?, Was passiert mit meinen Daten (Speicherort **offen**)?, Was kostet es?, Wann kommt die App? |
+| 10 | Abschluss | Kurze Zusammenfassung des Versprechens, letzter CTA, Mini-Footer |

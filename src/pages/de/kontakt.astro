@@ -6,6 +6,8 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionCta from '../../components/SectionCta.astro';
+import SectionCards from '../../components/SectionCards.astro';
+import Card from '../../components/Card.astro';
 import Accordion from '../../components/Accordion.astro';
 import FormField from '../../components/FormField.astro';
 import FormCheckbox from '../../components/FormCheckbox.astro';
@@ -42,6 +44,10 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
           <h2>{t.support.titel}</h2>
           <p>{t.support.text}</p>
         </div>
+        <div class="col" style="--span-d: 4; --span-t: 8">
+          <h2>{t.ort.titel}</h2>
+          <p>{t.ort.text}</p>
+        </div>
       </div>
     </section>
 
@@ -64,7 +70,15 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
       </div>
     </section>
 
-    <section class="section section--white" aria-labelledby="faq-titel">
+    <SectionCards title={t.danach.titel} bg="white">
+      {t.danach.schritte.map((st, i) => (
+        <div style="--span-d: 4; --span-t: 8">
+          <Card title={st.titel} tag={`${i + 1} von ${t.danach.schritte.length}`} tone="soft"><p>{st.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <section class="section section--soft" aria-labelledby="faq-titel">
       <div class="container grid">
         <div class="col" style="--span-d: 4; --span-t: 8"><h2 id="faq-titel">{t.faq.titel}</h2></div>
         <div class="col" style="--span-d: 8; --span-t: 8"><Accordion items={faq} /></div>

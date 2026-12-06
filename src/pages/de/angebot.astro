@@ -27,26 +27,49 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
 
-    <SectionCards title={t.funktionen.titel} bg="white">
+    <SectionCards title={t.fuerWen.titel} intro={t.fuerWen.nicht} bg="white">
+      {t.fuerWen.karten.map((k) => (
+        <div style="--span-d: 4; --span-t: 8">
+          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'} tone="soft"><p>{k.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <SectionCards title={t.funktionen.titel} bg="soft">
       {t.funktionen.karten.map((k) => (
         <div style="--span-d: 6; --span-t: 4">
-          <Card title={k.titel} tone="soft"><p>{k.text}</p></Card>
+          <Card title={k.titel}><p>{k.text}</p></Card>
         </div>
       ))}
     </SectionCards>
 
-    <SectionCards title={t.spaces.titel} bg="soft">
+    <SectionCards title={t.spaces.titel} bg="white">
       {t.spaces.karten.map((k) => (
         <div style="--span-d: 4; --span-t: 8">
-          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'}><p>{k.text}</p></Card>
+          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'} tone="soft"><p>{k.text}</p></Card>
         </div>
       ))}
     </SectionCards>
 
-    <SectionTextImage title={t.mail.titel} bg="white">
+    <SectionTextImage title={t.mail.titel} bg="soft">
       <p>{t.mail.text}</p>
       <img slot="media" class="photo" src="/images/haende-laptop.jpg" alt={t.mail.bildAlt} width="1400" height="933" loading="lazy" />
     </SectionTextImage>
+
+    <SectionCards title={t.ablauf.titel} bg="white">
+      {home.schritte.schritte.map((st, i) => (
+        <div style="--span-d: 4; --span-t: 8">
+          <Card title={st.titel} tag={`Schritt ${i + 1} von ${home.schritte.schritte.length}`} tone="soft"><p>{st.text}</p></Card>
+        </div>
+      ))}
+    </SectionCards>
+
+    <section class="section section--soft" aria-labelledby="beweise-titel">
+      <div class="container">
+        <h2 id="beweise-titel">{t.beweise.titel}</h2>
+        <p class="intro">{t.beweise.text}</p>
+      </div>
+    </section>
 
     <section class="section section--bg" aria-labelledby="preise-titel">
       <div class="container">

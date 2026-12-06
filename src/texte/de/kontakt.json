@@ -55,5 +55,26 @@
     "zustimmung": "Ich habe die Datenschutzerklärung gelesen. [Platzhalter: Wortlaut rechtlich prüfen]",
     "datenschutzLabel": "Datenschutzerklärung",
     "button": "Nachricht senden"
+  },
+  "danach": {
+    "titel": "Das passiert nach dem Absenden",
+    "schritte": [
+      {
+        "titel": "Du schickst uns deine Nachricht",
+        "text": "Ein paar Zeilen reichen. Je konkreter, desto besser können wir antworten."
+      },
+      {
+        "titel": "Der Gründer antwortet",
+        "text": "Du bekommst eine persönliche Antwort. [Platzhalter: Antwortzeit]"
+      },
+      {
+        "titel": "Wie es weitergeht",
+        "text": "[Platzhalter: je nach Anliegen eine Lösung, ein Gespräch oder eine Notiz für die Entwicklung]"
+      }
+    ]
+  },
+  "ort": {
+    "titel": "Wo wir sind",
+    "text": "[Platzhalter: Sitz und Erreichbarkeit, Angaben aus dem Impressum]"
   }
 }
