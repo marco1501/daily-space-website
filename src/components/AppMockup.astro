@@ -1,6 +1,7 @@
 ---
 // App-Ansicht "Heute" als Illustration (HTML, kein Bild): Aufgaben, Monatskalender, Zeitplan (Gantt).
 // Keine echten Daten. Für Screenreader steht ein kurzer Beschreibungstext am Element.
+import '../styles/mock-anim.css';
 interface Props { label?: string; }
 const { label = 'App-Ansicht „Heute“ mit Aufgaben aus den Spaces Arbeit, Privat und Studium, einem Monatskalender und einem Zeitplan.' } = Astro.props;
 const tasks = [
@@ -20,6 +21,7 @@ const plan = [
 ---
 <figure class="mock" role="img" aria-label={label}>
   <div class="mock__window" aria-hidden="true">
+    <div class="mock__scale">
     <div class="mock__bar"><i></i><i></i><i></i></div>
     <div class="mock__body">
       <aside class="mock__side">
@@ -36,16 +38,22 @@ const plan = [
           <section class="mock__panel">
             <p class="mock__h">Heute</p>
             <ul class="mock__tasks">
-              {tasks.map((t) => (
-                <li>
+              <li class="anim-new">
+                <span class="check"></span>
+                <span class="mock__task-title"><span class="anim-type">Rechnung schicken</span></span>
+                <span class="tag tag--arbeit">Arbeit</span>
+              </li>
+              {tasks.map((t, i) => (
+                <li class={i === 0 ? 'anim-done' : undefined}>
                   <span class="check"></span>
-                  <span class="mock__task-title">
+                  <span class="mock__task-title anim-title">
                     {t.title}
                     {t.mail && <small>Aus Mail erzeugt</small>}
                   </span>
                   <span class={`tag tag--${t.space}`}>{t.name}</span>
                 </li>
               ))}
+              <li class="anim-spacer" aria-hidden="true"></li>
             </ul>
           </section>
           <section class="mock__panel mock__cal">
@@ -57,8 +65,13 @@ const plan = [
                 <span class={`cal__d${d === 4 ? ' is-today' : ''}`}>
                   {d}
                   {marks[d] && <i class={`cal__mark dot--${marks[d]}`}></i>}
+                  {d === 10 && <i class="cal__mark dot--arbeit anim-mark"></i>}
                 </span>
               ))}
+            </div>
+            <div class="anim-event" aria-hidden="true">
+              <span><b>Kundentermin</b><small>Do 10. Dezember, 14:00</small></span>
+              <span class="tag tag--arbeit">Arbeit</span>
             </div>
           </section>
         </div>
@@ -67,21 +80,22 @@ const plan = [
           <div class="gantt">
             <span class="gantt__label"></span>
             <div class="gantt__weeks"><span>KW 49</span><span>KW 50</span><span>KW 51</span><span>KW 52</span></div>
-            {plan.map((p) => (
+            {plan.map((p, i) => (
               <>
                 <span class="gantt__label">{p.name}</span>
-                <div class="gantt__row"><i style={`grid-column: ${p.from} / ${p.to}`}></i></div>
+                <div class="gantt__row"><i class={`anim-bar anim-bar-${i + 1}`} style={`grid-column: ${p.from} / ${p.to}`}></i></div>
               </>
             ))}
           </div>
         </section>
       </div>
     </div>
+    </div>
   </div>
 </figure>
 
 <style>
-  .mock { margin: 0; perspective: 1800px; }
+  .mock { margin: 0; perspective: 1800px; container-type: inline-size; }
   .mock__window {
     background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-lg);
     font-size: 0.8125rem; line-height: 1.35;
@@ -141,6 +155,11 @@ const plan = [
     .mock__top { grid-template-columns: 1.15fr 1fr; }
     .mock__cal { display: block; }
     .mock__window { transform: rotateY(-12deg) rotateX(4deg); }
+    /* 16:9 wie ein Laptop-Bildschirm: Inhalt hat eine feste Entwurfsgröße (800 × 450) und wird auf die Fensterbreite skaliert */
+    .mock__window { aspect-ratio: 16 / 9; position: relative; }
+    .mock__scale { position: absolute; top: 0; left: 0; width: 800px; height: 450px; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, 800px))); }
+    .mock__body { height: calc(450px - 25px); }
+    .mock__main { padding-block: var(--space-3); }
   }
   @media (min-width: 64rem) {
     .mock__window { transform: rotateY(-16deg) rotateX(5deg) rotateZ(0.5deg); }

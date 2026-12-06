@@ -2,6 +2,7 @@
 // Handy-Ansicht "Heute" als Illustration (HTML, kein Bild): Aufgaben aus allen Spaces, unten die Tab-Leiste mit den Spaces.
 // Gegenstück zu AppMockup (Desktop). Der Hero zeigt unter 896 px dieses Handy statt des Desktop-Fensters.
 // Keine echten Daten. Für Screenreader steht ein kurzer Beschreibungstext am Element.
+import '../styles/mock-anim.css';
 interface Props { label?: string; }
 const { label = 'Handy-Ansicht „Heute“ mit Aufgaben aus den Spaces Arbeit, Privat und Studium und einer Leiste zum Wechseln zwischen den Spaces.' } = Astro.props;
 const tasks = [
@@ -26,16 +27,22 @@ const tabs = [
         <p class="phone__h">Heute</p>
       </header>
       <ul class="phone__tasks">
-        {tasks.map((t) => (
-          <li>
+        <li class="anim-new">
+          <span class="check"></span>
+          <span class="phone__task-title"><span class="anim-type">Rechnung schicken</span></span>
+          <span class="tag tag--arbeit">Arbeit</span>
+        </li>
+        {tasks.map((t, i) => (
+          <li class={i === 0 ? 'anim-done' : undefined}>
             <span class="check"></span>
-            <span class="phone__task-title">
+            <span class="phone__task-title anim-title">
               {t.title}
               {t.mail && <small>Aus Mail erzeugt</small>}
             </span>
             <span class={`tag tag--${t.space}`}>{t.name}</span>
           </li>
         ))}
+        <li class="anim-spacer" aria-hidden="true"></li>
       </ul>
       <nav class="phone__tabs">
         {tabs.map((t) => (
@@ -69,7 +76,7 @@ const tabs = [
   .phone__date { margin: 0; font-size: 0.6875rem; color: var(--color-ink-muted); }
   .phone__h { margin: 0; font-family: var(--font-heading); font-weight: var(--weight-heading-sm); font-size: 1.5rem; line-height: var(--leading-tight); }
 
-  .phone__tasks { display: grid; gap: 6px; align-content: start; flex: 1; min-height: 0; }
+  .phone__tasks { display: grid; gap: 6px; align-content: start; flex: 1; min-height: 0; overflow: hidden; --anim-row: 2.5rem; }
   .phone__tasks li { display: flex; align-items: center; gap: var(--space-2); padding: 9px var(--space-2); border-radius: 10px; background: var(--color-surface); box-shadow: var(--shadow-soft); }
   .check { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
   .phone__task-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }

@@ -1,0 +1,112 @@
+/* Hero-Loop für AppMockup (Desktop) und PhoneMockup (Handy), 6 s, Ende gleich Anfang.
+   0–1,2 s Gantt-Balken fahren aus · 0,5–1,9 s neue Aufgabe wird getippt · 2,4–3 s neuer Kalendereintrag
+   · 3,3–3,6 s Aufgabe wird abgehakt · ab 5,4 s blendet alles zurück in den Anfangszustand.
+   Der Bildschirm bleibt immer gleich groß: die neue Aufgabe wächst genau so, wie ein Platzhalter am
+   Listenende schrumpft (gemeinsamer Wert --p). Ohne Bewegungswunsch (prefers-reduced-motion: reduce)
+   bleibt das Mockup statisch. */
+
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.anim-new, .anim-spacer, .anim-event { display: none; }
+.anim-mark { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-new {
+    display: flex; order: -1; overflow: hidden;
+    height: calc(var(--p) * var(--anim-row, 2.1rem));
+    padding-block: 0 !important;
+    animation: anim-grow 6s ease-in-out infinite;
+  }
+  .anim-spacer {
+    display: block; overflow: hidden; padding: 0 !important; background: none !important; box-shadow: none !important;
+    height: calc((1 - var(--p)) * var(--anim-row, 2.1rem));
+    animation: anim-grow 6s ease-in-out infinite;
+  }
+  .anim-type { display: block; white-space: nowrap; clip-path: inset(0 100% 0 0); animation: anim-type 6s linear infinite; }
+  .anim-new .tag { animation: anim-tag 6s ease-out infinite; }
+
+  .anim-done .check { animation: anim-check 6s ease-in-out infinite; }
+  .anim-done .anim-title { animation: anim-title 6s ease-in-out infinite; }
+
+  .anim-bar { transform-origin: 0 50%; }
+  .anim-bar-1 { animation: anim-bar-1 6s ease-in-out infinite; }
+  .anim-bar-2 { animation: anim-bar-2 6s ease-in-out infinite; }
+  .anim-bar-3 { animation: anim-bar-3 6s ease-in-out infinite; }
+
+  .anim-mark { animation: anim-mark 6s ease-out infinite; }
+  .anim-event {
+    display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3);
+    padding: 7px var(--space-2); border-radius: 8px; background: var(--color-surface);
+    border-left: 3px solid var(--color-space-arbeit); font-size: 0.6875rem; line-height: 1.3;
+    animation: anim-event 6s ease-out infinite;
+  }
+  .anim-event b { font-weight: var(--weight-strong); }
+  .anim-event small { display: block; color: var(--color-ink-muted); font-size: 0.625rem; }
+}
+
+/* Neue Aufgabe wächst (--p 0 → 1), blendet am Ende aus und klappt wieder zu */
+@keyframes anim-grow {
+  0%, 8% { --p: 0; opacity: 0; }
+  14% { --p: 1; opacity: 1; }
+  90% { --p: 1; opacity: 1; }
+  93% { --p: 1; opacity: 0; }
+  100% { --p: 0; opacity: 0; }
+}
+/* Tippen: Text wird in Schritten von links aufgedeckt */
+@keyframes anim-type {
+  0%, 14% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(16, end); }
+  31% { clip-path: inset(0 0 0 0); }
+  93% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes anim-tag {
+  0%, 32% { opacity: 0; transform: scale(0.6); }
+  36% { opacity: 1; transform: scale(1); }
+  93% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes anim-check {
+  0%, 54% { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+  59%, 90% { background: var(--gradient-brand); box-shadow: inset 0 0 0 1.5px transparent; }
+  96%, 100% { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+}
+@keyframes anim-title {
+  0%, 56% { text-decoration-line: none; opacity: 1; }
+  58%, 90% { text-decoration-line: line-through; opacity: 0.45; }
+  96%, 100% { text-decoration-line: none; opacity: 1; }
+}
+/* Gantt: je ein Balken fährt aus, am Ende kurz ausblenden */
+@keyframes anim-bar-1 {
+  0% { transform: scaleX(0); opacity: 1; }
+  10% { transform: scaleX(1); }
+  92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes anim-bar-2 {
+  0%, 5% { transform: scaleX(0); opacity: 1; }
+  15% { transform: scaleX(1); }
+  92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes anim-bar-3 {
+  0%, 10% { transform: scaleX(0); opacity: 1; }
+  20% { transform: scaleX(1); }
+  92% { transform: scaleX(1); opacity: 1; }
+  97% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+/* Kalender: Punkt am 10. poppt auf, Eintrag gleitet unter dem Kalender ein */
+@keyframes anim-mark {
+  0%, 40% { opacity: 0; transform: scale(0); }
+  44% { opacity: 1; transform: scale(1.8); }
+  47%, 92% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes anim-event {
+  0%, 42% { opacity: 0; transform: translateY(8px); }
+  50% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
