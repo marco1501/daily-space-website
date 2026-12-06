@@ -144,3 +144,12 @@ a { color: var(--color-link); }
   .btn { transition: none; }
   .btn:hover { transform: none; }
 }
+
+/* Seitenübergänge: sanftes Überblenden zwischen Seiten (native View Transitions, kein JS) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 180ms var(--ease-soft) both vt-out; }
+  ::view-transition-new(root) { animation: 260ms var(--ease-soft) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+}

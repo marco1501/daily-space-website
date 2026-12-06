@@ -119,12 +119,12 @@ const { links, homeHref, current, overlay = false, menuLabel = 'Menü', themeLab
   .site-header__logo, .site-header__actions { position: relative; z-index: 2; }
 
   /* Menü: Vollbild über die ganze Seite mit Glaseffekt (Unschärfe + halbtransparente Fläche).
-     Deckkraft 72 %, damit Text auf jedem Hintergrund mindestens 4,5 : 1 behält. */
+     Deckkraft 90 %: Menüpunkte bleiben gut lesbar, nur ein Hauch scheint durch. */
   .site-header__nav {
     position: fixed; inset: 0; z-index: 1;
     display: flex; align-items: center;
     padding-top: var(--header-height);
-    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
     -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity var(--duration-base) var(--ease-soft), visibility 0s linear var(--duration-base);
