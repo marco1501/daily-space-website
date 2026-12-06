@@ -37,5 +37,33 @@ const { title, lang, noindex = false } = Astro.props;
   </head>
   <body>
     <slot />
+    <!-- Scroll-Reveal: nur wenn Bewegung erlaubt ist; Elemente erscheinen einmal beim Eintreten (20 px hoch, gestaffelt 40 ms) -->
+    <script is:inline>
+      (function () {
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var sel = '.section .container > *:not(.grid):not(script):not(style),.section .container.grid > .col, .section .ds-cards > *, .ds-cta .col';
+        var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+        if (!els.length) return;
+        var seen = new Map();
+        els.forEach(function (el) {
+          var n = seen.get(el.parentNode) || 0;
+          seen.set(el.parentNode, n + 1);
+          el.setAttribute('data-reveal', '');
+          el.style.setProperty('--reveal-delay', Math.min(n, 6) * 40 + 'ms');
+        });
+        document.documentElement.classList.add('reveal-on');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var t = e.target;
+            t.classList.add('is-in');
+            io.unobserve(t);
+            // Danach Reveal-Zustand entfernen, damit Hover (z. B. Karten heben sich) wieder greift
+            setTimeout(function () { t.removeAttribute('data-reveal'); t.classList.remove('is-in'); t.style.removeProperty('--reveal-delay'); }, 350 + 6 * 40 + 100);
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>

@@ -145,6 +145,18 @@ Regeln: Zwei Sections mit gleichem Hintergrund stehen nie direkt untereinander. 
 - `prefers-reduced-motion: reduce`: alles aus, Inhalte stehen sofort da (in `tokens.css` umgesetzt).
 - Keine Animation darf Inhalt verstecken, der ohne sie nicht erreichbar wäre.
 
+**Bewegungs-Entscheidungen (Aufgabe 4, 06.12.2026)**
+Genau drei Bewegungsarten, zurückhaltend (Taste: Bewegung 5, Layout-Mut hoch, Dichte niedrig; UI UX Pro Max: nur `transform` und `opacity`).
+1. **Hero-Loop:** Mockup als CSS-Loop (6 s, `mock-anim.css`) plus leichter Parallax beim Scrollen. Am Desktop bewegen sich Text und App gleich (gleiche Richtung, 0,3 × Scrollweg, gleiches Ausblenden; Entscheidung Marco 06.12.2026: nichts darf in verschiedene Richtungen auseinanderfliegen), die Lichtkreise laufen in dieselbe Richtung etwas schneller. Am Handy schiebt sich das Handy-Mockup leicht nach oben. Kein Videoclip: Der Loop läuft live, das Standbild für „weniger Bewegung“ ist der Zustand ohne Animation (Freisteller `bilder/daily-space-app-freisteller-16x9.png`). Text auf dem Hero bleibt immer lesbar.
+2. **Scroll-Reveal:** ein einziges Muster für alle Seiten: 20 px nach oben, `opacity` 0 → 1, 350 ms, `--ease-soft`, einmalig beim Eintreten (IntersectionObserver). Listen und Flächen gestaffelt mit 40 ms Abstand. Ohne JavaScript und bei „weniger Bewegung“ steht alles sofort da.
+3. **Micro-Interactions:** Buttons (2 px hoch, `--shadow-lift`, `:active` 1 px), Karten, Space-Flächen (Hover-Wechsel 2,6 : 1, schon vorhanden), Akkordeon. Keine neuen Effekte darüber hinaus.
+- **Einheitlicher Hover (Regel, 06.12.2026):** Alle anhebbaren Flächen (Karten, Foto-Stimmen, Fotos, Buttons, Slideshow-Knöpfe, Social-Icons) heben sich genau 2 px mit `--shadow-lift`, 350 ms (Buttons 250 ms), ohne Zoom. Abweichungen gibt es nur auf ausdrücklichen Wunsch und werden hier mit Grund eingetragen. Ausnahmen nach Bauart: Space-Flächen (breiter statt höher), Akkordeon und Menüpunkte (Fläche bzw. Schriftstärke).
+- **Hero mittig (06.12.2026):** Der Hero ist 120 % der Bildschirmhöhe hoch, unten kommen 20 % Innenabstand dazu; dadurch liegt der Inhalt auf allen Breiten in der Mitte des ersten Bildschirms (gemessen 49 bis 50 %).
+- **Weniger Bewegung bei Space-Flächen (06.12.2026):** Text und Themen stehen immer sichtbar da; auf dem Handy sind die Flächen so hoch wie ihr Inhalt.
+- **Platzhalter bleiben (Entscheidung Marco 06.12.2026):** „[Platzhalter: …]“ in den Stimmen und anderswo bleibt live, die Seite ist noch nicht fertig.
+- **Bewusst nicht:** Laufband (keine echten Logos), zweiter Parallax-Layer mit Freisteller (würde den Hero-Text überlappen), Dauerbewegung an jeder Komponente, Spring-Physik.
+- **Konflikte Taste ↔ DESIGN.md (Entscheidung Marco: DESIGN.md gewinnt):** Inter bleibt, Violett bleibt (Space „Arbeit“), die drei Space-Flächen bleiben (8.5), keine Perpetual-Loops außer dem Hero.
+
 ## 6. Nicht so
 
 - **Bewusste Abweichung vom Bootcamp-Prompt (Entscheidung vom 03.12.2026):** Der Prompt führt Blau-Lila-Verläufe und Glas-Effekte als KI-Look auf. Beides trifft aber Marcos Geschmack (Referenz sap.com) und passt zur Marke. Deshalb wird es für die erste Version bewusst so gewählt, auch wenn es dem Prompt widerspricht. Es soll später noch einmal geprüft werden. Mit dem Rebranding ist der Verlauf Blau → Himbeere statt Blau → Lila und damit weniger typisch für den KI-Look.

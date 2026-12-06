@@ -148,9 +148,9 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
   .checks li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 1rem; height: 0.55rem; border-left: 2px solid var(--color-link); border-bottom: 2px solid var(--color-link); transform: rotate(-45deg); }
   .voices { display: grid; gap: var(--grid-gap); }
   @media (min-width: 40rem) { .voices { grid-template-columns: 1fr 1fr; } }
-  /* Einfache Bilder (Problem, Über uns): gleicher Hover, hebt sich leicht an und wird minimal größer */
+  /* Einfache Bilder (Problem, Über uns): Standard-Hover wie Karten und Stimmen: 2 px hoch, --shadow-lift, kein Zoom */
   .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
-  .photo:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-lift); }
+  .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
   @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }

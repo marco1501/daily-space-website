@@ -63,5 +63,7 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 <style is:global>
   body { padding-bottom: 0; }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }
-  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
+  .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
 </style>

@@ -127,6 +127,18 @@ a { color: var(--color-link); }
 @media (min-width: 40rem) { .col { grid-column: span var(--span-t, 8); } }
 @media (min-width: 64rem) { .col { grid-column: span var(--span-d, 12); } }
 
+/* Button gedrückt: 1 px unter der Ruhelage */
+.btn:active { transform: translateY(1px); box-shadow: var(--shadow-soft); transition-duration: 0.08s; }
+
+/* Scroll-Reveal (Muster aus DESIGN.md 5): 20 px hoch, opacity 0 -> 1, einmalig.
+   Die Klasse .reveal-on setzt das Skript in Base.astro; ohne JS oder bei "weniger Bewegung" bleibt alles sichtbar. */
+.reveal-on [data-reveal] {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity var(--duration-base) var(--ease-soft), transform var(--duration-base) var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }

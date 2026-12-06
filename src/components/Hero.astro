@@ -73,15 +73,17 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
     .ds-hero__media :global(.phone) { display: none; }
     .ds-hero { position: relative; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; }
     .ds-hero__grid { width: 100%; }
-    /* Parallax: Text läuft hinterher und blendet aus, App und Lichtkreise ziehen mit eigener Geschwindigkeit */
-    .ds-hero__text { position: relative; z-index: 2; transform: translate3d(0, calc(var(--py) * 0.3px), 0); opacity: calc(1 - var(--py) / 900); will-change: transform; }
-    .ds-hero__media { position: relative; z-index: 1; transform: translate3d(0, calc(var(--py) * -0.08px), 0) scale(calc(1 + var(--py) * 0.00008)); will-change: transform; }
+    /* Text und App bewegen sich gleich: gleiche Richtung, gleiche Geschwindigkeit, gleiches Ausblenden (kein Auseinanderfliegen) */
+    .ds-hero__text, .ds-hero__media { transform: translate3d(0, calc(var(--py) * 0.3px), 0); opacity: calc(1 - var(--py) / 900); will-change: transform, opacity; }
+    .ds-hero__text { position: relative; z-index: 2; }
+    .ds-hero__media { position: relative; z-index: 1; }
     .ds-hero__orb { display: block; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; will-change: transform; filter: blur(2px); }
     .ds-hero__orb--a { width: 34rem; height: 34rem; left: -10rem; top: 4rem; background: radial-gradient(circle, rgb(255 255 255 / 0.20), transparent 68%); transform: translate3d(0, calc(var(--py) * 0.45px), 0); }
-    .ds-hero__orb--b { width: 28rem; height: 28rem; right: 8%; bottom: -6rem; background: radial-gradient(circle, rgb(255 255 255 / 0.16), transparent 68%); transform: translate3d(0, calc(var(--py) * -0.22px), 0); }
-    .ds-hero { padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8); }
+    .ds-hero__orb--b { width: 28rem; height: 28rem; right: 8%; bottom: -6rem; background: radial-gradient(circle, rgb(255 255 255 / 0.16), transparent 68%); transform: translate3d(0, calc(var(--py) * 0.45px), 0); }
+    /* Inhalt mittig im ersten Bildschirm: Hero ist 120 % hoch, unten kommen 20 % Innenabstand zusätzlich dazu */
+    .ds-hero { --hero-pt: calc(var(--header-height) + var(--space-7)); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20vh); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20svh); }
     .ds-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
     .ds-hero__media { margin-right: calc(var(--gutter) * -0.75); }
   }
-  @media (min-width: 64rem) { .ds-hero { padding-block: calc(var(--header-height) + var(--space-8)) var(--space-9); } }
+  @media (min-width: 64rem) { .ds-hero { --hero-pt: calc(var(--header-height) + var(--space-8)); } }
 </style>

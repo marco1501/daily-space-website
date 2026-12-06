@@ -69,5 +69,12 @@ const { items, label = 'Spaces' } = Astro.props;
     .ds-panels:hover .ds-panel:not(:hover) :is(.ds-panel__text, .ds-panel__topics) { opacity: 0; transform: translateY(8px); transition-delay: 0s; }
     .ds-panels:hover .ds-panel:not(:hover):focus-visible { flex-grow: 1; box-shadow: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .ds-panel, .ds-panel__text, .ds-panel__topics { transition: none; } }
+  /* Weniger Bewegung: Text und Themen stehen immer da, nichts blendet erst bei Hover ein (Handy: Flächen so hoch wie ihr Inhalt) */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-panel, .ds-panel__text, .ds-panel__topics { transition: none; }
+    .ds-panel__text, .ds-panel__topics { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 47.9375rem) {
+    .ds-panel, .ds-panel.is-open, .ds-panel:focus-visible { height: auto; }
+  }
 </style>

@@ -38,6 +38,7 @@ const { homeHref, claim, links, copyright = '© Daily Space' } = Astro.props;
     display: inline-flex; align-items: center; min-height: var(--tap-min);
     color: var(--color-ink); text-underline-offset: 0.2em;
   }
+  .site-footer a { transition: color var(--duration-fast) var(--ease-soft); }
   .site-footer a:hover { color: var(--color-link); }
   .site-footer__copy { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
 </style>
