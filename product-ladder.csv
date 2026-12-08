@@ -1,0 +1,12 @@
+Stufe,Angebot,Preis,Journey-Phase,Funnel-Stufe,Status,Hinweis
+Freebie,"Gratis-Version der App (Free), bis zum Start Warteliste","0 €",Decision,Lower Funnel,jetzt,"Grenzen von Free: offen"
+Freebie (Zusatz),"Vorlagen-Paket oder Checkliste gegen E-Mail",offen,Consideration,Mid Funnel,später,
+Tripwire,"–","–","–","–","nicht nötig","Vorlagenpaket später, falls Nachfrage da ist"
+Door Opener,"Premium-Testmonat, kostenlos, ohne Zahlungsdaten","0 € für 30 Tage",Decision,Lower Funnel,jetzt,"Dauer 30 Tage angenommen"
+Signature Offer,"Daily Space Premium (Abo)","9 €/Monat oder 99 €/Jahr",Decision,Lower Funnel,jetzt,"Preise vorläufig, keine Lifetime-Zahlung"
+Signature Offer (Studierende),"Daily Space Premium für Studierende","5 €/Monat oder 49 €/Jahr",Decision,Lower Funnel,jetzt,"Nachweis des Studierendenstatus: offen"
+Flagship,"Familienplan","199 €/Jahr",Advocacy,Loyalty,später,"Personenzahl und Monatspreis: offen"
+Flagship,"Team / Enterprise","auf Anfrage, individuell verhandelt",Advocacy,Loyalty,später,"Verkauf im persönlichen Gespräch (zweiter Verkaufsweg)"
+Retention / Upsell,"Jahresabo als Bindung","99 €/Jahr bzw. 49 €/Jahr",Retention,Loyalty,jetzt,
+Retention,"Tutorial-Videos für Premium-Kunden","im Preis enthalten",Retention,Loyalty,später,
+Retention (Empfehlung),"Freunde werben: 3 Monate Premium gratis für beide","0 € (Wert ca. 27 € je Person)",Advocacy,Loyalty,später,"Obergrenze: offen"

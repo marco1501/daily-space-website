@@ -193,6 +193,48 @@ Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann e
 
 Button „Auf die Warteliste setzen“ (→ Formular) · Visual: App-Mockups **[Entwurf, nicht echte Screenshots]**
 
+### 4.7 Kommerzialisierung **[vorläufig, Stand 08.12.2026]**
+
+**Commercial Motion:** App zuerst. Menschen laden die Gratis-Version, testen Premium einen Monat und kaufen selbst online. Zubringer ist die Community (Reddit, LinkedIn, Freelancer-Gruppen, Instagram, TikTok, Xing). Ausnahme: Team/Enterprise wird im persönlichen Gespräch verhandelt.
+
+**Signature Offer:** Daily Space Premium, die Desktop- und Web-App mit allen Spaces für Privatleute, Selbständige und Studierende, als Abo. Keine Lifetime-Zahlung.
+
+**Product Ladder**
+
+| Stufe | Angebot | Preis | Journey-Phase | Funnel | Status |
+|---|---|---|---|---|---|
+| Freebie | Gratis-Version (Free), bis zum Start Warteliste | 0 € | Decision | Lower | jetzt |
+| Freebie (Zusatz) | Vorlagen-Paket oder Checkliste gegen E-Mail | offen | Consideration | Mid | später |
+| Tripwire | – | – | – | – | nicht nötig |
+| Door Opener | Premium-Testmonat, kostenlos, ohne Zahlungsdaten | 0 € für 30 Tage (Dauer angenommen) | Decision | Lower | jetzt |
+| Signature Offer | Premium | 9 €/Monat oder 99 €/Jahr | Decision | Lower | jetzt |
+| Signature (Studierende) | Premium für Studierende | 5 €/Monat oder 49 €/Jahr | Decision | Lower | jetzt |
+| Flagship | Familienplan | 199 €/Jahr (Personenzahl und Monatspreis offen) | Advocacy | Loyalty | später |
+| Flagship | Team / Enterprise | auf Anfrage, individuell verhandelt | Advocacy | Loyalty | später |
+| Retention / Upsell | Jahresabo als Bindung | 99 € bzw. 49 € pro Jahr | Retention | Loyalty | jetzt |
+| Retention | Tutorial-Videos für Premium-Kunden | enthalten | Retention | Loyalty | später |
+| Retention | Freunde werben: 3 Monate Premium gratis für beide | 0 € (Obergrenze offen) | Advocacy | Loyalty | später |
+
+**Door Opener:** Premium-Testmonat, kostenlos und ohne Zahlungsdaten. Geprüft mit den vier Fragen: in fünf Sekunden verständlich, kleine Hürde, führt logisch zu Premium, lässt Premium nicht billig wirken. Die Live-Demo im Browser kommt später, sobald die Web-App steht.
+
+**Übergabepunkt:** Besucher:in wird zum Kontakt bei der Registrierung im Free-Tarif (bis zum Start: Eintrag auf der Warteliste). Weicherer Übergang für alle, die noch nicht testen wollen: Newsletter (Kanal offen). Danach übernimmt Daily Space mit Onboarding statt mit Reichweiten-Inhalten.
+
+**Kommerz-Map** (Journey → Ladder → Website)
+
+| Phase | Frage im Kopf | Angebot | Touchpoint / Seite | Nächster Schritt | Funnel-KPI |
+|---|---|---|---|---|---|
+| Awareness | „Moment, geht das nur mir so?“ | kein Angebot, Beiträge ohne Werbebotschaft | Social Media, Reddit; Home | Home ansehen | Reichweite, Website-Besuche |
+| Consideration | „Welche Lösungen gibt es dafür?“ | Free zeigen | Angebot (FAQ), Über uns, `/start`; Ratgeber und Vergleichsseite offen | Gratis-Version holen oder Warteliste | Besuche Angebot und FAQ, Newsletter (offen) |
+| Decision | „Warum genau die? Und warum jetzt?“ | Free, Testmonat, Premium | Angebot (Preise), Download, Danke, `/start`, Kontakt | Free holen, Testmonat starten, Premium wählen | Registrierungen Free, Start Testmonat, Wechsel ins Abo |
+| Retention | „Hat sich das gelohnt? Bleibe ich?“ | Jahresabo, Tutorial-Videos (später) | Danke-Seite, Willkommensmail (offen), App | Erste Kundenakte anlegen | Erster Kunde angelegt, wöchentliche Nutzung, Abrechnung erstellt |
+| Advocacy | „Das muss ich jemandem erzählen.“ | Freunde werben, Familienplan, Team (alle später) | Empfehlungslink in der App, Kontakt | Link teilen, Team-Anfrage | Empfehlungslinks genutzt, weitere Spaces, Upgrade Familienplan |
+
+**Offen:** Grenzen von Free, Dauer des Testmonats, Nachweis Studierendenstatus, Personenzahl und Monatspreis Familienplan, Obergrenze bei „Freunde werben“, Newsletter und Willkommensmail (Mail-Tool), Ratgeber und Vergleichsseite, Abrechnung. Datenschutz-Versprechen (EU-Hosting, DSGVO) erst nach Klärung kommunizieren. Hinweis: Abschnitt 4.4 sagt „Premium gibt es vorerst nicht zu kaufen“; der Testmonat gilt erst ab Start der App.
+
+**Studierendenpreis (Entscheidung Marco, 08.12.2026):** bleibt bei 5 €/Monat oder 49 €/Jahr, obwohl Notion Plus für Studierende kostenlos anbietet.
+
+**Wettbewerb auf der Ladder** (Stand 08.12.2026, Details und Quellen in `wettbewerb-product-ladder.md`): Notion Free 0 €, Plus 9,50 €/Monat, Business 19,50 €, Enterprise auf Anfrage; Plus für Studierende kostenlos. Todoist Beginner 0 $, Pro 5 $/Monat bei Jahreszahlung (60 $/Jahr), Business 8 $/Nutzer:in. Weder Notion noch Todoist zeigen auf den Preisseiten einen Testzeitraum, einen Familientarif oder ein Empfehlungsprogramm (nicht gefunden).
+
 ---
 
 ## 5. Formular, Danke-Seite und CRM
