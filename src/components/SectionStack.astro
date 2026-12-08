@@ -1,0 +1,60 @@
+---
+// Section "Reihen untereinander": Titel plus Einträge als breite, farbige Reihen, nie drei Kacheln nebeneinander.
+// Varianten: space = Space-Farben mit Verlauf (Tag links), brand = Markenverlauf mit großer Nummer, soft = graue Reihen mit Space-Tag.
+interface Item { title: string; text: string; tag?: string; space?: 'privat' | 'arbeit' | 'studium'; }
+interface Props { title: string; intro?: string; bg?: 'bg' | 'white' | 'soft'; variant?: 'space' | 'brand' | 'soft'; items: Item[]; id?: string; }
+const { title, intro, bg = 'white', variant = 'brand', items, id } = Astro.props;
+---
+<section class={`section section--${bg}`} id={id}>
+  <div class="container">
+    <h2>{title}</h2>
+    {intro && <p class="sc__intro">{intro}</p>}
+    <ol class={`sc sc--${variant}`}>
+      {items.map((it, i) => (
+        <li class={`sc__row${it.space ? ` sc__row--${it.space}` : ''}`}>
+          <div class="sc__mark">
+            {variant === 'brand' ? <span class="sc__num" aria-hidden="true">{i + 1}</span> : it.tag && <span class="sc__chip">{it.tag}</span>}
+          </div>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .sc__intro { max-width: 60ch; margin-bottom: var(--space-5); }
+  .sc { display: grid; gap: var(--space-4); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+  .sc__row {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-items: start;
+    padding: var(--space-5); border-radius: var(--radius-lg); color: #fff;
+  }
+  .sc__row h3 { margin: 0; }
+  .sc__row p { margin: 0; max-width: 56ch; color: rgb(255 255 255 / 0.94); }
+  .sc__mark { min-height: 1.75rem; display: flex; align-items: center; }
+  @media (min-width: 48rem) {
+    .sc__row { grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-6); padding: var(--space-6); align-items: center; }
+  }
+
+  /* brand: Verlaufsstücke aus der Marke, jede Reihe ein anderer Abschnitt */
+  .sc--brand .sc__row:nth-child(3n + 1) { background: linear-gradient(135deg, #15418d, #623170); }
+  .sc--brand .sc__row:nth-child(3n + 2) { background: linear-gradient(135deg, #623170, #ae2153); }
+  .sc--brand .sc__row:nth-child(3n) { background: linear-gradient(135deg, #15418d, #ae2153); }
+  .sc__num { font: var(--weight-heading-sm) clamp(2.5rem, 2rem + 2vw, 3.75rem)/1 var(--font-heading); }
+
+  /* space: Space-Farbe mit leichtem Verlauf, Tag als helle Pille */
+  .sc__row--privat { background: linear-gradient(135deg, #0d4390, color-mix(in srgb, #0d4390 55%, #623170)); }
+  .sc__row--arbeit { background: linear-gradient(135deg, #623170, color-mix(in srgb, #623170 55%, #b61f50)); }
+  .sc__row--studium { background: linear-gradient(135deg, #b61f50, color-mix(in srgb, #b61f50 55%, #623170)); }
+  .sc__chip { background: rgb(255 255 255 / 0.2); color: #fff; border-radius: var(--radius-pill); padding: 0.2rem 0.85rem; font: var(--weight-strong) var(--text-sm)/1.4 var(--font-body); }
+
+  /* soft: graue Reihen, Tag in Space-Farbe */
+  .sc--soft .sc__row { background: var(--color-soft); color: var(--color-ink); }
+  .sc--soft .sc__row p { color: var(--color-ink-muted); }
+  .sc--soft .sc__chip { color: #fff; }
+  .sc--soft .sc__row--privat .sc__chip { background: var(--color-space-privat); }
+  .sc--soft .sc__row--arbeit .sc__chip { background: var(--color-space-arbeit); }
+  .sc--soft .sc__row--studium .sc__chip { background: var(--color-space-studium); }
+  .sc--soft .sc__row--privat, .sc--soft .sc__row--arbeit, .sc--soft .sc__row--studium { background: var(--color-soft); }
+</style>

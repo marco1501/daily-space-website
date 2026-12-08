@@ -7,7 +7,10 @@ import PageHead from '../../components/PageHead.astro';
 import SectionCards from '../../components/SectionCards.astro';
 import SectionTextImage from '../../components/SectionTextImage.astro';
 import SectionCta from '../../components/SectionCta.astro';
+import ViewShowcase from '../../components/ViewShowcase.astro';
 import Card from '../../components/Card.astro';
+import SectionStack from '../../components/SectionStack.astro';
+import PriceCards from '../../components/PriceCards.astro';
 import Accordion from '../../components/Accordion.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
@@ -19,6 +22,12 @@ import home from '../../texte/de/home.json';
 import t from '../../texte/de/angebot.json';
 
 const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
+type Sp = 'privat' | 'arbeit' | 'studium';
+const fuerWen = t.fuerWen.karten.map((k) => ({ title: k.titel, text: k.text, tag: k.tag, space: k.space as Sp }));
+const spaces = t.spaces.karten.map((k) => ({ title: k.titel, text: k.text, tag: k.tag, space: k.space as Sp }));
+const schritte = home.schritte.schritte.map((s) => ({ title: s.titel, text: s.text }));
+// Punkte je Preiskarte aus der Tabelle: "ja" heißt dabei, die Funktion ist enthalten
+const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'ja' ? z[0] : `${z[0]}: ${z[col]}`));
 ---
 <Base title={t.seiteTitel} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
@@ -27,13 +36,15 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
 
-    <SectionCards title={t.fuerWen.titel} intro={t.fuerWen.nicht} bg="white">
-      {t.fuerWen.karten.map((k) => (
-        <div style="--span-d: 4; --span-t: 8">
-          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'} tone="soft"><p>{k.text}</p></Card>
-        </div>
-      ))}
-    </SectionCards>
+    <SectionStack title={t.fuerWen.titel} intro={t.fuerWen.nicht} bg="white" variant="space" items={fuerWen} />
+
+    <section class="section section--bg" aria-labelledby="ansichten-titel">
+      <div class="container">
+        <h2 id="ansichten-titel">{t.ansichten.titel}</h2>
+        <p class="intro">{t.ansichten.einleitung}</p>
+        <ViewShowcase legend={t.ansichten.legend} caption={t.ansichten.caption} sr={t.ansichten.sr} />
+      </div>
+    </section>
 
     <SectionCards title={t.funktionen.titel} bg="soft">
       {t.funktionen.karten.map((k) => (
@@ -43,26 +54,14 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
       ))}
     </SectionCards>
 
-    <SectionCards title={t.spaces.titel} bg="white">
-      {t.spaces.karten.map((k) => (
-        <div style="--span-d: 4; --span-t: 8">
-          <Card title={k.titel} tag={k.tag} space={k.space as 'privat' | 'arbeit' | 'studium'} tone="soft"><p>{k.text}</p></Card>
-        </div>
-      ))}
-    </SectionCards>
+    <SectionStack title={t.spaces.titel} bg="white" variant="soft" items={spaces} />
 
     <SectionTextImage title={t.mail.titel} bg="soft">
       <p>{t.mail.text}</p>
       <img slot="media" class="photo" src="/images/haende-laptop.jpg" alt={t.mail.bildAlt} width="1400" height="933" loading="lazy" />
     </SectionTextImage>
 
-    <SectionCards title={t.ablauf.titel} bg="white">
-      {home.schritte.schritte.map((st, i) => (
-        <div style="--span-d: 4; --span-t: 8">
-          <Card title={st.titel} tag={`Schritt ${i + 1} von ${home.schritte.schritte.length}`} tone="soft"><p>{st.text}</p></Card>
-        </div>
-      ))}
-    </SectionCards>
+    <SectionStack title={t.ablauf.titel} bg="white" variant="brand" items={schritte} />
 
     <section class="section section--soft" aria-labelledby="beweise-titel">
       <div class="container">
@@ -75,23 +74,12 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
       <div class="container">
         <h2 id="preise-titel">{t.preise.titel}</h2>
         <p class="intro">{t.preise.text}</p>
-        <div class="table-wrap">
-          <table class="preise">
-            <caption>{t.preise.tabelle.beschriftung}</caption>
-            <thead>
-              <tr>{t.preise.tabelle.kopf.map((h, i) => <th scope="col">{i === 0 ? 'Funktion' : h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {t.preise.tabelle.zeilen.map((z) => (
-                <tr>
-                  <th scope="row">{z[0]}</th>
-                  <td>{z[1]}</td>
-                  <td>{z[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PriceCards
+          label={t.preise.tabelle.beschriftung}
+          note={t.preise.tabelle.beschriftung}
+          free={{ ...t.preise.karten.free, punkte: punkte(1) }}
+          premium={{ ...t.preise.karten.premium, punkte: punkte(2) }}
+        />
         <p class="intro">{t.preise.hinweis}</p>
       </div>
     </section>
@@ -122,9 +110,4 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
   .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
   .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
-  .table-wrap { overflow-x: auto; margin-bottom: var(--space-5); }
-  .preise { width: 100%; border-collapse: collapse; min-width: 36rem; }
-  .preise caption { text-align: left; padding-bottom: var(--space-3); color: var(--color-ink-muted); }
-  .preise th, .preise td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line, #E6E6E6); vertical-align: top; }
-  .preise thead th { font-family: var(--font-heading); }
 </style>

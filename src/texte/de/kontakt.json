@@ -2,7 +2,7 @@
   "seiteTitel": "Daily Space Kontakt: Schreib uns",
   "kopf": {
     "titel": "Daily Space Kontakt: Schreib uns",
-    "text": "Du schreibst direkt dem Gründer. [Platzhalter: Antwortzeit, zum Beispiel „innerhalb von … Werktagen“]"
+    "text": "Du schreibst direkt mir. [Platzhalter: Antwortzeit, zum Beispiel „innerhalb von … Werktagen“]"
   },
   "kanal": {
     "titel": "So erreichst du uns",
@@ -10,7 +10,7 @@
   },
   "feedback": {
     "titel": "Feedback zu Daily Space",
-    "text": "Sag uns, was dir fehlt, was nicht klar ist oder was dich stört. Der Gründer liest mit. [Platzhalter: Kanal für Feedback]"
+    "text": "Sag mir, was dir fehlt, was nicht klar ist oder was dich stört. Ich lese mit. [Platzhalter: Kanal für Feedback]"
   },
   "support": {
     "titel": "Support",
@@ -25,7 +25,7 @@
       },
       {
         "frage": "Wo gebe ich Feedback zu Daily Space?",
-        "antwort": "Auf dieser Seite, der Gründer liest mit. [Platzhalter: Kanal noch offen]"
+        "antwort": "Auf dieser Seite, ich lese mit. [Platzhalter: Kanal noch offen]"
       },
       {
         "frage": "Wo bekomme ich Support?",
@@ -64,7 +64,7 @@
         "text": "Ein paar Zeilen reichen. Je konkreter, desto besser können wir antworten."
       },
       {
-        "titel": "Der Gründer antwortet",
+        "titel": "Ich antworte",
         "text": "Du bekommst eine persönliche Antwort. [Platzhalter: Antwortzeit]"
       },
       {

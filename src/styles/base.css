@@ -31,6 +31,10 @@ h1 { font-size: var(--text-2xl); }
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-lg); font-weight: var(--weight-heading-sm); }
 
+/* H1, H2 und H3 in Versalien (passt zur Wortmarke), Laufweite 0,04 em. Quelltext bleibt normal geschrieben.
+   Fragen im Akkordeon, Zitate und Fließtext bleiben gemischt (lange Sätze in Versalien lesen sich schlecht). */
+h1, h2, h3 { text-transform: uppercase; letter-spacing: 0.04em; }
+
 p { margin: 0 0 var(--space-4); max-width: 70ch; }
 strong { font-weight: var(--weight-strong); }
 ul, ol { margin: 0; padding: 0; list-style: none; }

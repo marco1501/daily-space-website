@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vorher / Nachher · Daily Space Website</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --blau: #0D4390; --himbeere: #B61F50; --ink: #16181C; --bg: #F6F6F7; --line: #E6E6E6; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+    .bar h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .group { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+    .seg { display: inline-flex; background: #EEEEF0; border-radius: 999px; padding: 4px; }
+    .seg button { border: 0; background: transparent; font: inherit; font-weight: 500; padding: 8px 18px; border-radius: 999px; cursor: pointer; color: var(--ink); min-height: 40px; }
+    .seg button[aria-pressed="true"] { background: linear-gradient(135deg, #15418D, #AE2153); color: #fff; }
+    .seg button:focus-visible, select:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+    select { font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; min-height: 40px; }
+    .hint { margin-left: auto; font-size: 13px; color: #5B5F66; }
+    .stage { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 16px; padding: 16px; overflow: hidden; }
+    .pane { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; max-width: 100%; transition: max-width .25s ease; }
+    .stage[data-device="handy"] .pane { max-width: 390px; flex: 0 1 390px; }
+    .pane header { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: none; }
+    .stage[data-mode="beide"] .pane header { display: block; }
+    iframe { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 6px 24px rgb(22 24 28 / .08); }
+    .stage[data-mode="alt"] .pane--neu, .stage[data-mode="neu"] .pane--alt { display: none; }
+    @media (prefers-reduced-motion: reduce) { .pane { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Vorher / Nachher</h1>
+    <div class="group" role="group" aria-label="Version">
+      <div class="seg">
+        <button type="button" data-mode="alt" aria-pressed="false">Vorher</button>
+        <button type="button" data-mode="neu" aria-pressed="true">Nachher</button>
+        <button type="button" data-mode="beide" aria-pressed="false">Nebeneinander</button>
+      </div>
+    </div>
+    <label class="group">Seite
+      <select id="seite">
+        <option value="de/">Home</option>
+        <option value="de/angebot/">Angebot</option>
+        <option value="de/ueber-uns/">Über uns</option>
+        <option value="de/kontakt/">Kontakt</option>
+        <option value="de/download/">Download</option>
+      </select>
+    </label>
+    <div class="group" role="group" aria-label="Gerät">
+      <div class="seg">
+        <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-device="handy" aria-pressed="false">Handy</button>
+      </div>
+    </div>
+    <span class="hint">Taste <kbd>Leertaste</kbd> oder <kbd>←</kbd> <kbd>→</kbd> wechselt zwischen Vorher und Nachher</span>
+  </div>
+
+  <main class="stage" id="stage" data-mode="neu" data-device="desktop">
+    <section class="pane pane--alt" aria-label="Vorher">
+      <header>Vorher</header>
+      <iframe id="alt" title="Website vorher" src="/vorher/de/index.html"></iframe>
+    </section>
+    <section class="pane pane--neu" aria-label="Nachher">
+      <header>Nachher</header>
+      <iframe id="neu" title="Website nachher" src="/de/"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const alt = document.getElementById('alt');
+    const neu = document.getElementById('neu');
+    const seite = document.getElementById('seite');
+    const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+
+    function setMode(m) { stage.dataset.mode = m; press('[data-mode]', 'mode', m); }
+    function setDevice(d) { stage.dataset.device = d; press('[data-device]', 'device', d); }
+    function load() { alt.src = '/vorher/' + seite.value + 'index.html'; neu.src = '/' + seite.value; }
+
+    document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    document.querySelectorAll('button[data-device]').forEach(b => b.addEventListener('click', () => setDevice(b.dataset.device)));
+    seite.addEventListener('change', load);
+
+    // Leertaste und Pfeile schalten um (nicht, wenn gerade ein Auswahlfeld aktiv ist)
+    addEventListener('keydown', (e) => {
+      if (['SELECT', 'INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        setMode(stage.dataset.mode === 'alt' ? 'neu' : 'alt');
+      }
+    });
+  </script>
+</body>
+</html>

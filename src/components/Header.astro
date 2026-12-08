@@ -144,7 +144,9 @@ const { links, homeHref, current, overlay = false, menuLabel = 'Menü', themeLab
   .site-header__nav a {
     display: flex; align-items: center; justify-content: center;
     min-height: 4rem; padding: var(--space-2) var(--space-5);
-    font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: var(--text-xl); line-height: var(--leading-tight);
+    font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem); line-height: var(--leading-tight);
+    /* Menüpunkte in Versalien wie die Überschriften; ::after (Breitenreserve) erbt es mit */
+    text-transform: uppercase; letter-spacing: 0.04em;
     color: var(--color-ink); text-decoration: none; text-align: center;
   }
   /* Hover und Tastaturfokus: Schrift wird dicker (Comfortaa 700). Die fette Breite ist per ::after schon reserviert,

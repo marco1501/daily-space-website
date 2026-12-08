@@ -6,8 +6,8 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PageHead from '../../components/PageHead.astro';
 import SectionCta from '../../components/SectionCta.astro';
-import SectionCards from '../../components/SectionCards.astro';
-import Card from '../../components/Card.astro';
+import SectionStack from '../../components/SectionStack.astro';
+import InfoTiles from '../../components/InfoTiles.astro';
 import Accordion from '../../components/Accordion.astro';
 import FormField from '../../components/FormField.astro';
 import FormCheckbox from '../../components/FormCheckbox.astro';
@@ -22,6 +22,8 @@ import home from '../../texte/de/home.json';
 import t from '../../texte/de/kontakt.json';
 
 const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
+const infos = [t.kanal, t.feedback, t.support, t.ort].map((i) => ({ title: i.titel, text: i.text }));
+const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
 ---
 <Base title={t.seiteTitel} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
@@ -30,24 +32,9 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
 
-    <section class="section section--white" id="kanal" aria-labelledby="kanal-titel">
-      <div class="container grid">
-        <div class="col" style="--span-d: 4; --span-t: 8">
-          <h2 id="kanal-titel">{t.kanal.titel}</h2>
-          <p>{t.kanal.text}</p>
-        </div>
-        <div class="col" style="--span-d: 4; --span-t: 4">
-          <h2>{t.feedback.titel}</h2>
-          <p>{t.feedback.text}</p>
-        </div>
-        <div class="col" style="--span-d: 4; --span-t: 4">
-          <h2>{t.support.titel}</h2>
-          <p>{t.support.text}</p>
-        </div>
-        <div class="col" style="--span-d: 4; --span-t: 8">
-          <h2>{t.ort.titel}</h2>
-          <p>{t.ort.text}</p>
-        </div>
+    <section class="section section--white" id="kanal">
+      <div class="container">
+        <InfoTiles items={infos} />
       </div>
     </section>
 
@@ -70,13 +57,7 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
       </div>
     </section>
 
-    <SectionCards title={t.danach.titel} bg="white">
-      {t.danach.schritte.map((st, i) => (
-        <div style="--span-d: 4; --span-t: 8">
-          <Card title={st.titel} tag={`${i + 1} von ${t.danach.schritte.length}`} tone="soft"><p>{st.text}</p></Card>
-        </div>
-      ))}
-    </SectionCards>
+    <SectionStack title={t.danach.titel} bg="white" variant="brand" items={danach} />
 
     <section class="section section--soft" aria-labelledby="faq-titel">
       <div class="container grid">

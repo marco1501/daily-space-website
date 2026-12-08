@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/vorher/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/vorher/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/vorher/favicon-32.png"><link rel="apple-touch-icon" href="/vorher/apple-touch-icon.png"><meta name="theme-color" content="#0D4390"><!-- Startwert für Hell/Dunkel vor dem ersten Zeichnen (kein Flackern): gespeicherte Wahl, sonst Systemeinstellung --><script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('ds-theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script><title>Contact · Daily Space</title><link rel="stylesheet" href="/vorher/_astro/Base.B1YFzRoO.css"></head><body><h1>Contact</h1><!-- Scroll-Reveal: nur wenn Bewegung erlaubt ist; Elemente erscheinen einmal beim Eintreten (20 px hoch, gestaffelt 40 ms) --><script>
+      (function () {
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var sel = '.section .container > *:not(.grid):not(script):not(style),.section .container.grid > .col, .section .ds-cards > *, .ds-cta .col';
+        var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+        if (!els.length) return;
+        var seen = new Map();
+        els.forEach(function (el) {
+          var n = seen.get(el.parentNode) || 0;
+          seen.set(el.parentNode, n + 1);
+          el.setAttribute('data-reveal', '');
+          el.style.setProperty('--reveal-delay', Math.min(n, 6) * 40 + 'ms');
+        });
+        document.documentElement.classList.add('reveal-on');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var t = e.target;
+            t.classList.add('is-in');
+            io.unobserve(t);
+            // Danach Reveal-Zustand entfernen, damit Hover (z. B. Karten heben sich) wieder greift
+            setTimeout(function () { t.removeAttribute('data-reveal'); t.classList.remove('is-in'); t.style.removeProperty('--reveal-delay'); }, 350 + 6 * 40 + 100);
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script></body></html>

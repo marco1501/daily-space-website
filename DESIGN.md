@@ -72,6 +72,8 @@ Werte mit **(abgeleitet)** sind Vorschläge und stehen nicht im Markenhandbuch. 
 
 Seit 04.12.2026 filigraner: Überschriften und Text sind dünner als in Version 1.1 (vorher Comfortaa 700, Inter 400/500). Nur die Wortmarke bleibt bei Comfortaa 700.
 
+**Versalien (Markenregel, umgesetzt 08.12.2026):** H1, H2 und H3 stehen in Versalien, Laufweite 0,04 em (`text-transform: uppercase` in `base.css`, der Quelltext bleibt normal geschrieben). Seit 08.12.2026 abends auch H3 (Entscheidung Marco, passt besser zur Wortmarke; die Brand-Spec nennt H3 noch gemischt). Akkordeon-Fragen und Zitate bleiben gemischt. Längere H1/H2 brechen in Versalien breiter um, deshalb Überschriften kurz halten. Buttons bleiben gemischt, bis das Markenhandbuch entschieden hat.
+
 Beide lokal über `@fontsource`, kein Google-Fonts-Aufruf (Datenschutz). Fallback: `system-ui, sans-serif`.
 
 | Stufe | Token | Handy (375 px) | Tablet/Laptop (1024 px) | Maximum (ab ca. 1330 px) | Einsatz |
@@ -189,6 +191,9 @@ Details: `referenzen.md`. Farben und Schriften stammen aus dem Markenhandbuch.
 - 03.12.2026: Markenverlauf bleibt, aber nur als volle Fläche (Button, Hero, Abschluss).
 - 03.12.2026: Klein (14 px) nur für Tags und Bildunterschriften. Lesetext ist mindestens 16 px.
 - 03.12.2026 (Abgleich mit Markenhandbuch): Verlaufsbalken nur für Social Media, Verlauf im Logo bleibt; H1/H2 in Fast-Schwarz; Akzentbuttons mit dunkler Schrift, Primärbutton mit Verlauf und weißer Schrift.
+- 08.12.2026 · **Hero-Text neu:** H1 „Weißt du, was heute ansteht?“ (Frage statt Claim, Marco), Untertext „Familie, Job, Studium: ein Ort.“. Hero-H1 kleiner (`--text-hero` 28 bis 46 px), weil sie in Versalien steht. Das Hauptkeyword „Organisations-App“ steht nur noch im Seitentitel.
+- 08.12.2026 · **Mockups und Diagramme (Marco):** Keine seitlichen Farbstreifen oder „Klammern“ an Karten, Listenzeilen und Terminen (wirkt wie KI-Vorlage). Diagramme nehmen eine Farbe als Verlauf von dunkel nach hell. H3 ebenfalls in Versalien.
+- 08.12.2026 · **Überschriften in Versalien:** H1 und H2 per CSS in Versalien (Laufweite 0,04 em), H3 gemischt. Quelle: `Branding/Branding-Generator/daily-space-brand-spec.md`, Abschnitt „Überschriften in Versalien“. Offen: Gewicht (Brand-Spec Comfortaa 700, DESIGN.md Comfortaa 300) und Hero-Kontur in Versalien.
 - 03.12.2026 · **Rebranding auf Daily Space:** neue Farben (Blau `#0D4390`, Violett `#623170`, Himbeere `#B61F50`, Fast-Schwarz `#16181C`), Verläufe 135°, Space-Farben Privat/Arbeit/Studium mit weißer Schrift, neutrale Grauflächen statt Lavendel, neues Logo (App-Icon Kalender + „DAILY.SPACE“, Wortmarke immer in Versalien). Textverlauf jetzt auch für einen Teil der Hero-Überschrift erlaubt, Hero-H1 mit Kontur.
 - 04.12.2026 · **Filigranere Schrift:** Comfortaa 300 (H3 und kleine Überschriften 400), Inter 300 (Buttons und Betonung 400), Hero-Kontur entfällt, Wortmarke bleibt Comfortaa 700. Hero: Variante A (Verlaufsfläche) mit App-Ansicht in Perspektive.
 - 04.12.2026 · **Hero überarbeitet:** App-Ansicht steht ab 896 px neben dem Text (nicht darunter), Hero-H1 kleiner (`--text-hero`, 32 bis 56 px), Überschrift „Alles an einem Ort, ohne Chaos.“, Unterzeile „Daily Space ist dein täglicher Begleiter. Im Alltag, bei der Arbeit und im Studium.“ Weiße Buttons auf Verlaufsflächen (Hero, CTA-Band) in Comfortaa 400, Hover Himbeere `#B61F50` mit weißer Schrift. App-Ansicht zeigt Aufgaben, Monatskalender und Zeitplan mit Schlagschatten.

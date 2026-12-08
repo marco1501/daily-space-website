@@ -1,0 +1,42 @@
+---
+// Preise als zwei große Karten nebeneinander (Free und Premium) statt als Tabelle.
+// Free: helle Karte mit Verlaufsziffer. Premium: Markenverlauf mit weißer Schrift. Punkte kommen aus der Inhaltsdatei.
+interface Card { name: string; preis: string; einheit: string; alternativ?: string; punkte: string[]; }
+interface Props { free: Card; premium: Card; label: string; note?: string; }
+const { free, premium, label, note } = Astro.props;
+const cards = [{ ...free, kind: 'free' }, { ...premium, kind: 'premium' }];
+---
+<div class="pc" role="group" aria-label={label}>
+  {cards.map((c) => (
+    <article class={`pc__card pc__card--${c.kind}`}>
+      <h3>{c.name}</h3>
+      <p class="pc__price"><span class="pc__num">{c.preis}</span><span class="pc__unit">{c.einheit}</span></p>
+      {c.alternativ && <p class="pc__alt">{c.alternativ}</p>}
+      <ul class="pc__list">
+        {c.punkte.map((p) => <li>{p}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>
+{note && <p class="pc__note">{note}</p>}
+
+<style>
+  .pc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-bottom: var(--space-4); }
+  @media (min-width: 48rem) { .pc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
+  .pc__card { padding: var(--space-6); border-radius: var(--radius-lg); display: grid; gap: var(--space-3); align-content: start; }
+  .pc__card h3 { margin: 0; }
+  .pc__card--free { background: var(--color-surface); box-shadow: var(--shadow-soft); }
+  .pc__card--premium { background: var(--gradient-brand); color: #fff; box-shadow: var(--shadow-lift); }
+  .pc__price { margin: 0; display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+  .pc__num { font: var(--weight-heading) clamp(3.5rem, 2.5rem + 4vw, 5.5rem)/1 var(--font-heading); }
+  .pc__card--free .pc__num { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  :global(:root[data-theme='dark']) .pc__card--free .pc__num { background: var(--gradient-text-dark); -webkit-background-clip: text; background-clip: text; }
+  .pc__unit { font-size: var(--text-lg); color: var(--color-ink-muted); }
+  .pc__card--premium .pc__unit, .pc__card--premium .pc__alt { color: rgb(255 255 255 / 0.94); }
+  .pc__alt { margin: 0; color: var(--color-ink-muted); }
+  .pc__list { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+  .pc__list li { position: relative; padding-left: var(--space-6); }
+  .pc__list li::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 1rem; height: 0.55rem; border-left: 2px solid var(--color-link); border-bottom: 2px solid var(--color-link); transform: rotate(-45deg); }
+  .pc__card--premium .pc__list li::before { border-color: #fff; }
+  .pc__note { color: var(--color-ink-muted); font-size: var(--text-sm); margin: 0 0 var(--space-5); }
+</style>

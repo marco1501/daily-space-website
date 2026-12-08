@@ -14,6 +14,7 @@ import Slideshow from '../../components/Slideshow.astro';
 import SpacePanels from '../../components/SpacePanels.astro';
 import PhotoTestimonial from '../../components/PhotoTestimonial.astro';
 import SectionCta from '../../components/SectionCta.astro';
+import ViewShowcase from '../../components/ViewShowcase.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -67,6 +68,15 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
         <h2 id="loesung-titel">{home.loesung.titel}</h2>
         <p class="intro">{home.loesung.einleitung}</p>
         <SpacePanels items={spaces} />
+      </div>
+    </section>
+
+    <!-- 3b · Die App: Ansichten als Mockup -->
+    <section class="section section--bg" aria-labelledby="ansichten-titel">
+      <div class="container">
+        <h2 id="ansichten-titel">{home.ansichten.titel}</h2>
+        <p class="intro">{home.ansichten.einleitung}</p>
+        <ViewShowcase legend={home.ansichten.legend} caption={home.ansichten.caption} sr={home.ansichten.sr} />
       </div>
     </section>
 

@@ -1,0 +1,249 @@
+---
+// App-Ansichten als Mockup: Dieselben fünf Beispielaufgaben als Liste, Board, Kalender, Tabelle, Diagramm und Zeitleiste.
+// Umschalten per Radio-Buttons und :has(), ohne JavaScript. Reine Illustration (aria-hidden), Beispieldaten erfunden.
+// Quelle der Ansichten: App/docs/konzept/features/K-03-ansichten.md. Aussehen: App/docs/konzept/grafik.md (ruhig, Space-Streifen, runde Haken).
+interface Props { legend: string; caption: string; sr: string; }
+const { legend, caption, sr } = Astro.props;
+
+const views = [
+  { id: 'liste', label: 'Liste' },
+  { id: 'board', label: 'Board' },
+  { id: 'kalender', label: 'Kalender' },
+  { id: 'tabelle', label: 'Tabelle' },
+  { id: 'diagramm', label: 'Diagramm' },
+  { id: 'zeitleiste', label: 'Zeitleiste' },
+];
+// Die eine Sammlung, die alle Ansichten zeigen
+const items = [
+  { t: 'Angebot schreiben', s: 'In Arbeit', d: 'Mi 9.', h: 3, p: 60, day: 1, span: 2, due: 2 },
+  { t: 'Logo-Entwurf abstimmen', s: 'Offen', d: 'Do 10.', h: 1.5, p: 0, day: 2, span: 2, due: 3 },
+  { t: 'Kundentermin, 10:00', s: 'Offen', d: 'Do 10.', h: 1, p: 0, day: 3, span: 1, due: 3 },
+  { t: 'Rechnung schicken', s: 'Erledigt', d: 'Mo 7.', h: 0.5, p: 100, day: 0, span: 1, due: 0 },
+  { t: 'Texte freigeben', s: 'In Arbeit', d: 'Fr 11.', h: 2.5, p: 30, day: 3, span: 2, due: 4 },
+];
+const days = ['Mo 7.', 'Di 8.', 'Mi 9.', 'Do 10.', 'Fr 11.'];
+const cols = ['Offen', 'In Arbeit', 'Erledigt'];
+const maxH = Math.max(...items.map((i) => i.h));
+const sum = items.reduce((a, i) => a + i.h, 0).toLocaleString('de-DE');
+const fmt = (n: number) => n.toLocaleString('de-DE');
+---
+<figure class="vs">
+  <fieldset class="vs__radios">
+    <legend class="vs__sr">{legend}</legend>
+    {views.map((v, i) => (
+      <>
+        <input class="vs__radio" type="radio" name="ansicht" id={`vs-${v.id}`} checked={i === 0} />
+        <label class="vs__tab" for={`vs-${v.id}`} data-v={v.id}>{v.label}</label>
+      </>
+    ))}
+  </fieldset>
+
+  <div class="vs__win" aria-hidden="true">
+    <aside class="vs__side">
+      <p class="vs__side-h">Spaces</p>
+      <ul>
+        <li><i style="--c: var(--color-space-privat)"></i>Privat</li>
+        <li class="is-on"><i style="--c: var(--color-space-arbeit)"></i>Arbeit
+          <ul class="vs__pages"><li>Heute</li><li class="is-on">Projekte</li><li>Notizen</li></ul>
+        </li>
+        <li><i style="--c: var(--color-space-studium)"></i>Studium</li>
+      </ul>
+    </aside>
+
+    <div class="vs__main">
+      <div class="vs__head"><span class="vs__chip">Arbeit</span><strong>Projekte</strong></div>
+      <div class="vs__tabline">
+        {views.map((v) => <span data-v={v.id}>{v.label}</span>)}
+      </div>
+
+      <!-- Liste -->
+      <div class="vs__panel" data-v="liste">
+        <ul class="vs__list">
+          {items.map((i) => (
+            <li class:list={[i.s === 'Erledigt' && 'is-done']}>
+              <span class="vs__check"></span><span class="vs__t">{i.t}</span><span class="vs__d">{i.d}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Board -->
+      <div class="vs__panel" data-v="board">
+        <div class="vs__board">
+          {cols.map((c) => (
+            <div class="vs__col">
+              <p class="vs__col-h">{c}</p>
+              {items.filter((i) => i.s === c).map((i) => <div class="vs__card"><b>{i.t}</b><span>{i.d}</span></div>)}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Kalender -->
+      <div class="vs__panel" data-v="kalender">
+        <div class="vs__cal">
+          {days.map((d, n) => (
+            <div class:list={['vs__day', n === 1 && 'is-today']}>
+              <p>{d}</p>
+              {items.filter((i) => i.due === n).map((i) => <div class="vs__ev">{i.t}</div>)}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tabelle -->
+      <div class="vs__panel" data-v="tabelle">
+        <table class="vs__table">
+          <thead><tr><th>Aufgabe</th><th>Status</th><th>Fällig</th><th class="n">Stunden</th></tr></thead>
+          <tbody>
+            {items.map((i) => <tr><td>{i.t}</td><td>{i.s}</td><td>{i.d}</td><td class="n">{fmt(i.h)}</td></tr>)}
+          </tbody>
+          <tfoot><tr><td colspan="3">Summe</td><td class="n">{sum}</td></tr></tfoot>
+        </table>
+      </div>
+
+      <!-- Diagramm -->
+      <div class="vs__panel" data-v="diagramm">
+        <p class="vs__chart-h">Stunden pro Aufgabe</p>
+        <div class="vs__chart">
+          {items.slice().sort((a, b) => b.h - a.h).map((i) => (
+            <div class="vs__bar"><span>{i.t}</span><i style={`--w: ${(i.h / maxH) * 100}%`}></i><b>{fmt(i.h)} h</b></div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Zeitleiste -->
+      <div class="vs__panel" data-v="zeitleiste">
+        <div class="vs__gantt">
+          <div class="vs__g-head">{days.map((d) => <span>{d}</span>)}</div>
+          {items.map((i) => (
+            <div class="vs__g-row">
+              <i style={`--s: ${i.day}; --n: ${i.span}; --p: ${i.p}%`}><em>{i.t}</em></i>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="vs__sr">{sr}</p>
+  <figcaption class="vs__cap">{caption}</figcaption>
+</figure>
+
+<style>
+  .vs { margin: 0; }
+  .vs__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vs__radios { border: 0; padding: 0; margin: 0 0 var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); position: relative; }
+  .vs__radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .vs__tab {
+    min-height: var(--tap-min); display: inline-flex; align-items: center; padding: 0 var(--space-5);
+    border-radius: var(--radius-pill); background: var(--color-soft); color: var(--color-ink);
+    font: var(--weight-strong) var(--text-base)/1 var(--font-heading); cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft);
+  }
+  .vs__tab:hover { background: var(--color-line); }
+  .vs__radio:focus-visible + .vs__tab { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  .vs__radio:checked + .vs__tab { background: var(--gradient-brand); color: #fff; }
+
+  .vs__win {
+    display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-surface); color: var(--color-ink);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); overflow: hidden; font-size: var(--text-sm); line-height: 1.35;
+  }
+  @media (min-width: 40rem) { .vs__win { grid-template-columns: 11rem minmax(0, 1fr); } }
+  .vs__side { display: none; background: var(--color-soft); padding: var(--space-5) var(--space-4); }
+  @media (min-width: 40rem) { .vs__side { display: block; } }
+  .vs__side ul { display: grid; gap: var(--space-2); margin: 0; }
+  .vs__side li { display: grid; gap: var(--space-2); font-weight: var(--weight-strong); }
+  .vs__side li > i { display: none; }
+  .vs__side > ul > li { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-2); }
+  .vs__side > ul > li > i { display: block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); }
+  .vs__side-h { margin: 0 0 var(--space-3); font-size: 0.75rem; color: var(--color-ink-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .vs__pages { grid-column: 1 / -1; padding-left: var(--space-4); margin-top: var(--space-1) !important; color: var(--color-ink-muted); }
+  .vs__pages .is-on { color: var(--color-ink); font-weight: 600; }
+
+  .vs__main { padding: var(--space-5); min-width: 0; min-height: 21rem; }
+  .vs__head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); font-family: var(--font-heading); font-size: var(--text-lg); }
+  .vs__chip { background: var(--color-space-arbeit); color: var(--color-on-space); border-radius: var(--radius-pill); padding: 0.15rem 0.7rem; font: 500 0.75rem/1.4 var(--font-body); }
+  .vs__tabline { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); overflow-x: hidden; }
+  .vs__tabline span { padding-bottom: var(--space-2); color: var(--color-ink-muted); white-space: nowrap; border-bottom: 2px solid transparent; }
+
+  .vs__panel { display: none; }
+  /* aktive Ansicht: Radio gewählt, Panel und Tab im Fenster passend markieren */
+  .vs:has(#vs-liste:checked) .vs__panel[data-v='liste'],
+  .vs:has(#vs-board:checked) .vs__panel[data-v='board'],
+  .vs:has(#vs-kalender:checked) .vs__panel[data-v='kalender'],
+  .vs:has(#vs-tabelle:checked) .vs__panel[data-v='tabelle'],
+  .vs:has(#vs-diagramm:checked) .vs__panel[data-v='diagramm'],
+  .vs:has(#vs-zeitleiste:checked) .vs__panel[data-v='zeitleiste'] { display: block; animation: vs-in var(--duration-base) var(--ease-soft); }
+  .vs:has(#vs-liste:checked) .vs__tabline [data-v='liste'],
+  .vs:has(#vs-board:checked) .vs__tabline [data-v='board'],
+  .vs:has(#vs-kalender:checked) .vs__tabline [data-v='kalender'],
+  .vs:has(#vs-tabelle:checked) .vs__tabline [data-v='tabelle'],
+  .vs:has(#vs-diagramm:checked) .vs__tabline [data-v='diagramm'],
+  .vs:has(#vs-zeitleiste:checked) .vs__tabline [data-v='zeitleiste'] { color: var(--color-ink); border-bottom-color: var(--color-link); font-weight: 600; }
+  @keyframes vs-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Liste: runde Haken (Vorbild Microsoft To Do) */
+  .vs__list { display: grid; gap: var(--space-2); margin: 0; }
+  .vs__list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--color-bg); border-radius: var(--radius-sm); }
+  .vs__check { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--color-ink-muted); }
+  .is-done .vs__check { background: var(--color-blue); border-color: var(--color-blue); box-shadow: inset 0 0 0 3px var(--color-bg); }
+  .is-done .vs__t { text-decoration: line-through; color: var(--color-ink-muted); }
+  .vs__d { color: var(--color-ink-muted); }
+
+  /* Board */
+  .vs__board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .vs__col { background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-3); display: grid; gap: var(--space-2); align-content: start; min-height: 14rem; }
+  .vs__col-h { margin: 0; font-weight: 600; color: var(--color-ink-muted); }
+  .vs__card { background: var(--color-surface); border-radius: 0.6rem; padding: var(--space-3); box-shadow: var(--shadow-soft); display: grid; gap: 0.2rem; }
+  .vs__card b { font-weight: 500; }
+  .vs__card span { color: var(--color-ink-muted); font-size: 0.75rem; }
+
+  /* Kalender (Woche) */
+  .vs__cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+  .vs__day { background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2); min-height: 14rem; display: grid; gap: var(--space-2); align-content: start; }
+  .vs__day p { margin: 0; font-weight: 600; color: var(--color-ink-muted); }
+  .vs__day.is-today { background: color-mix(in srgb, var(--color-link) 14%, var(--color-bg)); }
+  .vs__day.is-today p { color: var(--color-link); }
+  .vs__ev { background: var(--color-space-arbeit); color: var(--color-on-space); border-radius: 0.5rem; padding: 0.3rem 0.45rem; font-size: 0.75rem; overflow-wrap: anywhere; }
+
+  /* Tabelle */
+  .vs__table { width: 100%; border-collapse: collapse; }
+  .vs__table th, .vs__table td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-line); }
+  .vs__table th { color: var(--color-ink-muted); font-weight: 500; }
+  .vs__table .n { text-align: right; }
+  .vs__table tfoot td { font-weight: 600; border-bottom: 0; }
+
+  /* Diagramm */
+  .vs__chart-h { margin: 0 0 var(--space-3); color: var(--color-ink-muted); }
+  .vs__chart { display: grid; gap: var(--space-3); }
+  .vs__bar { display: grid; grid-template-columns: minmax(6rem, 10rem) 1fr auto; align-items: center; gap: var(--space-3); }
+  /* Diagramme: eine Farbe als Verlauf von dunkel nach hell (Regel in DESIGN.md) */
+  .vs__bar i { display: block; height: 1.1rem; width: var(--w); border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-space-arbeit), color-mix(in srgb, var(--color-space-arbeit) 30%, #fff)); }
+  .vs__bar b { font-weight: 500; }
+
+  /* Zeitleiste (Gantt) */
+  .vs__gantt { display: grid; gap: var(--space-2); }
+  .vs__g-head, .vs__g-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .vs__g-head span { color: var(--color-ink-muted); font-weight: 500; border-left: 1px solid var(--color-line); padding-left: var(--space-2); }
+  .vs__g-row { background: var(--color-bg); border-radius: 0.6rem; padding: 0.3rem 0; }
+  .vs__g-row i {
+    grid-column: calc(var(--s) + 1) / span var(--n); position: relative; overflow: hidden; display: block;
+    background: color-mix(in srgb, var(--color-space-arbeit) 18%, var(--color-surface)); border-radius: var(--radius-pill); min-height: 1.6rem; margin-inline: 0.2rem;
+  }
+  .vs__g-row i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--color-space-arbeit) 45%, var(--color-surface)); }
+  .vs__g-row em { position: relative; font-style: normal; font-size: 0.75rem; padding: 0 0.7rem; line-height: 1.6rem; white-space: nowrap; color: var(--color-ink); }
+
+  .vs__cap { margin-top: var(--space-3); color: var(--color-ink-muted); font-size: var(--text-sm); }
+
+  @media (max-width: 39.9375rem) {
+    .vs__main { padding: var(--space-4); }
+    .vs__board { grid-template-columns: 1fr; }
+    .vs__col { min-height: 0; }
+    .vs__day { min-height: 0; padding: 0.3rem; }
+    .vs__ev { font-size: 0.65rem; }
+    .vs__bar { grid-template-columns: 1fr auto; }
+    .vs__bar span { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vs__panel { animation: none !important; } .vs__tab { transition: none; } }
+</style>

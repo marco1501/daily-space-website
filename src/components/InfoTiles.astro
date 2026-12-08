@@ -1,0 +1,26 @@
+---
+// Vier Infos als 2 × 2 Flächen mit Markenverläufen (Handy: untereinander). Titel bleiben H2, damit die Seitenstruktur stimmt.
+interface Item { title: string; text: string; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+---
+<div class="it">
+  {items.map((it) => (
+    <section class="it__tile">
+      <h2>{it.title}</h2>
+      <p>{it.text}</p>
+    </section>
+  ))}
+</div>
+
+<style>
+  .it { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  @media (min-width: 40rem) { .it { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
+  .it__tile { padding: var(--space-6); border-radius: var(--radius-lg); color: #fff; min-height: 11rem; display: grid; gap: var(--space-3); align-content: start; }
+  .it__tile h2 { margin: 0; font-size: var(--text-lg); }
+  .it__tile p { margin: 0; color: rgb(255 255 255 / 0.94); max-width: 40ch; }
+  .it__tile:nth-child(1) { background: linear-gradient(135deg, #15418d, #623170); }
+  .it__tile:nth-child(2) { background: linear-gradient(135deg, #623170, #ae2153); }
+  .it__tile:nth-child(3) { background: linear-gradient(135deg, #ae2153, #623170); }
+  .it__tile:nth-child(4) { background: linear-gradient(135deg, #15418d, #ae2153); }
+</style>

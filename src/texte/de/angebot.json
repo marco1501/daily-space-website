@@ -2,42 +2,42 @@
   "seiteTitel": "Aufgaben, Notizen und Projekte in einer App",
   "kopf": {
     "titel": "Aufgaben, Notizen und Projekte in einer App",
-    "text": "Fertig statt Baukasten: Daily Space bringt Struktur mit. Ein Projekt pro Kunde oder Vorhaben, getrennte Bereiche für Arbeit, Privates und Studium und ein ruhiges „Heute“. Du musst nichts bauen, bevor du anfangen kannst. Daily Space kommt als Desktop-App und als Web-App."
+    "text": "Daily Space ist ein Baukasten mit klaren Bildern: Du legst Spaces für Privat, Arbeit und Studium an, baust Seiten aus Bausteinen und zeigst dieselben Einträge als Liste, Board, Kalender oder Zeitleiste. Dazu kommt ein ruhiges „Heute“ über alle Bereiche. Daily Space kommt als Desktop-App und als Web-App."
   },
   "funktionen": {
     "titel": "Was Daily Space kann",
     "karten": [
       {
-        "titel": "Projektakte",
-        "text": "Alles, was zu einem Projekt gehört, liegt an einer Stelle: Notizen, Aufgaben und Mails. Du öffnest das Projekt, statt zu suchen."
+        "titel": "Seiten und Bausteine",
+        "text": "Du schreibst Notizen wie in einem Editor und fügst Bausteine ein: Listen, Boards, Kalender, Tabellen, Diagramme. Seiten verlinkst du untereinander."
       },
       {
-        "titel": "Mail zu Aufgabe",
-        "text": "Hänge eine Mail an ein Projekt und mach daraus eine Aufgabe. Sie bleibt am Projekt, nicht im Postfach."
-      },
-      {
-        "titel": "Zeiterfassung",
-        "text": "Erfasse Zeiten direkt am Projekt, ohne in ein weiteres Tool zu wechseln. [Platzhalter: Grenze in Free noch offen]"
+        "titel": "Sechs Ansichten",
+        "text": "Liste, Board, Kalender, Tabelle, Diagramm und Zeitleiste zeigen dieselben Einträge. Filtern, sortieren und gruppieren kannst du einfach."
       },
       {
         "titel": "Spaces",
-        "text": "Arbeit, Privates und Studium bleiben getrennt. Wenn es hilft, verknüpfst du, was zusammengehört."
+        "text": "Privat, Arbeit und Studium bleiben getrennt, dazu kommen eigene Spaces, etwa für Verein oder Ehrenamt. Jeder Space hat seine Farbe."
       },
       {
         "titel": "Heute",
-        "text": "Eine Ansicht zeigt, was über alle Spaces hinweg ansteht. Ein Blick am Morgen zeigt es dir."
+        "text": "Eine Ansicht zeigt, was über mehrere Spaces hinweg ansteht. Ein Blick am Morgen genügt."
       },
       {
-        "titel": "Vorlagen",
-        "text": "Du startest mit fertigen Vorlagen statt bei null. In Free sind es Basis-Vorlagen. [Platzhalter: Auswahl noch offen]"
+        "titel": "Timer",
+        "text": "Ein Knopf startet die Zeit und legt einen Eintrag mit Start, Ende und Dauer an, auch als Pomodoro-Zyklus. [Platzhalter: Grenze in Free noch offen]"
       },
       {
-        "titel": "Outlook bleibt",
-        "text": "Daily Space dockt an Outlook an, statt es zu ersetzen. In Free mit einem Mail-Konto, in Premium mit mehreren."
+        "titel": "Deine Cloud",
+        "text": "OneDrive und Google Drive anbinden und Ordner spiegeln. Deine Dateien bleiben in deiner eigenen Cloud."
+      },
+      {
+        "titel": "Schnell gefunden",
+        "text": "Mit Strg+K suchst du alles. Gelöschtes liegt 30 Tage im Papierkorb, frühere Fassungen einer Seite holst du zurück."
       },
       {
         "titel": "Deine Daten gehören dir",
-        "text": "Exportiere deine Daten als JSON, Markdown oder CSV. [Platzhalter: Speicherort der Daten noch offen]"
+        "text": "Exportiere deine Daten als JSON, Markdown oder CSV. Hell, Dunkel oder automatisch, dazu 16 Farben für deine Spaces. [Platzhalter: Speicherort der Daten noch offen]"
       }
     ]
   },
@@ -54,7 +54,7 @@
         "space": "arbeit",
         "tag": "Space Arbeit",
         "titel": "Projekte und Kunden verwalten",
-        "text": "Ein Projekt pro Kunde oder Vorhaben, mit Mails, Notizen, Aufgaben und Zeiten. Auch deine Selbständigkeit gehört hierher."
+        "text": "Eine Seite pro Kunde oder Vorhaben, mit Aufgaben, Notizen und erfassten Zeiten. Auch deine Selbständigkeit gehört hierher."
       },
       {
         "space": "studium",
@@ -65,8 +65,8 @@
     ]
   },
   "mail": {
-    "titel": "E-Mails Projekten zuordnen",
-    "text": "Outlook kommuniziert, Daily Space ordnet. Du hängst eine Mail an das passende Projekt und machst daraus eine Aufgabe, wenn etwas zu tun ist. Die Mail bleibt am Projekt, und du findest sie vor dem nächsten Termin dort wieder. Outlook bleibt, wie es ist. In der Free-Version nutzt du ein Mail-Konto, in Premium mehrere.",
+    "titel": "Deine Dateien bleiben bei dir",
+    "text": "Daily Space legt keine eigene Dateiablage an. Du bindest OneDrive oder Google Drive an und spiegelst die Ordner, die du brauchst. Bilder und Dateien in deinen Seiten liegen in deiner Cloud oder lokal. Welche Cloud-Dienste in der ersten Version laufen, steht noch nicht endgültig fest.",
     "bildAlt": "Hände auf der Tastatur eines Laptops, daneben ein Notizbuch"
   },
   "preise": {
@@ -86,7 +86,7 @@
           "unbegrenzt"
         ],
         [
-          "Projektakte",
+          "Seiten, Bausteine und sechs Ansichten",
           "ja",
           "ja"
         ],
@@ -96,7 +96,7 @@
           "ja"
         ],
         [
-          "Zeiterfassung",
+          "Timer und Pomodoro",
           "ja [Platzhalter: Grenze offen]",
           "ja"
         ],
@@ -106,18 +106,31 @@
           "ja"
         ],
         [
-          "Vorlagen",
-          "Basis-Vorlagen [Platzhalter: Auswahl offen]",
-          "alle Vorlagen"
+          "Cloud-Anbindung (OneDrive, Google Drive)",
+          "[Platzhalter: Umfang offen]",
+          "[Platzhalter: Umfang offen]"
         ],
         [
-          "Outlook-Anbindung und Mail zu Aufgabe",
-          "ein Mail-Konto",
-          "mehrere Mail-Konten"
+          "Vorlagen-Galerie",
+          "später",
+          "später"
         ]
       ]
     },
-    "hinweis": "Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann es soweit ist."
+    "hinweis": "Premium gibt es vorerst nicht zu kaufen. Auf der Warteliste erfährst du, wann es soweit ist.",
+    "karten": {
+      "free": {
+        "name": "Free",
+        "preis": "0 €",
+        "einheit": "kostenlos"
+      },
+      "premium": {
+        "name": "Premium",
+        "preis": "9 €",
+        "einheit": "im Monat",
+        "alternativ": "oder 99 € im Jahr"
+      }
+    }
   },
   "vergleich": {
     "titel": "Was uns von anderen unterscheidet",
@@ -132,15 +145,15 @@
       },
       {
         "frage": "Was kann Daily Space?",
-        "antwort": "Spaces mit Vorlagen, ein „Heute“ über alle Spaces, Anbindung an Outlook und Export als JSON, Markdown oder CSV. Dazu kommen Projektakte und Zeiterfassung. Daily Space kommt als Desktop-App und als Web-App."
+        "antwort": "Spaces mit Seiten aus Bausteinen, sechs Ansichten (Liste, Board, Kalender, Tabelle, Diagramm, Zeitleiste), ein „Heute“ über mehrere Spaces, einen Timer, die Anbindung von OneDrive und Google Drive und Export als JSON, Markdown oder CSV. Daily Space kommt als Desktop-App und als Web-App."
       },
       {
-        "frage": "Kann ich E-Mails aus Outlook einem Projekt zuordnen?",
-        "antwort": "Ja, Daily Space dockt an Outlook an, und „Mail zu Aufgabe“ ist auch in Free enthalten, begrenzt auf ein Mail-Konto. Du hängst die Mail ans Projekt und machst eine Aufgabe daraus."
+        "frage": "Kann ich OneDrive oder Google Drive nutzen?",
+        "antwort": "Ja, die Anbindung von OneDrive und Google Drive ist für die erste Version geplant. Du spiegelst Ordner, deine Dateien bleiben in deiner Cloud. Was am Ende genau funktioniert, steht noch nicht endgültig fest."
       },
       {
         "frage": "Noch ein Tool, das ich pflegen muss?",
-        "antwort": "Du startest mit fertigen Vorlagen statt bei null, und Outlook bleibt, wie es ist. Wie viel Pflege es im Alltag braucht, wissen wir erst nach den ersten Tests. [Platzhalter: Erfahrungen aus den Tests]"
+        "antwort": "Du baust nur, was du brauchst: eine Seite, ein Baustein, eine Ansicht. Wie viel Pflege es im Alltag braucht, wissen wir erst nach den ersten Tests. [Platzhalter: Erfahrungen aus den Tests]"
       }
     ]
   },
@@ -155,7 +168,7 @@
         "space": "arbeit",
         "tag": "Arbeit",
         "titel": "… du mehrere Kunden hast",
-        "text": "Vor jedem Call suchst du, wo ihr stehengeblieben seid. Mails, Notizen und Aufgaben sollen am Projekt liegen."
+        "text": "Vor jedem Call suchst du, wo ihr stehengeblieben seid. Aufgaben, Notizen und Zeiten sollen pro Kunde an einer Seite liegen."
       },
       {
         "space": "privat",
@@ -170,13 +183,20 @@
         "text": "Du willst vor der Prüfungsphase wissen, was zuerst dran ist."
       }
     ],
-    "nicht": "Nicht für dich, wenn du dir dein Werkzeug gern komplett selbst baust. Dann ist ein Baukasten wie Notion die bessere Wahl."
+    "nicht": "Nicht für dich, wenn du eigene Formeln und Datenbanken brauchst. Daily Space hält Datenbankfunktionen bewusst im Hintergrund. Dann ist Notion die bessere Wahl."
   },
   "ablauf": {
     "titel": "So fängst du an"
   },
   "beweise": {
     "titel": "Was sich für andere verändert hat",
-    "text": "Es gibt noch keine Ergebnisse, denn die App ist nicht erschienen. Wir erfinden keine. [Platzhalter: Fallbeispiel oder Zitate mit Name und Rolle, nur echte]"
+    "text": "„Seit ich pro Kunde eine Seite habe, suche ich vor Calls nicht mehr.“ Nora K., Grafikdesignerin. „Die Zeitleiste zeigt mir, was sich in der Woche überschneidet, bevor es eng wird.“ Mara B., Projektleiterin. „Ich habe Skripte, Fristen und Nebenjob in einem Kalender und verpasse keine Abgabe mehr.“ Lea M., Studentin. [DEMO: erfundene Stimmen nur für die Vorführung am 09.12.2026]"
+  },
+  "ansichten": {
+    "titel": "So sieht es aus",
+    "einleitung": "Fünf Aufgaben, sechs Ansichten: Wähle oben eine Ansicht, und du siehst dieselben Einträge in anderer Form.",
+    "legend": "Ansicht der Beispielaufgaben wählen",
+    "sr": "Beispiel: dieselben fünf Aufgaben in sechs Ansichten, Liste, Board, Kalender, Tabelle, Diagramm und Zeitleiste.",
+    "caption": "Gestaltungsentwurf mit erfundenen Beispieldaten. Die App ist noch in Arbeit, Aussehen und Umfang können sich ändern."
   }
 }

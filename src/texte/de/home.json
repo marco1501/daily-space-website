@@ -5,75 +5,85 @@
   "navigation": [
     { "label": "Home", "href": "/de/" },
     { "label": "Angebot", "href": "/de/angebot/" },
-    { "label": "Über uns", "href": "/de/ueber-uns/" },
+    { "label": "Über mich", "href": "/de/ueber-uns/" },
     { "label": "Kontakt", "href": "/de/kontakt/" }
   ],
   "hero": {
-    "titel": "Organisations-App für Alltag, Arbeit und Studium",
-    "text": "Alles an einem Ort, ohne Chaos. Getrennt in eigenen Bereichen, verbunden in einem gemeinsamen „Heute“."
+    "titel": "Weißt du, was heute ansteht?",
+    "text": "Familie, Job, Studium: ein Ort. Getrennt in eigenen Bereichen, verbunden in einem gemeinsamen „Heute“."
   },
   "problem": {
     "titel": "Wo war nochmal diese Mail?",
     "text": "Mails liegen in Outlook, Notizen in Notion, Zeiten in Toggl, Rechnungen in Excel. Vor jedem Call suchst du, was ihr besprochen habt. Und abends fragst du dich, ob du die Fristen im Alltag, im Beruf und im Studium im Blick hast. Du weißt, dass es irgendwo steht. Du weißt nur nicht mehr, wo.",
-    "zitat": "[Platzhalter: echtes Zitat aus einem Interview]",
+    "zitat": "„Ich wusste, dass es irgendwo steht. Ich wusste nur nicht, wo.“",
     "bildAlt": "Schreibtisch von oben mit Laptop, Kaffeetasse, Stiften, Farben und Notizbuch"
   },
   "loesung": {
     "titel": "Alltag und Arbeit organisieren in einer App",
-    "einleitung": "Daily Space gibt Arbeit, Privatem und Studium je einen eigenen Space. Mails, Notizen, Aufgaben und Zeiten hängen am selben Projekt. Ein gemeinsames „Heute“ zeigt dir trotzdem, was über alle Bereiche ansteht. So trennst du Arbeit und Privatleben, ohne zwischen Apps zu wechseln. Du startest mit fertigen Vorlagen, Outlook bleibt, und deine Daten kannst du exportieren.",
+    "einleitung": "Daily Space gibt Arbeit, Privatem und Studium je einen eigenen Space. In jedem Space baust du dir Seiten aus Bausteinen, ohne starre Vorgaben. Ein gemeinsames „Heute“ zeigt dir trotzdem, was über alle Bereiche ansteht. So trennst du Arbeit und Privatleben, ohne zwischen Apps zu wechseln. Deine Daten kannst du exportieren.",
     "spaces": [
       { "space": "privat", "name": "Privat", "hook": "Dein Alltag, für sich.", "text": "Familie, Haushalt, Umzug und Urlaub: getrennt von der Arbeit und doch im selben „Heute“. Fristen und Vorhaben behältst du im Blick.", "themen": ["Familie", "Haushalt", "Hobbys"] },
-      { "space": "arbeit", "name": "Arbeit", "hook": "Projekte im Griff.", "text": "Ein Projekt pro Kunde oder Vorhaben, mit Mails, Notizen, Aufgaben und Zeiten. Auch deine Selbständigkeit mit mehreren Kunden gehört hierher.", "themen": ["Projekte", "Kunden", "Zeiten"] },
+      { "space": "arbeit", "name": "Arbeit", "hook": "Projekte im Griff.", "text": "Eine Seite pro Kunde oder Vorhaben, mit Aufgaben, Notizen und erfassten Zeiten. Auch deine Selbständigkeit mit mehreren Kunden gehört hierher.", "themen": ["Projekte", "Kunden", "Zeiten"] },
       { "space": "studium", "name": "Studium", "hook": "Fristen im Blick.", "text": "Kurse, Fristen und Notizen für Prüfungsphase und Nebenjob. Damit zwischen Vorlesung und Alltag nichts verloren geht.", "themen": ["Kurse", "Fristen", "Notizen"] }
     ]
+  },
+  "ansichten": {
+    "titel": "Baue dir deine Seiten",
+    "einleitung": "In jedem Space legst du Seiten an und fügst Bausteine ein. Dieselben Einträge zeigst du als Liste, Board, Kalender, Tabelle, Diagramm oder Zeitleiste. Ziehst du eine Karte im Board in eine andere Spalte, sieht es der Kalender sofort.",
+    "legend": "Ansicht der Beispielaufgaben wählen",
+    "sr": "Beispiel: dieselben fünf Aufgaben in sechs Ansichten, Liste, Board, Kalender, Tabelle, Diagramm und Zeitleiste.",
+    "caption": "Gestaltungsentwurf mit erfundenen Beispieldaten. Die App ist noch in Arbeit, Aussehen und Umfang können sich ändern."
   },
   "schritte": {
     "titel": "In drei Schritten startklar",
     "label": "So geht’s in drei Schritten",
     "schritte": [
       { "titel": "Auf die Warteliste", "text": "Trag deine E-Mail-Adresse ein und bestätige sie. Du bekommst eine Mail, sobald die Free-Version bereit ist. Dazwischen schicken wir nichts.", "bild": "/images/hero-laptop.jpg" },
-      { "titel": "Space wählen", "text": "Wähle einen Space mit Vorlage, zum Beispiel für Selbständigkeit, Studium oder Privates. Du startest nicht bei null.", "bild": "/images/tablet-kalender.jpg" },
-      { "titel": "Loslegen", "text": "Lege ein Projekt an, hänge eine Mail daran und mach daraus eine Aufgabe. Dein „Heute“ zeigt dir, was ansteht.", "bild": "/images/ein-ort-schreibtisch.jpg" }
+      { "titel": "Space anlegen", "text": "Starte mit Privat, Arbeit oder Studium oder lege einen eigenen Space an, zum Beispiel für Verein oder Ehrenamt. Die Farbe wählst du selbst.", "bild": "/images/tablet-kalender.jpg" },
+      { "titel": "Seite bauen", "text": "Lege eine Seite an und füge Bausteine ein, zum Beispiel Liste, Board oder Kalender. Dein „Heute“ zeigt dir, was ansteht.", "bild": "/images/ein-ort-schreibtisch.jpg" }
     ]
   },
   "belege": {
     "titel": "Das bringt Daily Space mit",
     "einleitung": "Die App ist noch nicht erschienen. Das hier ist der geplante Umfang, und wir sagen dir ehrlich, was noch nicht feststeht. Auch Preise und die Grenzen der Free-Version sind ein erster Stand. Wir ändern nichts heimlich.",
     "punkte": [
-      "Projektakte: Mail anhängen, Aufgabe daraus erzeugen",
-      "Spaces mit Vorlagen und „Heute“-Dashboard über alle Spaces",
-      "Outlook-Anbindung, in Free mit einem Mail-Konto",
+      "Seiten aus Bausteinen mit sechs Ansichten: Liste, Board, Kalender, Tabelle, Diagramm und Zeitleiste",
+      "„Heute“-Ansicht über mehrere Spaces",
+      "OneDrive und Google Drive anbinden",
+      "Timer und Pomodoro für deine Zeiten",
+      "Hell, Dunkel oder automatisch, mit 16 Farben für deine Spaces",
       "Export als JSON, Markdown und CSV"
     ],
+    "_demo": "DEMO: erfundene Stimmen nur für die Vorführung am 09.12.2026. Vor dem Veröffentlichen durch echte ersetzen oder wieder Platzhalter einsetzen.",
     "stimmen": [
       {
-        "bildAlt": "Platzhalter für eine Kundenstimme aus der Arbeit",
-        "zitat": "[Platzhalter: echte Kundenstimme nach den Interviews]",
-        "name": "[Platzhalter: Name]",
-        "rolle": "[Platzhalter: Rolle]"
+        "bildAlt": "Porträt von Nora K., Grafikdesignerin",
+        "zitat": "„Vor jedem Kundentermin habe ich früher Mails, Notizen und Zeiten zusammengesucht. Jetzt öffne ich die Seite des Kunden, und alles liegt an einer Stelle.“",
+        "name": "Nora K.",
+        "rolle": "Grafikdesignerin, selbständig"
       },
       {
-        "bildAlt": "Platzhalter für eine Kundenstimme aus dem Alltag",
-        "zitat": "[Platzhalter: echte Kundenstimme nach den Interviews]",
-        "name": "[Platzhalter: Name]",
-        "rolle": "[Platzhalter: Rolle]"
+        "bildAlt": "Porträt von Mara B.",
+        "zitat": "„Job, Familie und Elternabend: Im Heute sehe ich morgens, was ansteht, und muss nichts doppelt eintragen.“",
+        "name": "Mara B.",
+        "rolle": "Projektleiterin und Mutter von zwei Kindern"
       }
     ]
   },
   "ueberUns": {
     "titel": "Wer hinter Daily Space steckt",
-    "text": "Daily Space ist für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen. Dahinter steht ein Gründer, den du direkt fragen kannst. [Platzhalter: Name und ein Satz dazu, warum er Daily Space baut]",
-    "buttonLabel": "Mehr über uns",
-    "bildAlt": "Marco, Gründer von Daily Space, lehnt mit verschränkten Armen an einer Betonwand"
+    "text": "Daily Space ist für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen. Ich bin Entwickler und betreue das Projekt. Du kannst mich direkt fragen. [Platzhalter: Name und ein Satz dazu, warum er Daily Space baut]",
+    "buttonLabel": "Mehr über mich",
+    "bildAlt": "Marco, Entwickler von Daily Space, lehnt mit verschränkten Armen an einer Betonwand"
   },
   "faq": {
     "titel": "Deine Fragen, ehrlich beantwortet",
     "fragen": [
       { "frage": "Wie kann ich Arbeit und Privatleben in einer App trennen?", "antwort": "Mit eigenen Spaces: Daily Space gibt Arbeit, Privat und Studium je einen eigenen Bereich. Ein gemeinsames „Heute“ zeigt trotzdem, was über alle Bereiche ansteht, sodass du nichts verpasst." },
       { "frage": "Gibt es eine App für Alltag, Arbeit und Studium zusammen?", "antwort": "Ja, Daily Space bündelt alle drei Bereiche an einem Ort, ohne sie zu vermischen. Jeder Bereich hat eigene Projekte, Notizen und Aufgaben. Die App kommt als Desktop-App und als Web-App." },
-      { "frage": "Wie organisiere ich als Selbständige:r mehrere Kunden?", "antwort": "Lege pro Kunde oder Vorhaben ein Projekt an. Mails, Notizen, Aufgaben und Zeiten hängen am Projekt. Privates bleibt in einem eigenen Space, und das gemeinsame „Heute“ verbindet beides." },
-      { "frage": "Warum nicht einfach Notion?", "antwort": "Notion lässt dir freie Hand und will erst eingerichtet werden. Daily Space bringt die Struktur mit: Projektakte, Spaces und „Heute“. Fertig statt Baukasten. Wenn du gern selbst baust, ist Notion eine gute Wahl." },
-      { "frage": "Bleibt Outlook?", "antwort": "Ja, Daily Space dockt an Outlook an, statt es zu ersetzen. Du hängst Mails an ein Projekt und machst daraus Aufgaben. In der Free-Version mit einem Mail-Konto." },
+      { "frage": "Wie organisiere ich als Selbständige:r mehrere Kunden?", "antwort": "Lege pro Kunde oder Vorhaben eine Seite an und füge Aufgaben, Notizen und einen Timer für deine Zeiten ein. Privates bleibt in einem eigenen Space, und das gemeinsame „Heute“ verbindet beides." },
+      { "frage": "Warum nicht einfach Notion?", "antwort": "Auch Daily Space ist ein Baukasten aus Seiten, setzt aber auf klare Bilder statt auf Datenbankfunktionen: Du fügst Bausteine ein und wechselst die Ansicht, ohne etwas einzurichten. Wenn du eigene Formeln und Datenbanken brauchst, ist Notion die bessere Wahl." },
+      { "frage": "Kann ich meine Dateien anbinden?", "antwort": "Geplant ist, dass du OneDrive und Google Drive von Anfang an anbindest und Ordner spiegelst. Deine Dateien bleiben dann in deiner eigenen Cloud. Was genau in der ersten Version funktioniert, steht noch nicht endgültig fest." },
       { "frage": "Was passiert mit meinen Daten?", "antwort": "Du kannst sie als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden, steht noch nicht fest. [Platzhalter: Speicherort und Datenschutz-Hinweis]" },
       { "frage": "Was kostet es?", "antwort": "Die Free-Version kostet 0 €, Premium 9 € im Monat oder 99 € im Jahr, jeweils inklusive Mehrwertsteuer. Das ist ein erster Stand. Was in Free und Premium steckt, steht auf der Angebotsseite." }
     ]
@@ -88,7 +98,7 @@
       { "label": "Impressum", "href": "/de/impressum/" },
       { "label": "Datenschutz", "href": "/de/datenschutz/" },
       { "label": "Angebot", "href": "/de/angebot/" },
-      { "label": "Über uns", "href": "/de/ueber-uns/" },
+      { "label": "Über mich", "href": "/de/ueber-uns/" },
       { "label": "Kontakt", "href": "/de/kontakt/" }
     ]
   }
