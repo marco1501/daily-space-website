@@ -154,7 +154,13 @@ const plan = [
     .mock__main { padding: var(--space-4); }
     .mock__top { grid-template-columns: 1.15fr 1fr; }
     .mock__cal { display: block; }
-    .mock__window { transform: rotateY(-12deg) rotateX(4deg); }
+    /* --mx/--my (−1 bis 1) setzt der Hero aus der Mausposition: Das Fenster neigt sich mit */
+    .mock__window { transform: rotateY(calc(-12deg + var(--mx, 0) * 7deg)) rotateX(calc(4deg - var(--my, 0) * 4deg)); will-change: transform; }
+    /* Maus darüber: Das Fenster wird größer (eigene Eigenschaft "scale", damit die Neigung per Maus unverzögert bleibt) */
+    @media (hover: hover) {
+      .mock__window { transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+      .mock__window:hover { scale: 1.1; }
+    }
     /* 16:9 wie ein Laptop-Bildschirm: Inhalt hat eine feste Entwurfsgröße (800 × 450) und wird auf die Fensterbreite skaliert */
     .mock__window { aspect-ratio: 16 / 9; position: relative; }
     .mock__scale { position: absolute; top: 0; left: 0; width: 800px; height: 450px; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, 800px))); }
@@ -162,7 +168,7 @@ const plan = [
     .mock__main { padding-block: var(--space-3); }
   }
   @media (min-width: 64rem) {
-    .mock__window { transform: rotateY(-16deg) rotateX(5deg) rotateZ(0.5deg); }
+    .mock__window { transform: rotateY(calc(-16deg + var(--mx, 0) * 9deg)) rotateX(calc(5deg - var(--my, 0) * 5deg)) rotateZ(0.5deg); }
   }
-  @media (prefers-reduced-motion: reduce) { .mock__window { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .mock__window { transform: none; scale: none !important; transition: none !important; } }
 </style>

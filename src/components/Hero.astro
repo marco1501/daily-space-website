@@ -3,8 +3,34 @@
 // Slot "media": App-Ansicht (AppMockup). Unterkante mit --radius-xl.
 interface Props { title: string; text: string; ctaLabel: string; ctaHref: string; }
 const { title, text, ctaLabel, ctaHref } = Astro.props;
+
+const word = "DAILY.SPACE".split("");
+// driftende Punkte im Hintergrund: feste Werte statt Zufall
+const dots = Array.from({ length: 16 }, (_, i) => ({
+  x: (i * 37 + 11) % 100, y: (i * 53 + 7) % 100,
+  s: 0.5 + ((i * 29) % 10) / 6,
+  z: -((i * 41) % 5) * 90,
+  d: 7 + ((i * 13) % 7),
+  t: -((i * 17) % 9),
+  // Mausbewegung: Je weiter vorn ein Punkt liegt, desto stärker verschiebt er sich (Tiefeneindruck)
+  k: Math.round(8 + ((((i * 41) % 5) === 0 ? 4 : 4 - ((i * 41) % 5)) / 4) * 34),
+}));
 ---
+<!-- Begrüßungsschirm: Kachel, "heute"-Punkt, Wortmarke, dann Flug durch den roten Punkt in den Hero. Ohne JavaScript ausgeblendet, bei "weniger Bewegung" entfernt, Klick überspringt, pro Sitzung nur einmal -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__stack" data-stack>
+    <div class="intro__tile">
+      {Array.from({ length: 9 }, (_, i) => <span class={`d${i === 5 ? " d--today" : ""}`} style={`--n:${i}`} data-today={i === 5 ? "" : undefined}></span>)}
+    </div>
+    <p class="intro__word">{word.map((c, i) => <span class="l" style={`--i:${i}`}><b>{c}</b></span>)}</p>
+  </div>
+</div>
+<noscript><style>.intro { display: none !important; }</style></noscript>
+
 <section class="ds-hero on-gradient" aria-labelledby="hero-titel">
+  <div class="ds-hero__bg" aria-hidden="true">
+    {dots.map((d) => <span class="ds-hero__dot" style={`--x:${d.x}%;--y:${d.y}%;--s:${d.s}rem;--z:${d.z}px;--d:${d.d}s;--t:${d.t}s;--k:${d.k}`}></span>)}
+  </div>
   <span class="ds-hero__orb ds-hero__orb--a" aria-hidden="true"></span>
   <span class="ds-hero__orb ds-hero__orb--b" aria-hidden="true"></span>
   <div class="container ds-hero__grid">
@@ -14,6 +40,13 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
       <a class="btn btn--on-gradient btn--brand-font" href={ctaHref}>{ctaLabel}</a>
     </div>
     <div class="ds-hero__media">
+      <!-- Ringe wie bei einem Saturn hinter dem Mockup, ein Punkt fährt auf dem Ring -->
+      <div class="ds-hero__rings" aria-hidden="true">
+        <div class="ds-hero__world">
+          <div class="ds-hero__ring ds-hero__ring--a"><i class="ds-hero__orbit"></i></div>
+          <div class="ds-hero__ring ds-hero__ring--b"></div>
+        </div>
+      </div>
       <slot name="media" />
     </div>
   </div>
@@ -33,11 +66,130 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     ok.addEventListener("change", update);
     update();
+
+    // ---------- Begrüßung ----------
+    const reduce = !ok.matches;
+    const root = document.documentElement;
+    const intro = document.querySelector<HTMLElement>("[data-intro]");
+    let seen = false;
+    try { seen = sessionStorage.getItem("ds-intro") === "1"; } catch { /* Speicher gesperrt: Intro läuft */ }
+    if (intro) {
+      if (reduce || seen || window.scrollY > 40) {
+        intro.remove();
+      } else {
+        try { sessionStorage.setItem("ds-intro", "1"); } catch { /* egal */ }
+        root.classList.add("intro-lock");
+        hero.setAttribute("data-hold", ""); // Animationen pausieren, solange sie verdeckt sind
+        const stack = intro.querySelector<HTMLElement>("[data-stack]")!;
+        const today = intro.querySelector<HTMLElement>("[data-today]")!;
+        const timers: number[] = [];
+        const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
+        const arrive = () => { hero.setAttribute("data-arrive", ""); hero.removeAttribute("data-hold"); };
+        const finish = () => { root.classList.remove("intro-lock"); intro.remove(); hero.removeAttribute("data-arrive"); };
+
+        // Kamerafahrt: gleichmäßiger Zoom, Drehpunkt = Mitte des roten Punkts
+        const fly = () => {
+          const s = stack.getBoundingClientRect(), d = today.getBoundingClientRect();
+          const cx = d.left + d.width / 2, cy = d.top + d.height / 2;
+          const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+          const end = Math.ceil((far * 2) / d.width) + 4;
+          stack.style.transformOrigin = `${cx - s.left}px ${cy - s.top}px`;
+          const steps = 60, frames = Array.from({ length: steps + 1 }, (_, i) => {
+            const p = i / steps, e = p * p * (3 - 2 * p);
+            return { transform: `scale(${Math.exp(Math.log(end) * e).toFixed(4)})` };
+          });
+          intro.classList.add("is-fly");
+          stack.animate(frames, { duration: 750, easing: "linear", fill: "forwards" });
+          later(arrive, 620);
+          later(() => intro.classList.add("is-out"), 690);
+          later(finish, 1300);
+        };
+        later(fly, 1900);
+        intro.addEventListener("click", () => {
+          if (intro.classList.contains("is-fly")) return;
+          timers.forEach(clearTimeout);
+          intro.classList.add("is-skip");
+          arrive();
+          window.setTimeout(finish, 1100);
+        });
+      }
+    }
+
+    // ---------- Mockup und Ringe folgen der Maus (3D-Neigung), nur mit Maus und ab 896 px ----------
+    if (!reduce && window.matchMedia("(hover: hover) and (min-width: 56rem)").matches) {
+      let tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      const tick = () => {
+        cx += (tx - cx) * 0.07; cy += (ty - cy) * 0.07;
+        hero.style.setProperty("--mx", cx.toFixed(3));
+        hero.style.setProperty("--my", cy.toFixed(3));
+        if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(tick); else running = false;
+      };
+      const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / Math.min(r.height, window.innerHeight)) * 2 - 1));
+        kick();
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
+    }
   }
 </script>
 
 <style>
+  .ds-hero, .intro { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* ---------- Begrüßungsschirm ---------- */
+  .intro {
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; cursor: pointer; overflow: hidden;
+    background: var(--gradient-brand); color: #fff;
+    transition: opacity 0.4s ease;
+  }
+  /* Weißer Grund für die Kamerafahrt: Der Verlauf verschwindet, sobald die Kachel den Schirm füllt */
+  .intro::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity 0.25s ease 0.05s; will-change: opacity; }
+  .intro.is-fly::before { opacity: 1; }
+  /* Zu Flugbeginn sind alle Intro-Animationen fertig: abschalten (Endzustand bleibt), damit beim Zoomen nichts einzeln neu gezeichnet wird */
+  .intro.is-fly :is(.intro__tile, .d, .l b) { animation: none; }
+  .intro.is-fly .d--today::after { display: none; }
+  .intro.is-out { opacity: 0; pointer-events: none; }
+  .intro.is-skip { opacity: 0; pointer-events: none; transition-duration: 0.3s; }
+  .intro__stack { position: relative; z-index: 1; display: grid; justify-items: center; gap: var(--space-5); will-change: transform; }
+  .intro__tile {
+    position: relative; width: 7.5rem; height: 7.5rem; padding: 1.1rem; border-radius: 1.9rem; background: #fff;
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center;
+    animation: tile-in 0.45s var(--ease-out) both;
+  }
+  .d { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-violet); opacity: 0.55; animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.15s + var(--n) * 0.045s) both; }
+  .d--today { position: relative; width: 1.7rem; height: 1.7rem; opacity: 1; background: var(--color-raspberry); animation: drop 0.6s cubic-bezier(0.34, 1.4, 0.5, 1) 0.75s both; }
+  .d--today::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-raspberry); animation: ring 0.7s ease-out 1.1s both; }
+  .intro__word { margin: 0; display: flex; font-family: var(--font-heading); font-weight: var(--weight-logo, 700); font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: var(--logo-tracking, 0.1em); line-height: 1.2; }
+  .l { display: inline-block; overflow: hidden; }
+  .l b { display: inline-block; font-weight: inherit; animation: rise 0.45s var(--ease-out) calc(1s + var(--i) * 0.03s) both; }
+  @keyframes tile-in { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes drop { 0% { transform: translateY(-9rem) scale(2.2); opacity: 0; } 35% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3.2); opacity: 0; } }
+  @keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
+  :global(html.intro-lock) { overflow: hidden; }
+  /* Hero steht fertig gezeichnet unter dem Intro; Ankunft: nur Größe, auf der Grafikkarte */
+  .ds-hero[data-hold] :is(.ds-hero__dot, .ds-hero__ring) { animation-play-state: paused; }
+  .ds-hero[data-arrive] .ds-hero__grid, .ds-hero[data-arrive] .ds-hero__bg { animation: arrive 1s var(--ease-out) both; }
+  @keyframes arrive { from { transform: scale(1.14); } to { transform: none; } }
+
+  /* ---------- Driftende Punkte ---------- */
+  .ds-hero__bg { position: absolute; inset: 0; perspective: 900px; pointer-events: none; overflow: hidden; contain: strict; }
+  .ds-hero__dot {
+    position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    transform: translate3d(calc(var(--mx) * var(--k) * -1px), calc(var(--my) * var(--k) * -0.7px), var(--z)); /* --mx/--my: Mausposition (−1 bis 1) */
+    will-change: transform;
+    animation: drift var(--d) ease-in-out var(--t) infinite alternate;
+  }
+  @keyframes drift { from { translate: 0 0; } to { translate: 14px -34px; } }
+  .ds-hero__rings { display: none; }
+
   .ds-hero {
+    --mx: 0; --my: 0;
     background: var(--gradient-brand); color: #fff;
     /* oben Platz für die transparente Kopfleiste, die über dem Hero liegt */
     padding-block: calc(var(--header-height) + var(--space-6)) var(--space-8);
@@ -84,6 +236,19 @@ const { title, text, ctaLabel, ctaHref } = Astro.props;
     .ds-hero { --hero-pt: calc(var(--header-height) + var(--space-7)); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20vh); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20svh); }
     .ds-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
     .ds-hero__media { margin-right: calc(var(--gutter) * -0.75); }
+    /* Saturn-Ringe hinter dem Mockup; neigen sich mit der Maus */
+    .ds-hero__rings { display: block; position: absolute; z-index: -1; inset: 0; perspective: 1500px; pointer-events: none; }
+    .ds-hero__world { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -3deg)); will-change: transform; }
+    .ds-hero__ring { position: absolute; left: 50%; top: 58%; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.5); transform-style: preserve-3d; }
+    .ds-hero__ring--a { width: 54rem; height: 54rem; margin: -27rem 0 0 -27rem; transform: translateZ(-120px) rotateX(74deg); animation: spin 28s linear infinite; }
+    .ds-hero__ring--b { width: 42rem; height: 42rem; margin: -21rem 0 0 -21rem; border-style: dashed; border-color: rgb(255 255 255 / 0.35); transform: translateZ(-120px) rotateX(74deg); animation: spin 40s linear infinite reverse; }
+    .ds-hero__orbit { position: absolute; left: 50%; top: -0.55rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; border-radius: 50%; background: #fff; }
+  }
+  @keyframes spin { to { transform: translateZ(-120px) rotateX(74deg) rotateZ(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .intro { display: none; }
+    .ds-hero__dot, .ds-hero__ring { animation: none; }
+    .ds-hero[data-arrive] .ds-hero__grid, .ds-hero[data-arrive] .ds-hero__bg { animation: none; }
   }
   @media (min-width: 64rem) { .ds-hero { --hero-pt: calc(var(--header-height) + var(--space-8)); } }
 </style>
