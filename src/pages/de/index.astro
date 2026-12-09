@@ -84,6 +84,16 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
     <!-- 3c · Mobile-Version -->
     <MobileShowcase title={home.mobil.titel} intro={home.mobil.einleitung} phones={home.mobil.handys} note={home.mobil.hinweis} />
 
+    <!-- 3d · Demo zum Ausprobieren (statische Seite in public/demo/) -->
+    <section class="section section--white" aria-labelledby="demo-titel">
+      <div class="container">
+        <h2 id="demo-titel">{home.demo.titel}</h2>
+        <p class="intro">{home.demo.einleitung}</p>
+        <p><Button href="/demo/">{home.demo.buttonLabel}</Button></p>
+        <p style="margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-ink-muted);">{home.demo.hinweis}</p>
+      </div>
+    </section>
+
     <!-- 4 · So geht's: Wie fange ich an, und wie aufwendig ist das? -->
     <section class="section section--soft" aria-labelledby="so-titel">
       <div class="container">

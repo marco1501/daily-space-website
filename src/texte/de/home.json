@@ -45,6 +45,12 @@
     ],
     "hinweis": "Gestaltungsentwurf mit erfundenen Beispieldaten. Die App ist noch in Arbeit, Aussehen und Umfang können sich ändern."
   },
+  "demo": {
+    "titel": "Probier die Demo aus",
+    "einleitung": "Eine klickbare Vorschau im Browser: Wechsle zwischen den Spaces, hake Aufgaben ab, mach aus einer Mail eine Aufgabe und starte den Timer. Im Space Privat kannst du eine Seite mit dem Schrägstrich-Menü selbst zusammenbauen.",
+    "buttonLabel": "Demo öffnen",
+    "hinweis": "Gestaltungsentwurf mit erfundenen Beispieldaten, kein fertiges Produkt. Änderungen werden nicht gespeichert."
+  },
   "schritte": {
     "titel": "In drei Schritten startklar",
     "label": "So geht’s in drei Schritten",
