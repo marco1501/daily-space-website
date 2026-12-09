@@ -1,9 +1,8 @@
 {
-  "seiteTitel": "Du stehst fast auf der Liste",
-  "vorschau": "Vorschau: So sieht die Seite nach dem Eintragen aus. Es wird noch keine Mail verschickt.",
+  "seiteTitel": "Du stehst auf der Liste",
   "kopf": {
-    "titel": "Du stehst fast auf der Liste",
-    "text": "Wir haben dir eine Mail geschickt. Bestätige bitte kurz deine Adresse, dann bist du dabei. Danach fragen wir dich einmal, wofür du Daily Space nutzen würdest. Dazwischen schicken wir dir nichts, bis die Free-Version bereit ist. Dann bekommst du den Download-Link."
+    "titel": "Du stehst auf der Liste.",
+    "text": "Wir schreiben dir, sobald die Free-Version bereit ist. Bis dahin schicken wir dir nichts."
   },
   "weiter": {
     "text": "Schau dir in der Zwischenzeit an, was Daily Space kann.",

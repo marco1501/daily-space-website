@@ -1,11 +1,12 @@
 ---
-// Download / Warteliste /de/download/ · versteckt (noindex, nicht in der Sitemap). Formular ist ein Dummy ohne Funktion.
+// Download / Warteliste /de/download/ · versteckt (noindex, nicht in der Sitemap).
+// Eigenes Formular im Look der Seite, das per fetch an die öffentliche HubSpot-Forms-API sendet (Formular „Warteliste“, Portal 149960283, EU). Keine HubSpot-Werbung, kein Embed.
+// Nach dem Absenden Weiterleitung auf /de/danke/.
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PageHead from '../../components/PageHead.astro';
 import FormField from '../../components/FormField.astro';
-import FormCheckbox from '../../components/FormCheckbox.astro';
 import Button from '../../components/Button.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
@@ -15,6 +16,10 @@ import '../../styles/base.css';
 
 import home from '../../texte/de/home.json';
 import t from '../../texte/de/download.json';
+
+const portalId = '149960283';
+const formId = 'cfe1e387-fab2-498c-a2f8-5af9a164dc52';
+const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`;
 ---
 <Base title={t.seiteTitel} lang="de" noindex>
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
@@ -27,15 +32,18 @@ import t from '../../texte/de/download.json';
       <div class="container grid">
         <div class="col" style="--span-d: 5; --span-t: 8">
           <h2 id="formular-titel">{t.formular.titel}</h2>
-          <p class="dummy-note"><span class="tag">Vorschau</span> {t.formular.vorschau}</p>
         </div>
         <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
-          <!-- Dummy ohne Funktion: kein action, Absenden ist abgeschaltet (Button type="button") -->
-          <form class="dummy-form" onsubmit="return false" novalidate>
-            <FormField label={t.formular.mail.label} name="mail" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
-            <FormCheckbox name="zustimmung" label={t.formular.zustimmung} linkLabel={t.formular.datenschutzLabel} linkHref="/de/datenschutz/" required />
-            <Button type="button">{t.formular.button}</Button>
-            <p class="dummy-note">{t.formular.hinweis}</p>
+          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke/">
+            <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
+            <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
+            <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
+            <FormField label={t.formular.geraet.label} name="kontakte" type="select" options={t.formular.geraet.optionen} placeholder={t.formular.geraet.platzhalter} hint={t.formular.geraet.hinweis} />
+            <!-- Spam-Schutz: Menschen sehen das Feld nicht und lassen es leer -->
+            <div class="wl-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+            <Button type="submit">{t.formular.button}</Button>
+            <p class="wl-note">{t.formular.datenschutzText} <a href="/de/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
+            <p class="wl-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -43,10 +51,52 @@ import t from '../../texte/de/download.json';
   </main>
 
   <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('warteliste');
+      if (!form) return;
+      var status = form.querySelector('.wl-status');
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.textContent;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.hp.value) return; // Spam: still nichts tun
+        status.textContent = '';
+        button.disabled = true;
+        button.textContent = form.dataset.sending;
+        var fields = [
+          { name: 'firstname', value: form.firstname.value.trim() },
+          { name: 'lastname', value: form.lastname.value.trim() },
+          { name: 'email', value: form.email.value.trim() }
+        ];
+        // Gerät: interner HubSpot-Name der Eigenschaft ist "kontakte" (Bezeichnung "Gerät"), nur senden, wenn gewählt
+        if (form.kontakte.value) fields.push({ name: 'kontakte', value: form.kontakte.value });
+        fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: fields,
+            context: { pageUri: window.location.href, pageName: document.title }
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          window.location.href = form.dataset.redirect;
+        }).catch(function () {
+          status.textContent = form.dataset.error;
+          button.disabled = false;
+          button.textContent = label;
+        });
+      });
+    })();
+  </script>
 </Base>
 
 <style is:global>
   body { padding-bottom: 0; }
-  .dummy-note { color: var(--color-ink-muted); }
-  .dummy-form { display: grid; gap: var(--space-5); }
+  .wl-form { display: grid; gap: var(--space-5); }
+  .wl-note { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .wl-note a { color: var(--color-link); text-decoration: underline; }
+  .wl-status { margin: 0; color: var(--color-error); min-height: 1.5em; }
+  .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>

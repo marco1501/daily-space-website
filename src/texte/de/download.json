@@ -2,18 +2,30 @@
   "seiteTitel": "Auf die Warteliste",
   "kopf": {
     "titel": "Trag dich auf die Warteliste ein",
-    "text": "Du bekommst eine Mail, sobald die Free-Version bereit ist. Dafür brauchen wir nur deine E-Mail-Adresse."
+    "text": "Du bekommst eine Mail, sobald die Free-Version bereit ist. Dafür brauchen wir nur deinen Namen und deine E-Mail-Adresse."
   },
   "formular": {
     "titel": "Auf die Warteliste setzen",
-    "vorschau": "Vorschau: Das Formular ist noch ohne Funktion. Die Warteliste wird später angebunden.",
+    "vorname": "Vorname",
+    "nachname": "Nachname",
     "mail": {
       "label": "E-Mail-Adresse",
       "hinweis": "Wir schreiben dir nur zum Start. Keine Countdowns, kein Drängeln."
     },
-    "zustimmung": "Ich möchte per Mail über den Start informiert werden.",
-    "datenschutzLabel": "Datenschutzerklärung",
     "button": "Auf die Warteliste setzen",
-    "hinweis": "Du bekommst eine Mail, sobald die Free-Version bereit ist."
+    "sendet": "Wird gesendet …",
+    "fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.",
+    "datenschutzText": "Mit dem Absenden stimmst du zu, dass wir dir per Mail den Start mitteilen. Mehr in der",
+    "datenschutzLabel": "Datenschutzerklärung",
+    "geraet": {
+      "label": "Gerät",
+      "platzhalter": "Bitte wählen (freiwillig)",
+      "hinweis": "Damit wir dir den passenden Zugang schicken können.",
+      "optionen": [
+        "Windows",
+        "Mac",
+        "Browser"
+      ]
+    }
   }
 }

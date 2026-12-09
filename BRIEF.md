@@ -1,6 +1,6 @@
 # BRIEF · Website Daily Space
 
-Phase 1, Briefing. Stand: 02.12.2026. Produktname seit 03.12.2026: „Daily Space“ (Wortmarke „DAILY.SPACE“, immer in Versalien; Domain daily.space).
+Phase 1, Briefing. Stand: 02.12.2026. Produktname seit 03.12.2026: „Daily Space“ (Wortmarke „DAILY.SPACE“, immer in Versalien; Domain dailyspace.forestercraft.com, Subdomain von forestercraft.com).
 
 Quellen: `sitemap.md`, `homepage.md`, `warteliste.md`, `crm/README.md`, `design-notes.md`, `src/styles/tokens.css`, Cockpit Part 1 (`../Docs/Cockpit/Business-Architecture-Cockpit.md`), Markenhandbuch.
 
@@ -57,7 +57,7 @@ Variante B, vier Hauptseiten. Sprachen Deutsch (`/de`) und Englisch (`/en`). `/`
 | 404 | Bringt verirrte Besucher zurück auf den Weg. | `/404` | **[offen]** |
 
 ### Technischer Stand
-Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://daily-space-website.vercel.app. Domain: daily.space (gekauft 03.12.2026, in `astro.config.mjs` eingetragen, noch mit Vercel verbinden).
+Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://daily-space-website.vercel.app. Domain: dailyspace.forestercraft.com (Subdomain von forestercraft.com, Entscheidung 09.12.2026; in `astro.config.mjs` eingetragen, noch mit Vercel verbinden; daily.space war nicht verfügbar).
 
 **Englisch:** Ob und wie die englische Version entsteht (Übersetzung, SEO und Geo-Konformität, eigene Texte statt Übersetzung), ist **[offen]**. Dieser Brief enthält deshalb nur deutsche Texte. Die Routen `/en` bleiben bestehen.
 
@@ -329,7 +329,7 @@ Nicht übernommen: Orange als Akzent, schwarze Abschnitte, Hardware-Fotografie. 
 - Mail-Tool und Versand der Double-Opt-In-Mails
 - Englische Version: übersetzen lassen, eigene Texte, SEO und Geo-Konformität
 - Landingpage `/start`: eigener Text oder nur Job
-- Domain daily.space mit Vercel verbinden (gekauft und eingetragen am 03.12.2026); Markenrecht prüfen
+- Domain dailyspace.forestercraft.com mit Vercel verbinden (eingetragen am 09.12.2026); Markenrecht prüfen
 - Abrechnung (Rechnungen, Auswertung der Zeiten): Gehört sie zum Produkt? Bis dahin kein Versprechen auf der Website. Zeiterfassung ist dagegen entschieden und Teil des Produkts.
 - Zeiterfassung: Gehört sie komplett in Free oder gibt es dort eine Grenze?
 - Grenzen in Free genau festlegen: Anzahl Spaces (ein oder zwei), welche Vorlagen, wie viele Mail-Konten (vorläufig eins)
@@ -389,3 +389,63 @@ Stand: 06.12.2026. Details und Wettbewerbs-Gap: `keyword-map.md`, `seo-geo-wettb
 1. *Gibt es eine kostenlose Alternative zu Notion für Alltag und Arbeit?* Daily Space bringt die Struktur mit (Spaces, Projektakte, „Heute“), und die Free-Version kostet 0 €.
 2. *Wie komme ich an die Free-Version?* Bis zum Release über die Warteliste, danach per Download **[vorläufig]**.
 3. *Was passiert mit meinen Daten?* Export jederzeit als JSON, Markdown oder CSV, der Speicherort ist noch nicht entschieden **[offen]**.
+
+---
+
+## Conversion **[Stand 09.12.2026, Woche 3 Tag 3, Schritte 1 bis 4 umgesetzt]**
+
+Capstone-Typ: **App**. CRM: **HubSpot Free** (Entscheidung Marco; das eigene CRM in `crm/` bleibt vorerst unberührt). Weg: Besucher → CTA → Formular → CRM → Termin → Danke-Seite.
+
+**Technische Umsetzung (09.12.2026):** Keine HubSpot-Werbung auf der Website (Entscheidung Marco). Deshalb kein HubSpot-Embed: Die Formulare sind eigener Code im Look der Seite und senden per `fetch` an die öffentliche HubSpot-Forms-API (Portal `149960283`, EU). Formular „Warteliste“ `cfe1e387-fab2-498c-a2f8-5af9a164dc52` (`/de/download/`), Formular „Kontakt“ `cd35007e-29b0-4826-ac5a-701f681f639a` (`/de/kontakt/`). Spam-Schutz über verstecktes Feld `hp`. Der Termin ist ein Button auf die HubSpot-Buchungsseite (`https://meetings-eu1.hubspot.com/marco35`, öffnet in neuem Tab). Das Branding bleibt auf der Buchungsseite bei HubSpot (Free-Plan).
+
+### Conversion
+Der eine Schritt: **„Auf die Warteliste“**, nach dem App-Start „Free holen“ und danach der Premium-Testmonat. Einstiegsangebot: Freebie (Gratis-Version). Der Termin ist kein Einzelgespräch für Privatleute, sondern das **Beratungsgespräch für Organisationen** (Unternehmen, Unis, größere Teams; Preis wird individuell verhandelt, siehe 4.7).
+
+### CTA-Map
+
+| Seite | Button-Text | Ziel | Warum an dieser Stelle |
+|---|---|---|---|
+| Home | Auf die Warteliste | `/de/download/` | Nach Hero, Problem und Lösung; Hero und Abschluss führen zum selben Ziel |
+| Angebot | Auf die Warteliste | `/de/download/` | Nach Funktionen, Spaces und Free/Premium |
+| Über uns | Zum Angebot | `/de/angebot/` | Vertrauen ist da, jetzt zeigen, was Daily Space kann |
+| Kontakt | Nachricht senden | Formular (`#formular`) | Die Seite dient Fragen |
+| Kontakt, zweite Option | Gespräch vereinbaren | Terminbuchung | Nur für Organisationen, nachrangig unter dem Formular |
+| Download | Auf die Warteliste setzen | Formular absenden → `/de/danke/` | Übergabepunkt: Besucher wird zum Kontakt |
+| Danke (Warteliste) | Zum Angebot | `/de/angebot/` | Bis zum App-Start Angebot ansehen |
+| Danke (Kontakt) | Gespräch vereinbaren | Terminbuchung | Die Danke-Seite bietet den Termin an |
+| Sales-Page (`/start`) | Auf die Warteliste | `/de/download/` | Ein einziger CTA, kein Menü |
+| Impressum, Datenschutz | – | – | Pflichtseiten, kein CTA |
+| 404 | Zur Startseite | `/de/` | Bringt Verirrte zurück |
+
+Der Navigations-Button „Auf die Warteliste“ führt immer zu `/de/download/` und zählt nicht als zweiter CTA.
+
+### Formulare
+
+| | Warteliste (`/de/download/`) | Kontakt (`/de/kontakt/`) |
+|---|---|---|
+| Felder | Vorname*, Nachname*, E-Mail*, Gerät | Vorname*, Nachname*, E-Mail*, Anliegen*, Nachricht |
+| Button | Auf die Warteliste setzen | Nachricht senden |
+| Datenschutz-Hinweis | „Mit dem Absenden stimmst du zu, dass wir dir per Mail den Start mitteilen. Mehr in der [Datenschutzerklärung].“ **[rechtlich selbst prüfen]** | „Wir nutzen deine Angaben nur, um dir zu antworten. Mehr in der [Datenschutzerklärung].“ **[rechtlich selbst prüfen]** |
+
+*Pflicht. Die Checkbox für die Mail-Einwilligung (siehe Abschnitt 5) bleibt bei der Warteliste, falls der Hinweis rechtlich nicht reicht. Das frühere Konzept „nur E-Mail, kein Name“ aus Abschnitt 5 ist damit für das CRM überholt (Entscheidung Marco, 09.12.2026: Vor- und Nachname).
+
+### Eigenschaften im CRM
+- **Gerät** (Dropdown, freiwillig): Windows, Mac, Browser. Interner HubSpot-Name: `kontakte` (die Eigenschaft hieß zuerst „Kontakte“ und wurde umbenannt; der interne Name lässt sich nicht ändern). „Unbekannt“ gibt es nicht, wer nichts wählt, ist unbekannt. Gebraucht für Beta-Einladungen nach Plattform.
+- **Anliegen** (Dropdown, Pflicht im Kontaktformular): Frage zur App, Organisation (Team, Unternehmen, Uni), Feedback, Presse, Sonstiges. Interner Name `anliegen`. Zeigt Organisations-Anfragen sofort.
+- Bewusst **kein** Feld „Space“: Menschen nutzen mehrere Spaces, ein einzelner Wert hat im CRM keinen Nutzen.
+
+### Pipeline „Daily Space“
+Warteliste → Beta-Einladung geschickt → Free aktiv → Premium Testmonat → **Premium aktiv** → Beratungsgespräch → Abgeschlossen und verloren. So ist die Pipeline „DAILY SPACE“ in HubSpot angelegt (gelesen über den Connector am 09.12.2026). „Premium aktiv“ ist gegenüber dem ersten Entwurf neu.
+- **Zu prüfen in HubSpot:** Beim Lesen war „Beratungsgespräch“ intern als „Gewonnen“ (`closedwon`) gesetzt und „Premium aktiv“ als offen. Richtig wäre „Premium aktiv“ = Gewonnen und „Beratungsgespräch“ = Offen, sonst zählt jedes Gespräch als gewonnener Deal.
+- „Free aktiv“ = erste Kundenakte angelegt (Kennzahl aus dem Engpass der Journey).
+- Nur eine Pipeline. Anfragen von Organisationen starten in „Beratungsgespräch“ und werden über `Anliegen = Organisation` gefiltert.
+
+### Danke-Seiten (beide `noindex`, nicht im Menü)
+- **Nach der Warteliste** (`/de/danke/`): Überschrift „Du stehst auf der Liste.“ · Was jetzt passiert: „Wir schreiben dir, sobald die Free-Version bereit ist. Bis dahin schicken wir dir nichts.“ · CTA „Zum Angebot“.
+- **Nach dem Kontaktformular** (`/de/danke-kontakt/`): Überschrift „Danke für deine Nachricht.“ · Was jetzt passiert: „Wir antworten dir innerhalb von 2 Werktagen. **[Antwortzeit vorläufig]** Für Organisationen geht es schneller mit einem Gespräch.“ · CTA „Gespräch vereinbaren“ mit Terminbuchung.
+
+### Termin
+**„Beratungsgespräch für Organisationen“**, 30 Minuten, online (Video-Link). Erscheint als Button „Gespräch vereinbaren“ auf der Danke-Seite nach dem Kontaktformular und als zweite Option auf der Kontaktseite („Lieber direkt einen Termin?“). Buchungsformular: Vorname, Nachname, E-Mail. Testlauf am 09.12.2026 bestanden (Formular, Danke-Seite, Termin, Kontakt im CRM).
+
+### Offen
+- Antwortzeit („2 Werktage“, vorläufig) und Kontaktkanal (Kontaktseite) · Datenschutz-Wortlaut rechtlich prüfen (Datenschutzerklärung muss HubSpot nennen, final am Freitag) · Pipeline-Status „Gewonnen“ in HubSpot korrigieren · Wann der Navigations-Button von „Warteliste“ auf „Download“ wechselt · Mail-Tool und Bestätigungsmail (Double-Opt-In).

@@ -1,6 +1,6 @@
 ﻿# CLAUDE.md · Daily Space Website
 
-Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo und Vercel-Projekt `daily-space-website`, live unter https://daily-space-website.vercel.app; Domain daily.space ist gekauft, noch nicht verbunden. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
+Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo und Vercel-Projekt `daily-space-website`, live unter https://daily-space-website.vercel.app; Domain: dailyspace.forestercraft.com (Subdomain von forestercraft.com, noch nicht verbunden). Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
 
 ## Website-Job
 Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.
@@ -13,7 +13,7 @@ Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständi
 - Tech: Astro geplant. Node.js ist installiert.
 
 ## Marke (Kurzfassung)
-- Name: „Daily Space“ im Text, Wortmarke „DAILY.SPACE“ (immer komplett in Versalien, echter Punkt), Domain daily.space (klein)
+- Name: „Daily Space“ im Text, Wortmarke „DAILY.SPACE“ (immer komplett in Versalien, echter Punkt), Domain dailyspace.forestercraft.com (klein; Hauptdomain forestercraft.com, jede App bekommt eine Subdomain)
 - Logo: App-Icon Kalender (Kachel im Verlauf, 3 × 3 weiße Punkte, einer größer für „heute“) plus Wortmarke, „.SPACE“ im Textverlauf. Im Code: `src/components/Logo.astro`, Favicon `public/favicon.svg`
 - Farben: Blau `#0D4390` (Hauptfarbe), Himbeere `#B61F50` (Akzent), Violett `#623170` (Mitte), Weiß `#FFFFFF`, Fast-Schwarz `#16181C`
 - Verläufe, immer 135°: Fläche `#15418D` → `#AE2153`, Schrift auf Hell `#0D4390` → `#B61F50`

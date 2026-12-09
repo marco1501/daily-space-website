@@ -1,6 +1,6 @@
 ---
 // Kontakt /de/kontakt/ · Texte in src/texte/de/kontakt.json, Navigation und Footer aus home.json
-// Kanal (Formular oder Mail) ist offen: bis zur Entscheidung steht hier ein Platzhalter statt eines Formulars.
+// Kontaktformular: HubSpot (Formular „Kontakt“) über eigenes Formular, nach dem Absenden Weiterleitung auf /de/danke-kontakt/.
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -10,7 +10,6 @@ import SectionStack from '../../components/SectionStack.astro';
 import InfoTiles from '../../components/InfoTiles.astro';
 import Accordion from '../../components/Accordion.astro';
 import FormField from '../../components/FormField.astro';
-import FormCheckbox from '../../components/FormCheckbox.astro';
 import Button from '../../components/Button.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
@@ -20,6 +19,9 @@ import '../../styles/base.css';
 
 import home from '../../texte/de/home.json';
 import t from '../../texte/de/kontakt.json';
+
+// HubSpot-Formular „Kontakt“ (Portal 149960283, EU), Absenden per fetch an die öffentliche Forms-API, keine HubSpot-Werbung
+const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/149960283/cd35007e-29b0-4826-ac5a-701f681f639a';
 
 const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 const infos = [t.kanal, t.feedback, t.support, t.ort].map((i) => ({ title: i.titel, text: i.text }));
@@ -42,17 +44,25 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
       <div class="container grid">
         <div class="col" style="--span-d: 5; --span-t: 8">
           <h2 id="formular-titel">{t.formular.titel}</h2>
-          <p class="dummy-note"><span class="tag">Vorschau</span> {t.formular.vorschau}</p>
         </div>
         <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
-          <!-- Dummy ohne Funktion: kein action, Absenden ist abgeschaltet (Button type="button") -->
-          <form class="dummy-form" onsubmit="return false" novalidate>
-            <FormField label={t.formular.name.label} name="name" autocomplete="name" hint={t.formular.name.hinweis} />
-            <FormField label={t.formular.mail.label} name="mail" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
-            <FormField label={t.formular.nachricht.label} name="nachricht" type="textarea" required />
-            <FormCheckbox name="datenschutz" label={t.formular.zustimmung} linkLabel={t.formular.datenschutzLabel} linkHref="/de/datenschutz/" required />
-            <Button type="button">{t.formular.button}</Button>
+          <form id="kontakt-formular" class="ct-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke-kontakt/">
+            <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
+            <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
+            <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
+            <FormField label={t.formular.anliegen.label} name="anliegen" type="select" options={t.formular.anliegen.optionen} placeholder={t.formular.anliegen.platzhalter} required />
+            <FormField label={t.formular.nachricht.label} name="message" type="textarea" required />
+            <!-- Spam-Schutz: Menschen sehen das Feld nicht und lassen es leer -->
+            <div class="ct-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+            <Button type="submit">{t.formular.button}</Button>
+            <p class="ct-note">{t.formular.datenschutzText} <a href="/de/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
+            <p class="ct-status" role="status" aria-live="polite"></p>
           </form>
+          <div class="ct-termin">
+            <h3>{t.termin.titel}</h3>
+            <p>{t.termin.text}</p>
+            <a class="btn btn--second" href={t.termin.href} target="_blank" rel="noopener noreferrer">{t.termin.button}<span class="visually-hidden"> ({t.termin.hinweis})</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -70,10 +80,52 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
   </main>
 
   <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('kontakt-formular');
+      if (!form) return;
+      var status = form.querySelector('.ct-status');
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.textContent;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.hp.value) return; // Spam: still nichts tun
+        status.textContent = '';
+        button.disabled = true;
+        button.textContent = form.dataset.sending;
+        fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: [
+              { name: 'firstname', value: form.firstname.value.trim() },
+              { name: 'lastname', value: form.lastname.value.trim() },
+              { name: 'email', value: form.email.value.trim() },
+              { name: 'anliegen', value: form.anliegen.value },
+              { name: 'message', value: form.message.value.trim() }
+            ],
+            context: { pageUri: window.location.href, pageName: document.title }
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          window.location.href = form.dataset.redirect;
+        }).catch(function () {
+          status.textContent = form.dataset.error;
+          button.disabled = false;
+          button.textContent = label;
+        });
+      });
+    })();
+  </script>
 </Base>
 
 <style is:global>
   body { padding-bottom: 0; }
-  .dummy-note { color: var(--color-ink-muted); }
-  .dummy-form { display: grid; gap: var(--space-5); }
+  .ct-form { display: grid; gap: var(--space-5); }
+  .ct-note { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .ct-note a { color: var(--color-link); text-decoration: underline; }
+  .ct-status { margin: 0; color: var(--color-error); min-height: 1.5em; }
+  .ct-termin { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--field-border); display: grid; gap: var(--space-3); justify-items: start; }
+  .ct-termin h3, .ct-termin p { margin: 0; }
+  .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>

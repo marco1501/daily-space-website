@@ -4,11 +4,11 @@ import sitemap from '@astrojs/sitemap';
 
 // Versteckte Seiten: nicht in sitemap.xml, zusätzlich noindex im Layout.
 // Die Root-Weiterleitung "/" fliegt ebenfalls raus.
-const HIDDEN = /^\/$|\/(download|danke|thanks|start|404|tokentest|bausteine)\/?$/;
+const HIDDEN = /^\/$|\/(download|danke|danke-kontakt|thanks|start|404|tokentest|bausteine)\/?$/;
 
 export default defineConfig({
-  // Eigene Domain (gekauft 03.12.2026). Muss noch im Vercel-Projekt verbunden werden.
-  site: 'https://daily.space',
+  // Subdomain von forestercraft.com (Entscheidung 09.12.2026, daily.space war nicht verfügbar). Muss noch im Vercel-Projekt verbunden werden.
+  site: 'https://dailyspace.forestercraft.com',
   i18n: {
     locales: ['de', 'en'],
     defaultLocale: 'de',

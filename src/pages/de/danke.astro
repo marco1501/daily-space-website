@@ -1,5 +1,5 @@
 ---
-// Danke-Seite /de/danke/ · versteckt (noindex, nicht in der Sitemap). Vorschau: noch ohne Mailversand.
+// Danke-Seite nach der Warteliste /de/danke/ · versteckt (noindex, nicht in der Sitemap). Texte in src/texte/de/danke.json.
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -19,14 +19,13 @@ import t from '../../texte/de/danke.json';
   <Header links={home.navigation} homeHref="/de/" current="/de/danke/" />
 
   <main id="inhalt">
-    <PageHead title={t.kopf.titel} text={t.kopf.text} />
+    <PageHead title={t.kopf.titel} text={t.kopf.text} gradient />
 
     <section class="section section--white">
       <div class="container grid">
         <div class="col" style="--span-d: 8; --span-t: 8">
           <p>{t.weiter.text}</p>
           <Button href={t.weiter.href}>{t.weiter.button}</Button>
-          <p class="dummy-note" style="margin-top: var(--space-6)"><span class="tag">Vorschau</span> {t.vorschau}</p>
         </div>
       </div>
     </section>
@@ -37,5 +36,4 @@ import t from '../../texte/de/danke.json';
 
 <style is:global>
   body { padding-bottom: 0; }
-  .dummy-note { color: var(--color-ink-muted); }
 </style>

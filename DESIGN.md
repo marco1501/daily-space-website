@@ -12,7 +12,7 @@ Werte mit **(abgeleitet)** sind Vorschläge und stehen nicht im Markenhandbuch. 
 
 **Gewünschte Wirkung:** Besucher denken nach 5 Sekunden: „Das ist aufgeräumt, das verstehe ich, dem vertraue ich.“ Die Seite sieht nach Daily Space aus und nicht nach KI-Standard.
 
-**Name:** „Daily Space“ im Text, Wortmarke „DAILY.SPACE“ (immer komplett in Versalien, echter Punkt, ohne Leerzeichen), Domain daily.space (klein).
+**Name:** „Daily Space“ im Text, Wortmarke „DAILY.SPACE“ (immer komplett in Versalien, echter Punkt, ohne Leerzeichen), Domain dailyspace.forestercraft.com (klein).
 
 **Logo:** App-Icon Kalender plus Wortmarke (Variante Hell B). Icon: Kachel 34 × 34 auf 40 × 40, Radius 10, Verlauf `#0D4390` → `#B61F50` diagonal, 3 × 3 weiße Punkte (Radius 2,4, Deckkraft 60 %), der Punkt Mitte rechts größer (Radius 3,6, voll) für „heute“. Wortmarke Comfortaa 700 in Versalien, Laufweite 0,1 em, „DAILY“ in `#16181C`, „.SPACE“ im Textverlauf. Verhältnis: Icon 1,3 ×, Wortmarke 0,7 ×, Abstand 0,4 × Grundgröße, Versalien mittig zum Icon. Im Code: `src/components/Logo.astro`; Favicon: `public/favicon.svg`.
 

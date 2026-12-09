@@ -1,9 +1,10 @@
 ---
-// Seitenkopf der Unterseiten (Angebot, Über uns, Kontakt): genau eine H1 und ein einleitender Absatz, kein CTA.
-interface Props { title: string; text: string; }
-const { title, text } = Astro.props;
+// Seitenkopf der Unterseiten (Angebot, Über uns, Kontakt, Danke): genau eine H1 und ein einleitender Absatz, kein CTA.
+// gradient: Verlaufsfläche (--gradient-brand) mit weißer Schrift, z. B. für die Danke-Seiten.
+interface Props { title: string; text: string; gradient?: boolean; }
+const { title, text, gradient = false } = Astro.props;
 ---
-<section class="section section--bg ds-pagehead">
+<section class:list={['section', 'section--bg', 'ds-pagehead', gradient && 'ds-pagehead--gradient on-gradient']}>
   <div class="container grid">
     <div class="col" style="--span-d: 8; --span-t: 8">
       <h1 class="hero-title">{title}</h1>
@@ -15,4 +16,6 @@ const { title, text } = Astro.props;
 <style>
   .ds-pagehead { padding-top: clamp(7rem, 5rem + 6vw, 10rem); }
   .ds-pagehead__lead { font-size: var(--text-lg); max-width: 60ch; }
+  .ds-pagehead--gradient { background: var(--gradient-brand); color: #fff; padding-bottom: clamp(4.5rem, 3rem + 6vw, 7rem); }
+  .ds-pagehead--gradient h1, .ds-pagehead--gradient .ds-pagehead__lead { color: #fff; }
 </style>

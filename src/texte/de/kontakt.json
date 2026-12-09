@@ -40,11 +40,8 @@
   },
   "formular": {
     "titel": "Schreib uns eine Nachricht",
-    "vorschau": "Vorschau: Das Formular ist noch ohne Funktion. Der Kanal steht noch nicht fest.",
-    "name": {
-      "label": "Name",
-      "hinweis": "Freiwillig"
-    },
+    "vorname": "Vorname",
+    "nachname": "Nachname",
     "mail": {
       "label": "E-Mail-Adresse",
       "hinweis": "Damit wir dir antworten können."
@@ -52,9 +49,22 @@
     "nachricht": {
       "label": "Deine Nachricht"
     },
-    "zustimmung": "Ich habe die Datenschutzerklärung gelesen. [Platzhalter: Wortlaut rechtlich prüfen]",
+    "button": "Nachricht senden",
+    "sendet": "Wird gesendet …",
+    "fehler": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.",
+    "datenschutzText": "Wir nutzen deine Angaben nur, um dir zu antworten. Mehr in der",
     "datenschutzLabel": "Datenschutzerklärung",
-    "button": "Nachricht senden"
+    "anliegen": {
+      "label": "Dein Anliegen",
+      "platzhalter": "Bitte wählen",
+      "optionen": [
+        "Frage zur App",
+        "Organisation",
+        "Feedback",
+        "Presse",
+        "Sonstiges"
+      ]
+    }
   },
   "danach": {
     "titel": "Das passiert nach dem Absenden",
@@ -76,5 +86,12 @@
   "ort": {
     "titel": "Wo wir sind",
     "text": "[Platzhalter: Sitz und Erreichbarkeit, Angaben aus dem Impressum]"
+  },
+  "termin": {
+    "titel": "Lieber direkt einen Termin?",
+    "text": "Für Unternehmen, Unis und größere Teams: 30 Minuten, online.",
+    "button": "Gespräch vereinbaren",
+    "href": "https://meetings-eu1.hubspot.com/marco35",
+    "hinweis": "Öffnet die Terminbuchung in einem neuen Tab."
   }
 }

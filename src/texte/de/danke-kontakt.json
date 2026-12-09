@@ -1,0 +1,14 @@
+{
+  "seiteTitel": "Danke für deine Nachricht",
+  "kopf": {
+    "titel": "Danke für deine Nachricht.",
+    "text": "Wir antworten dir innerhalb von 2 Werktagen. Für Organisationen geht es schneller mit einem Gespräch."
+  },
+  "termin": {
+    "titel": "Beratungsgespräch für Organisationen",
+    "text": "30 Minuten, online. Für Unternehmen, Unis und größere Teams, bei denen wir den Preis gemeinsam festlegen.",
+    "button": "Gespräch vereinbaren",
+    "href": "https://meetings-eu1.hubspot.com/marco35",
+    "hinweis": "Öffnet die Terminbuchung in einem neuen Tab."
+  }
+}
