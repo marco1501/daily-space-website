@@ -67,7 +67,7 @@
   "mail": {
     "titel": "Deine Dateien bleiben bei dir",
     "text": "Daily Space legt keine eigene Dateiablage an. Du bindest OneDrive oder Google Drive an und spiegelst die Ordner, die du brauchst. Bilder und Dateien in deinen Seiten liegen in deiner Cloud oder lokal. Welche Cloud-Dienste in der ersten Version laufen, steht noch nicht endgültig fest.",
-    "bildAlt": "Hände auf der Tastatur eines Laptops, daneben ein Notizbuch"
+    "bildAlt": "Einrichtungsschritt „Wo sollen deine Daten liegen?“ mit OneDrive, Google Drive und „Nur auf diesem Gerät“"
   },
   "preise": {
     "titel": "Daily Space Preise: Free und Premium",

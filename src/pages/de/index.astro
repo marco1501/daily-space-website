@@ -15,6 +15,7 @@ import SpacePanels from '../../components/SpacePanels.astro';
 import PhotoTestimonial from '../../components/PhotoTestimonial.astro';
 import SectionCta from '../../components/SectionCta.astro';
 import ViewShowcase from '../../components/ViewShowcase.astro';
+import MobileShowcase from '../../components/MobileShowcase.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -59,7 +60,7 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
     <SectionTextImage title={home.problem.titel} bg="bg">
       <p>{home.problem.text}</p>
       <p class="quote">{home.problem.zitat}</p>
-      <img slot="media" class="photo" src="/images/schreibtisch-aufsicht.jpg" alt={home.problem.bildAlt} width="1400" height="931" loading="lazy" />
+      <img slot="media" class="photo photo--shot" src="/app/desktop-hell.webp" alt={home.problem.bildAlt} width="1362" height="1040" loading="lazy" />
     </SectionTextImage>
 
     <!-- 3 · Lösung: Was macht Daily Space anders? -->
@@ -80,6 +81,9 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
       </div>
     </section>
 
+    <!-- 3c · Mobile-Version -->
+    <MobileShowcase title={home.mobil.titel} intro={home.mobil.einleitung} phones={home.mobil.handys} note={home.mobil.hinweis} />
+
     <!-- 4 · So geht's: Wie fange ich an, und wie aufwendig ist das? -->
     <section class="section section--soft" aria-labelledby="so-titel">
       <div class="container">
@@ -87,7 +91,7 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
         <Slideshow label={home.schritte.label}>
           {steps.map((s, i) => (
             <article class="ds-slide">
-              <img class="ds-slide__img" src={s.img} alt="" width="1400" height="933" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img class="ds-slide__img" src={s.img} alt="" width="410" height="420" loading={i === 0 ? 'eager' : 'lazy'} />
               <div class="ds-slide__scrim" aria-hidden="true"></div>
               <div class="ds-slide__text">
                 <span class="tag">Schritt {i + 1} von {steps.length}</span>
@@ -161,6 +165,17 @@ const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s
   /* Einfache Bilder (Problem, Über uns): Standard-Hover wie Karten und Stimmen: 2 px hoch, --shadow-lift, kein Zoom */
   .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
   .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  /* Screenshots: weißer Rahmen, damit die hellen Ecken der Ausschnitte nicht auffallen */
+  .photo--shot { background: #fff; }
+  /* Folien mit Screenshots: Text links, Bild rechts (am Handy Bild oben), weißer Grund statt Foto-Schleier */
+  section.ds-slideshow .ds-slide { background: var(--color-surface); flex-direction: column; align-items: stretch; }
+  section.ds-slideshow .ds-slide__scrim { display: none; }
+  section.ds-slideshow .ds-slide .ds-slide__img { position: static; inset: auto; width: 100%; height: 15rem; object-fit: contain; padding: var(--space-4) var(--space-4) 0; box-sizing: border-box; filter: drop-shadow(0 8px 20px rgb(22 24 28 / 0.18)); }
+  @media (min-width: 48rem) {
+    section.ds-slideshow .ds-slide { flex-direction: row; align-items: center; }
+    section.ds-slideshow .ds-slide .ds-slide__img { order: 2; flex: 0 0 50%; width: 50%; height: 28rem; padding: var(--space-5); }
+    section.ds-slideshow .ds-slide__text { order: 1; flex: 1 1 50%; max-width: none; }
+  }
   .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
   @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }

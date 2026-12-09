@@ -1,0 +1,34 @@
+---
+// Mobile-Version: Handy-Screens nebeneinander, je mit kurzer Beschriftung. Bilder aus public/app/ (zugeschnitten mit scripts/zuschneiden.mjs).
+interface Phone { src: string; alt: string; text: string; }
+interface Props { title: string; intro: string; phones: Phone[]; note: string; }
+const { title, intro, phones, note } = Astro.props;
+---
+<section class="section section--white" aria-labelledby="mobil-titel">
+  <div class="container">
+    <h2 id="mobil-titel">{title}</h2>
+    <p class="intro">{intro}</p>
+    <ul class="ds-mobile" role="list">
+      {phones.map((p) => (
+        <li>
+          <figure>
+            <img src={p.src} alt={p.alt} width="302" height="621" loading="lazy" />
+            <figcaption>{p.text}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="ds-mobile__note">{note}</p>
+  </div>
+</section>
+
+<style>
+  .ds-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 64rem) { .ds-mobile { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); } }
+  .ds-mobile figure { margin: 0; display: grid; gap: var(--space-3); justify-items: center; text-align: center; }
+  .ds-mobile img { display: block; filter: drop-shadow(0 10px 22px rgb(22 24 28 / 0.2)); width: 100%; max-width: 15rem; height: auto; transition: transform var(--duration-base) var(--ease-soft); }
+  .ds-mobile li:hover img { transform: translateY(-4px); }
+  .ds-mobile figcaption { max-width: 16rem; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .ds-mobile__note { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  @media (prefers-reduced-motion: reduce) { .ds-mobile img { transition: none; } .ds-mobile li:hover img { transform: none; } }
+</style>

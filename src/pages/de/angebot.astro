@@ -58,7 +58,7 @@ const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'j
 
     <SectionTextImage title={t.mail.titel} bg="soft">
       <p>{t.mail.text}</p>
-      <img slot="media" class="photo" src="/images/haende-laptop.jpg" alt={t.mail.bildAlt} width="1400" height="933" loading="lazy" />
+      <img slot="media" class="photo photo--shot" src="/app/onboarding-speicher.webp" alt={t.mail.bildAlt} width="410" height="420" loading="lazy" />
     </SectionTextImage>
 
     <SectionStack title={t.ablauf.titel} bg="white" variant="brand" items={schritte} />
@@ -108,6 +108,7 @@ const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'j
   body { padding-bottom: 0; }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }
   .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
+  .photo--shot { background: #fff; max-width: 26rem; margin-inline: auto; }
   .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
 </style>
