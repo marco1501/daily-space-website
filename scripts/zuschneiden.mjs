@@ -11,6 +11,7 @@ const fenster = [
   ['editor', '09-editor-seite', 20, 60, 1340, 1030],
   ['desktop-dunkel', '01-desktop-dunkel', 20, 97, 1362, 1040],
   ['desktop-hell', '01-desktop-dunkel', 20, 2245, 1362, 1040],
+  ['seite-hell', '01-desktop-dunkel', 335, 2298, 785, 917],
   ['tablet', '04-tablet', 30, 120, 1140, 650],
 ];
 // Karten: genaue Kontur und Eckenradius
