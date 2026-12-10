@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dailyspace.forestercraft.com/#organisation",
+      "name": "Daily Space",
+      "url": "https://dailyspace.forestercraft.com/de/",
+      "logo": "https://dailyspace.forestercraft.com/apple-touch-icon.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dailyspace.forestercraft.com/#website",
+      "name": "Daily Space",
+      "url": "https://dailyspace.forestercraft.com/de/",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://dailyspace.forestercraft.com/#organisation"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Daily Space",
+      "description": "Arbeit, Privates und Studium in einer App, aber nicht vermischt: eigene Spaces, ein gemeinsames „Heute“. Die Free-Version kostet 0 €. Zur Warteliste.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web, Windows, macOS",
+      "inLanguage": "de",
+      "url": "https://dailyspace.forestercraft.com/de/",
+      "publisher": {
+        "@id": "https://dailyspace.forestercraft.com/#organisation"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    }
+  ]
+}

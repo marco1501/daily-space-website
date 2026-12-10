@@ -16,7 +16,10 @@ const { title, lang, description, noindex = false } = Astro.props;
 // Titel mit Markennamen (z. B. "… | Daily Space") bleiben unverändert, sonst hängt das Layout " · Daily Space" an
 const fullTitle = title.includes("Daily Space") ? title : title + " · Daily Space";
 // canonical zeigt auf sich selbst (Domain aus astro.config.mjs "site")
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Die 404-Seite bekommt keinen Canonical (Pfad wäre /404/, die Seite ist noindex).
+// Vorschaubild für Links (1200 × 630 px, aus Logo und Verlauf)
+const ogImage = new URL('/og-image.png', Astro.site ?? 'https://dailyspace.forestercraft.com').href;
+const canonical = Astro.site && Astro.url.pathname !== '/404/' ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -47,6 +50,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DAILY.SPACE: Getrennt, wo nötig. Verbunden, wo hilfreich." />
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>

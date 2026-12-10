@@ -40,8 +40,8 @@ const slideBg = [
 ];
 // Beispielstimmen von der Startseite, Bildausschnitt wie dort
 const stimmenLayout = [
-  { src: "/images/stimme-frau.jpg", fx: "60%", fy: "100%", zoom: 1.7, tint: "blue" as const },
-  { src: "/images/stimme-mann.jpg", fx: "54%", fy: "30%", zoom: 1.25, shiftY: "-10%", tint: "raspberry" as const },
+  { src: "/images/stimme-frau.jpg", fx: "60%", fy: "100%", zoom: 1.7, tint: "blue" as const, width: 900, height: 1350 },
+  { src: "/images/stimme-mann.jpg", fx: "54%", fy: "30%", zoom: 1.25, shiftY: "-10%", tint: "raspberry" as const, width: 1100, height: 733 },
 ];
 const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x.bildAlt, quote: x.zitat, name: x.name, role: x.rolle }));
 ---

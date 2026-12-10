@@ -1,6 +1,6 @@
 # Lighthouse · Home (`/de/`)
 
-Stand: 10.12.2026 · Lighthouse 13.8.0 (CLI), gemessen gegen den lokalen Build (`astro preview`, Port 4400), nicht gegen die Live-Seite. Das sind Labordaten mit gedrosseltem Mobile-Profil. Nach dem Deployment gegen `https://dailyspace.forestercraft.com/de/` wiederholen und die Werte hier ergänzen (Vercel komprimiert zusätzlich).
+Stand: 10.12.2026 · Lighthouse 13.8.0 (CLI), gemessen gegen den lokalen Build (`astro preview`, Port 4400), nicht gegen die Live-Seite. Das sind Labordaten mit gedrosseltem Mobile-Profil. Die Live-Messung steht weiter unten.
 
 ## Ergebnis nach dem Fix
 
@@ -18,6 +18,25 @@ Stand: 10.12.2026 · Lighthouse 13.8.0 (CLI), gemessen gegen den lokalen Build (
 | Total Blocking Time | 150 ms | 200 ms |
 | Cumulative Layout Shift | 0,005 | 0,013 |
 | Speed Index | 1,5 s | 1,5 s |
+
+## Live gemessen (10.12.2026, `https://dailyspace.forestercraft.com/de/`)
+
+| Kategorie | Mobile | Desktop |
+|---|---|---|
+| Performance | **98** | **100** |
+| Barrierefreiheit | 97 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+| Messwert | Mobile | Desktop |
+|---|---|---|
+| First Contentful Paint | 1,1 s | 0,3 s |
+| Largest Contentful Paint | 1,6 s | 0,4 s |
+| Total Blocking Time | 40 ms | 60 ms |
+| Cumulative Layout Shift | 0,001 | 0,008 |
+| Speed Index | 3,8 s | 0,6 s |
+
+Der Mobile-Wert für den Leitfaden (Schritt 3) ist **98**. Mobile Barrierefreiheit 97 stammt wieder aus der Kontrastmeldung im animierten Handy-Mockup (Messung mitten in der Animation); der Snapshot nach der Animation zeigt 100. Offen bleibt die neue Lighthouse-Kategorie „Agentic Browsing“ (50, Slideshow-Folien als `article` mit `role="group"`).
 
 ## Vorher (gleicher Stand ohne Fix)
 

@@ -1,11 +1,11 @@
 ---
 // Foto-Stimme: Porträtfoto füllt die Karte, unten läuft das Foto in die Flächenfarbe (sehr helle Farbtönung in Blau oder Himbeere) aus, darauf stehen Zitat, Name und Rolle.
 // Position und Zoom des Fotos über fx/fy (Prozent) und zoom einstellbar.
-interface Props { src: string; alt: string; quote: string; name: string; role: string; fx?: string; fy?: string; zoom?: number; shiftY?: string; tint?: 'blue' | 'raspberry'; }
-const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = '0%', tint = 'blue' } = Astro.props;
+interface Props { src: string; alt: string; quote: string; name: string; role: string; fx?: string; fy?: string; zoom?: number; shiftY?: string; tint?: 'blue' | 'raspberry'; width?: number; height?: number; }
+const { src, alt, quote, name, role, fx = '50%', fy = '30%', zoom = 1, shiftY = '0%', tint = 'blue', width, height } = Astro.props;
 ---
 <figure class={`ds-voice ds-voice--${tint}`} style={`--fx: ${fx}; --fy: ${fy}; --zoom: ${zoom}; --shift: ${shiftY}`}>
-  <img src={src} alt={alt} loading="lazy" />
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" />
   <div class="ds-voice__scrim" aria-hidden="true"></div>
   <figcaption>
     <blockquote><p>{quote}</p></blockquote>
