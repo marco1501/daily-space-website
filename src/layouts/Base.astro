@@ -9,9 +9,14 @@ import '@fontsource/inter/500.css';
 interface Props {
   title: string;
   lang: 'de' | 'en';
+  description?: string;
   noindex?: boolean;
 }
-const { title, lang, noindex = false } = Astro.props;
+const { title, lang, description, noindex = false } = Astro.props;
+// Titel mit Markennamen (z. B. "… | Daily Space") bleiben unverändert, sonst hängt das Layout " · Daily Space" an
+const fullTitle = title.includes("Daily Space") ? title : title + " · Daily Space";
+// canonical zeigt auf sich selbst (Domain aus astro.config.mjs "site")
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -33,7 +38,16 @@ const { title, lang, noindex = false } = Astro.props;
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <title>{title} · Daily Space</title>
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Space" />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <slot name="head" />
   </head>
   <body>
     <slot />

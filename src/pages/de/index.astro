@@ -37,8 +37,21 @@ const stimmenLayout = [
   { src: '/images/stimme-mann.jpg', fx: '54%', fy: '30%', zoom: 1.25, shiftY: '-10%', tint: 'raspberry' as const },
 ];
 const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s.bildAlt, quote: s.zitat, name: s.name, role: s.rolle }));
+// Schema.org: nur belegbare Angaben (keine Bewertungen, Premium erst ab App-Start kaufbar)
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Daily Space',
+  description: home.beschreibung,
+  applicationCategory: 'ProductivityApplication',
+  operatingSystem: 'Web, Windows, macOS',
+  inLanguage: 'de',
+  url: new URL('/de/', Astro.site).href,
+  offers: { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'EUR' },
+};
 ---
-<Base title={home.seiteTitel} lang="de">
+<Base title={home.seiteTitel} description={home.beschreibung} lang="de">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={links} homeHref="/de/" current="/de/" overlay />
 

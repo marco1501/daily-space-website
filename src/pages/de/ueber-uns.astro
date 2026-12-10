@@ -20,7 +20,7 @@ import t from '../../texte/de/ueber-uns.json';
 
 const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 ---
-<Base title={t.seiteTitel} lang="de">
+<Base title={t.seiteTitel} description={t.beschreibung} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={home.navigation} homeHref="/de/" current="/de/ueber-uns/" />
 

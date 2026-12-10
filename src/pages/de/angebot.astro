@@ -29,7 +29,7 @@ const schritte = home.schritte.schritte.map((s) => ({ title: s.titel, text: s.te
 // Punkte je Preiskarte aus der Tabelle: "ja" heißt dabei, die Funktion ist enthalten
 const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'ja' ? z[0] : `${z[0]}: ${z[col]}`));
 ---
-<Base title={t.seiteTitel} lang="de">
+<Base title={t.seiteTitel} description={t.beschreibung} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={home.navigation} homeHref="/de/" current="/de/angebot/" />
 

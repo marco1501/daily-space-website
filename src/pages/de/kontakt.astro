@@ -27,7 +27,7 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 const infos = [t.kanal, t.feedback, t.support, t.ort].map((i) => ({ title: i.titel, text: i.text }));
 const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
 ---
-<Base title={t.seiteTitel} lang="de">
+<Base title={t.seiteTitel} description={t.beschreibung} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={home.navigation} homeHref="/de/" current="/de/kontakt/" />
 

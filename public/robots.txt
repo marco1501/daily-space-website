@@ -1,0 +1,5 @@
+# Alle Crawler (auch KI-Suche wie GPTBot, OAI-SearchBot) sind erlaubt.
+User-agent: *
+Allow: /
+
+Sitemap: https://dailyspace.forestercraft.com/sitemap-index.xml
