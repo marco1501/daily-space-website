@@ -26,7 +26,7 @@
       },
       {
         "titel": "Timer",
-        "text": "Ein Knopf startet die Zeit und legt einen Eintrag mit Start, Ende und Dauer an, auch als Pomodoro-Zyklus. [Platzhalter: Grenze in Free noch offen]"
+        "text": "Ein Knopf startet die Zeit und legt einen Eintrag mit Start, Ende und Dauer an, auch als Pomodoro-Zyklus."
       },
       {
         "titel": "Deine Cloud",
@@ -38,7 +38,7 @@
       },
       {
         "titel": "Deine Daten gehören dir",
-        "text": "Exportiere deine Daten als JSON, Markdown oder CSV. Hell, Dunkel oder automatisch, dazu 16 Farben für deine Spaces. [Platzhalter: Speicherort der Daten noch offen]"
+        "text": "Exportiere deine Daten als JSON, Markdown oder CSV. Hell, Dunkel oder automatisch, dazu 16 Farben für deine Spaces."
       }
     ]
   },
@@ -98,7 +98,7 @@
         ],
         [
           "Timer und Pomodoro",
-          "ja [Platzhalter: Grenze offen]",
+          "ja, Umfang noch nicht festgelegt",
           "ja"
         ],
         [
@@ -108,8 +108,8 @@
         ],
         [
           "Cloud-Anbindung (OneDrive, Google Drive)",
-          "[Platzhalter: Umfang offen]",
-          "[Platzhalter: Umfang offen]"
+          "Umfang noch nicht festgelegt",
+          "Umfang noch nicht festgelegt"
         ],
         [
           "Vorlagen-Galerie",
@@ -135,7 +135,7 @@
   },
   "vergleich": {
     "titel": "Was uns von anderen unterscheidet",
-    "text": "[Platzhalter: Vergleich mit Outlook, Notion und Todoist folgt, sobald die Aussagen belegt sind]"
+    "text": "Einen Vergleich mit Outlook, Notion und Todoist veröffentlichen wir, sobald die Aussagen belegt sind."
   },
   "faq": {
     "titel": "Häufige Fragen zum Angebot",
@@ -154,7 +154,7 @@
       },
       {
         "frage": "Noch ein Tool, das ich pflegen muss?",
-        "antwort": "Du baust nur, was du brauchst: eine Seite, ein Baustein, eine Ansicht. Wie viel Pflege es im Alltag braucht, wissen wir erst nach den ersten Tests. [Platzhalter: Erfahrungen aus den Tests]"
+        "antwort": "Du baust nur, was du brauchst: eine Seite, ein Baustein, eine Ansicht. Wie viel Pflege es im Alltag braucht, wissen wir erst nach den ersten Tests."
       }
     ]
   },
@@ -191,7 +191,7 @@
   },
   "beweise": {
     "titel": "Was sich für andere verändert hat",
-    "text": "„Seit ich pro Kunde eine Seite habe, suche ich vor Calls nicht mehr.“ Nora K., Grafikdesignerin. „Die Zeitleiste zeigt mir, was sich in der Woche überschneidet, bevor es eng wird.“ Mara B., Projektleiterin. „Ich habe Skripte, Fristen und Nebenjob in einem Kalender und verpasse keine Abgabe mehr.“ Lea M., Studentin. [DEMO: erfundene Stimmen nur für die Vorführung am 09.12.2026]"
+    "text": "„Seit ich pro Kunde eine Seite habe, suche ich vor Calls nicht mehr.“ Nora K., Grafikdesignerin. „Die Zeitleiste zeigt mir, was sich in der Woche überschneidet, bevor es eng wird.“ Mara B., Projektleiterin. „Ich habe Skripte, Fristen und Nebenjob in einem Kalender und verpasse keine Abgabe mehr.“ Lea M., Studentin. Beispiele zur Vorführung, keine echten Rezensionen."
   },
   "ansichten": {
     "titel": "So sieht es aus",

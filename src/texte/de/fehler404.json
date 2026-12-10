@@ -1,0 +1,16 @@
+{
+  "seiteTitel": "Seite nicht gefunden",
+  "kopf": {
+    "titel": "Diese Seite gibt es nicht",
+    "text": "Die Adresse stimmt nicht oder die Seite wurde verschoben. Von der Startseite aus findest du alles."
+  },
+  "weiter": {
+    "text": "Du suchst vielleicht eines davon:",
+    "button": "Zur Startseite",
+    "href": "/de/",
+    "links": [
+      { "label": "Was Daily Space kann", "href": "/de/angebot/" },
+      { "label": "Kontakt aufnehmen", "href": "/de/kontakt/" }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 ﻿# CLAUDE.md · Daily Space Website
 
-Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo und Vercel-Projekt `daily-space-website`, live unter https://daily-space-website.vercel.app; Domain: dailyspace.forestercraft.com (Subdomain von forestercraft.com, noch nicht verbunden). Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
+Marketing-Website für Daily Space (bis 03.12.2026: project.labs). Repo und Vercel-Projekt `daily-space-website`, live unter https://dailyspace.forestercraft.com (Subdomain von forestercraft.com, seit 10.12.2026 mit Vercel verbunden; DNS bei Strato, Nameserver bleiben dort wegen der Mail); die frühere Adresse daily-space-website.vercel.app liefert 404. Strategie-Quelle: `../Docs/Cockpit/Business-Architecture-Cockpit.md` (nur bei Bedarf lesen). CI: `../Branding/daily_space-markenhandbuch.md`, verbindliche Detailwerte: `../Branding/Branding-Generator/daily-space-brand-spec.md`. Design-Regeln der Website: `DESIGN.md`, Tokens: `src/styles/tokens.css`.
 
 ## Website-Job
 Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständige, Studierende), welchen Schmerz Daily Space löst und was es kann, und führt zum Download der Free-Version und zum Kauf von Premium.

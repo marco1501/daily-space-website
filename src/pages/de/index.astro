@@ -14,6 +14,7 @@ import Slideshow from '../../components/Slideshow.astro';
 import SpacePanels from '../../components/SpacePanels.astro';
 import PhotoTestimonial from '../../components/PhotoTestimonial.astro';
 import SectionCta from '../../components/SectionCta.astro';
+import JsonLd from '../../components/JsonLd.astro';
 import ViewShowcase from '../../components/ViewShowcase.astro';
 import MobileShowcase from '../../components/MobileShowcase.astro';
 import '@fontsource/comfortaa/700.css';
@@ -29,7 +30,7 @@ const cta = home.cta.label;
 const links = home.navigation;
 const faq = home.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 const spaces = home.loesung.spaces.map((s) => ({ space: s.space as 'privat' | 'arbeit' | 'studium', name: s.name, hook: s.hook, text: s.text, topics: s.themen }));
-const steps = home.schritte.schritte.map((s) => ({ title: s.titel, text: s.text, img: s.bild }));
+const steps = home.schritte.schritte.map((s) => ({ title: s.titel, text: s.text, img: s.bild, alt: s.bildAlt }));
 const belege = home.belege.punkte;
 // Bildausschnitt und Tönung der Stimmen gehören zum Layout, die Texte kommen aus der Inhaltsdatei
 const stimmenLayout = [
@@ -37,21 +38,9 @@ const stimmenLayout = [
   { src: '/images/stimme-mann.jpg', fx: '54%', fy: '30%', zoom: 1.25, shiftY: '-10%', tint: 'raspberry' as const },
 ];
 const stimmen = home.belege.stimmen.map((s, i) => ({ ...stimmenLayout[i], alt: s.bildAlt, quote: s.zitat, name: s.name, role: s.rolle }));
-// Schema.org: nur belegbare Angaben (keine Bewertungen, Premium erst ab App-Start kaufbar)
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Daily Space',
-  description: home.beschreibung,
-  applicationCategory: 'ProductivityApplication',
-  operatingSystem: 'Web, Windows, macOS',
-  inLanguage: 'de',
-  url: new URL('/de/', Astro.site).href,
-  offers: { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'EUR' },
-};
 ---
 <Base title={home.seiteTitel} description={home.beschreibung} lang="de">
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <JsonLd beschreibung={home.beschreibung} />
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
   <Header links={links} homeHref="/de/" current="/de/" overlay />
 
@@ -98,12 +87,12 @@ const schema = {
     <MobileShowcase title={home.mobil.titel} intro={home.mobil.einleitung} phones={home.mobil.handys} note={home.mobil.hinweis} />
 
     <!-- 3d · Demo zum Ausprobieren (statische Seite in public/demo/) -->
-    <section class="section section--white" aria-labelledby="demo-titel">
+    <section class="section section--demo on-gradient" aria-labelledby="demo-titel">
       <div class="container">
         <h2 id="demo-titel">{home.demo.titel}</h2>
         <p class="intro">{home.demo.einleitung}</p>
-        <p><Button href="/demo/">{home.demo.buttonLabel}</Button></p>
-        <p style="margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-ink-muted);">{home.demo.hinweis}</p>
+        <p><Button href="/demo/" variant="on-gradient">{home.demo.buttonLabel}</Button></p>
+        <p class="demo-hinweis">{home.demo.hinweis}</p>
       </div>
     </section>
 
@@ -114,7 +103,7 @@ const schema = {
         <Slideshow label={home.schritte.label}>
           {steps.map((s, i) => (
             <article class="ds-slide">
-              <img class="ds-slide__img" src={s.img} alt="" width="410" height="420" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img class="ds-slide__img" src={s.img} alt={s.alt} width="410" height="420" loading={i === 0 ? 'eager' : 'lazy'} />
               <div class="ds-slide__scrim" aria-hidden="true"></div>
               <div class="ds-slide__text">
                 <span class="tag">Schritt {i + 1} von {steps.length}</span>
@@ -199,6 +188,10 @@ const schema = {
     section.ds-slideshow .ds-slide .ds-slide__img { order: 2; flex: 0 0 50%; width: 50%; height: 28rem; padding: var(--space-5); }
     section.ds-slideshow .ds-slide__text { order: 1; flex: 1 1 50%; max-width: none; }
   }
+  /* Demo-Band: Verlaufsfläche wie der Abschluss, weiße Schrift, weißer Button */
+  .section--demo { background: var(--gradient-brand); color: #fff; }
+  .section--demo h2, .section--demo p { color: #fff; }
+  .demo-hinweis { margin-top: var(--space-6); font-size: var(--text-sm); }
   .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
   @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
   .intro { max-width: 60ch; margin-bottom: var(--space-6); }

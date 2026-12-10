@@ -1,0 +1,49 @@
+---
+// Strukturierte Daten (JSON-LD) für die Home: Organization, WebSite, SoftwareApplication in einem Graphen.
+// Alle Namen und URLs kommen aus src/data/site.json, damit sie überall gleich sind.
+// Nur belegbare Angaben: keine Bewertungen, Premium erst ab App-Start kaufbar. sameAs erst, wenn es echte Profile gibt.
+import site from '../data/site.json';
+
+interface Props { beschreibung: string; pfad?: string }
+const { beschreibung, pfad = '/de/' } = Astro.props;
+
+const origin = site.url.replace(/\/$/, '');
+const seite = `${origin}${pfad}`;
+const orgId = `${origin}/#organisation`;
+
+const organisation: Record<string, unknown> = {
+  '@type': 'Organization',
+  '@id': orgId,
+  name: site.name,
+  url: seite,
+  logo: `${origin}${site.logo}`,
+};
+if (site.sameAs.length) organisation.sameAs = site.sameAs;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organisation,
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: site.name,
+      url: seite,
+      inLanguage: site.sprache,
+      publisher: { '@id': orgId },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: site.name,
+      description: beschreibung,
+      applicationCategory: site.kategorie,
+      operatingSystem: site.betriebssysteme,
+      inLanguage: site.sprache,
+      url: seite,
+      publisher: { '@id': orgId },
+      offers: { '@type': 'Offer', name: site.angebot.name, price: site.angebot.preis, priceCurrency: site.angebot.waehrung },
+    },
+  ],
+};
+---
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />

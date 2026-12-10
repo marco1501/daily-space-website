@@ -100,7 +100,7 @@ const { label, prevLabel = 'Zurück', nextLabel = 'Weiter', pauseLabel = 'Automa
   .ds-slideshow { position: relative; }
   .ds-slideshow__viewport { overflow: hidden; border-radius: var(--radius-lg); background: var(--color-soft); box-shadow: var(--shadow-soft); touch-action: pan-y; }
   .ds-slideshow__track { display: flex; transition: transform 600ms var(--ease-soft); }
-  .ds-slideshow__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); }
+  .ds-slideshow__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); }
   .ds-slideshow__dots { display: flex; gap: var(--space-1); }
   .ds-slideshow :global(.ds-slideshow__dot) { position: relative; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; background: transparent; cursor: pointer; }
   .ds-slideshow :global(.ds-slideshow__dot::before) {

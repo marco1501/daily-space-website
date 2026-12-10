@@ -1,6 +1,325 @@
 ---
+// Sales-Page /de/start/ · versteckt (noindex, nicht in der Sitemap, nirgends verlinkt), kein Menü.
+// Zehn Sections nach Leitfaden W3 T4: 1 Hero, 1b Auf einen Blick, 2 Problem, 3 Angebot, 4 Nutzen, 5 Ablauf (CTA), 6 Beweise, 7 Preise, 8 FAQ, 9 Wer, 10 Abschluss mit Formular.
+// Texte: src/texte/de/start.json. Alle drei Buttons springen zum Warteliste-Formular unten (HubSpot-Forms-API wie /de/download/).
 import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import Logo from '../../components/Logo.astro';
+import Hero from '../../components/Hero.astro';
+import AppMockup from '../../components/AppMockup.astro';
+import PhoneMockup from '../../components/PhoneMockup.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
+import Accordion from '../../components/Accordion.astro';
+import PriceCards from '../../components/PriceCards.astro';
+import Slideshow from '../../components/Slideshow.astro';
+import PhotoTestimonial from '../../components/PhotoTestimonial.astro';
+import SectionTextImage from '../../components/SectionTextImage.astro';
+import FormField from '../../components/FormField.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+import home from '../../texte/de/home.json';
+import t from '../../texte/de/start.json';
+
+const portalId = '149960283';
+const formId = 'cfe1e387-fab2-498c-a2f8-5af9a164dc52';
+const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`;
+const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
+const footerLinks = home.footer.links.filter((l) => l.href.includes('impressum') || l.href.includes('datenschutz'));
+const ziel = '#warteliste';
+const tileColors = ['blue', 'violet', 'raspberry'];
+const slideBg = [
+  'linear-gradient(135deg, #0d4390 0%, #623170 100%)',
+  'linear-gradient(135deg, #623170 0%, #b61f50 100%)',
+  'linear-gradient(135deg, #15418d 0%, #ae2153 100%)',
+  'linear-gradient(135deg, #0d4390 0%, #b61f50 100%)',
+];
+// Beispielstimmen von der Startseite, Bildausschnitt wie dort
+const stimmenLayout = [
+  { src: "/images/stimme-frau.jpg", fx: "60%", fy: "100%", zoom: 1.7, tint: "blue" as const },
+  { src: "/images/stimme-mann.jpg", fx: "54%", fy: "30%", zoom: 1.25, shiftY: "-10%", tint: "raspberry" as const },
+];
+const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x.bildAlt, quote: x.zitat, name: x.name, role: x.rolle }));
 ---
-<Base title="Start" lang="de" noindex>
-  <h1>Start</h1>
+<Base title={t.seiteTitel} lang="de" noindex>
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+
+  <!-- Kein Menü: Logo ohne Link -->
+  <div class="sp-logo"><Logo size="1.25rem" tone="white" id="sp-logo" /></div>
+
+  <main id="inhalt">
+    <!-- 1 · Hero mit Message Match und CTA 1 -->
+    <Hero title={t.hero.titel} text={t.hero.text} ctaLabel={t.hero.button} ctaHref={ziel}>
+      <Fragment slot="media">
+        <AppMockup />
+        <PhoneMockup />
+      </Fragment>
+    </Hero>
+
+    <!-- 1b · Auf einen Blick -->
+    <section class="section section--white" aria-labelledby="blick-titel">
+      <div class="container">
+        <h2 id="blick-titel">{t.blick.titel}</h2>
+        <div class="sp-cards sp-cards--3">
+          {t.blick.punkte.map((p, i) => (
+            <article class={`sp-tile sp-tile--${tileColors[i]}`}>
+              <h3>{p.titel}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="sp-note">{t.hero.hinweis}</p>
+      </div>
+    </section>
+
+    <!-- 2 · Problem -->
+    <section class="section section--bg" aria-labelledby="problem-titel">
+      <div class="container">
+        <h2 id="problem-titel">{t.problem.titel}</h2>
+        <div class="sp-cards sp-cards--3">
+          {t.problem.karten.map((k) => <Card title={k.titel}><p>{k.text}</p></Card>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Das Angebot -->
+    <section class="section sp-gradient on-gradient" aria-labelledby="angebot-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 6; --span-t: 8">
+          <h2 id="angebot-titel">{t.angebot.titel}</h2>
+          <p class="sp-lead">{t.angebot.text}</p>
+          <p>{t.angebot.text2}</p>
+        </div>
+        {t.angebot.bild && (
+          <div class="col sp-angebot-bild" style="--span-d: 6; --span-t: 8">
+            <img src={t.angebot.bild} alt={t.angebot.bildAlt} width="1362" height="1040" loading="lazy" />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- 4 · Nutzen als Slideshow -->
+    <section class="section section--bg" aria-labelledby="nutzen-titel">
+      <div class="container">
+        <h2 id="nutzen-titel">{t.nutzen.titel}</h2>
+        <Slideshow label={t.nutzen.titel}>
+          {t.nutzen.karten.map((k, i) => (
+            <article class="ds-slide sp-slide" style={`background: ${slideBg[i % slideBg.length]}`}>
+              <div class="ds-slide__text sp-slide__text">
+                <span class="tag">{i + 1} von {t.nutzen.karten.length}</span>
+                <h3>{k.titel}</h3>
+                <p>{k.text}</p>
+              </div>
+              {k.bild && <img class="sp-slide__img" src={k.bild} alt={k.bildAlt} width="302" height="621" loading="lazy" />}
+              {k.symbol === 'mail' && (
+                <svg class="sp-slide__sym" viewBox="0 0 360 140" role="presentation" aria-hidden="true" focusable="false">
+                  <rect x="10" y="30" width="110" height="80" rx="12" fill="#fff" />
+                  <path d="M18 42 L65 78 L112 42" fill="none" stroke="#623170" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M150 70 H210 M192 52 L210 70 L192 88" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="240" y="30" width="110" height="80" rx="12" fill="#fff" />
+                  <circle cx="268" cy="58" r="11" fill="#623170" />
+                  <path d="M262.500 58 L267 62.500 L274.500 54" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="288" y="52" width="48" height="8" rx="4" fill="#d9d9de" />
+                  <rect x="256" y="82" width="80" height="8" rx="4" fill="#d9d9de" />
+                </svg>
+              )}
+            </article>
+          ))}
+        </Slideshow>
+      </div>
+    </section>
+
+    <!-- 5 · So läuft es ab, CTA 2 -->
+    <section class="section section--white" aria-labelledby="ablauf-titel">
+      <div class="container">
+        <h2 id="ablauf-titel">{t.ablauf.titel}</h2>
+        <ol class="sp-steps">
+          {t.ablauf.schritte.map((s) => <li><h3>{s.titel}</h3><p>{s.text}</p></li>)}
+        </ol>
+        <Button href={ziel}>{t.ablauf.button}</Button>
+      </div>
+    </section>
+
+    <!-- 6 · Beweise: ehrlich leer, bis es echte Stimmen gibt -->
+    <section class="section section--bg" aria-labelledby="beweise-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 4; --span-t: 8">
+          <h2 id="beweise-titel">{t.beweise.titel}</h2>
+          <p>{t.beweise.text}</p>
+        </div>
+        <div class="col sp-voices" style="--span-d: 8; --span-t: 8">
+          {stimmen.map((x) => <PhotoTestimonial {...x} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Was drin ist und was es kostet -->
+    <section class="section section--white" aria-labelledby="preise-titel">
+      <div class="container">
+        <h2 id="preise-titel">{t.preise.titel}</h2>
+        <PriceCards free={t.preise.free} premium={t.preise.premium} label={t.preise.label} note={t.preise.note} />
+      </div>
+    </section>
+
+    <!-- 8 · Einwände und FAQ -->
+    <section class="section section--bg" aria-labelledby="faq-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 8; --span-t: 8">
+          <h2 id="faq-titel">{t.faq.titel}</h2>
+          <Accordion items={faq} name="start-faq" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · Wer dahintersteht -->
+    <SectionTextImage title={home.ueberUns.titel} bg="white">
+      <p>{home.ueberUns.text}</p>
+      <img slot="media" class="photo photo--portrait" src="/images/gruender.jpg" alt={home.ueberUns.bildAlt} width="1200" height="1200" loading="lazy" />
+    </SectionTextImage>
+
+    <!-- 10 · Letzter CTA mit Sicherheit: Formular -->
+    <section class="section section--soft" id="warteliste-bereich" aria-labelledby="abschluss-titel">
+      <div class="container grid">
+        <div class="col" style="--span-d: 5; --span-t: 8">
+          <h2 id="abschluss-titel">{t.abschluss.titel}</h2>
+          <p>{t.abschluss.text}</p>
+        </div>
+        <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
+          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke/">
+            <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
+            <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
+            <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
+            <FormField label={t.formular.geraet.label} name="kontakte" type="select" options={t.formular.geraet.optionen} placeholder={t.formular.geraet.platzhalter} hint={t.formular.geraet.hinweis} />
+            <div class="wl-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+            <Button type="submit">{t.formular.button}</Button>
+            <p class="wl-note">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zu. <a href="/de/datenschutz/">Datenschutz</a>.</p>
+            <p class="wl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer nur mit Impressum und Datenschutz -->
+  <Footer homeHref="/de/start/" claim={home.footer.claim} links={footerLinks} />
+
+  <!-- Kampagnen-Varianten: ?v=selbststaendig tauscht Headline und Einleitung aus (feste Liste aus start.json, kein freier Text aus der Adresse). -->
+  <script type="application/json" id="hero-varianten" set:html={JSON.stringify(t.hero.varianten)} />
+  <script is:inline>
+    (function () {
+      var v = new URLSearchParams(window.location.search).get('v');
+      var data = document.getElementById('hero-varianten');
+      if (!v || !data) return;
+      var varianten = JSON.parse(data.textContent);
+      if (!Object.prototype.hasOwnProperty.call(varianten, v)) return;
+      var h1 = document.getElementById('hero-titel');
+      var lead = document.querySelector('.ds-hero__lead');
+      if (h1) h1.textContent = varianten[v].titel;
+      if (lead) lead.textContent = varianten[v].text;
+    })();
+  </script>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('warteliste');
+      if (!form) return;
+      var status = form.querySelector('.wl-status');
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.textContent;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.hp.value) return;
+        status.textContent = '';
+        button.disabled = true;
+        button.textContent = form.dataset.sending;
+        var fields = [
+          { name: 'firstname', value: form.firstname.value.trim() },
+          { name: 'lastname', value: form.lastname.value.trim() },
+          { name: 'email', value: form.email.value.trim() }
+        ];
+        if (form.kontakte.value) fields.push({ name: 'kontakte', value: form.kontakte.value });
+        // UTM-Parameter aus der Adresse (zum Beispiel ?utm_source=newsletter&utm_campaign=start) in versteckte HubSpot-Felder.
+        // Gibt es die Felder im Formular noch nicht, lehnt HubSpot die Einsendung ab; dann senden wir ohne UTM erneut.
+        var params = new URLSearchParams(window.location.search);
+        var utm = ['utm_source', 'utm_campaign'].filter(function (n) { return params.get(n); })
+          .map(function (n) { return { name: n, value: params.get(n).slice(0, 200) }; });
+        var context = { pageUri: window.location.href, pageName: document.title };
+        function senden(felder) {
+          return fetch(form.dataset.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fields: felder, context: context })
+          });
+        }
+        senden(fields.concat(utm)).then(function (res) {
+          if (!res.ok && utm.length) return senden(fields);
+          return res;
+        }).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          window.location.href = form.dataset.redirect;
+        }).catch(function () {
+          status.textContent = form.dataset.error;
+          button.disabled = false;
+          button.textContent = label;
+        });
+      });
+    })();
+  </script>
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+  .sp-logo { position: absolute; z-index: 5; top: var(--space-5); left: var(--space-5); pointer-events: none; }
+  .sp-cards { display: grid; gap: var(--space-5); margin-top: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 48rem) {
+    .sp-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sp-note { margin-top: var(--space-5); color: var(--color-ink-muted); }
+  .sp-lead { font-size: var(--text-lg); }
+  .sp-cards--stack { max-width: 44rem; }
+  .sp-tile { padding: var(--space-6); border-radius: var(--radius-lg); color: #fff; box-shadow: var(--shadow-soft); display: grid; gap: var(--space-2); align-content: start; }
+  .sp-tile h3 { margin: 0; color: #fff; }
+  .sp-tile p { margin: 0; color: #fff; }
+  .sp-tile--blue { background: var(--color-blue); }
+  .sp-tile--violet { background: var(--color-violet); }
+  .sp-tile--raspberry { background: var(--color-raspberry); }
+  .sp-gradient { background: var(--gradient-brand); color: #fff; }
+  .sp-gradient h2, .sp-gradient p { color: #fff; }
+  .sp-angebot-bild { align-self: center; }
+  .sp-angebot-bild img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: 0 16px 40px rgb(22 24 28 / 0.35); }
+  .sp-slide { color: #fff; min-height: 18rem; }
+  .sp-slide__text h3, .sp-slide__text p { color: #fff; }
+  .sp-slide__text .tag { background: rgba(255,255,255,.2); color: #fff; }
+  /* Folien mit App-Bild: Text links, Bild rechts (am Handy Bild darunter), Bild auf dem Verlauf */
+  .sp-slide { flex-direction: column; align-items: stretch; }
+  .sp-slide__sym { width: 100%; max-width: 22rem; height: auto; align-self: center; padding: 0 var(--space-4) var(--space-4); box-sizing: border-box; filter: drop-shadow(0 10px 24px rgb(22 24 28 / 0.28)); }
+  .sp-slide__img { width: 100%; height: 16rem; object-fit: contain; padding: 0 var(--space-4) var(--space-4); box-sizing: border-box; filter: drop-shadow(0 10px 24px rgb(22 24 28 / 0.28)); }
+  @media (min-width: 48rem) {
+    .sp-slide { flex-direction: row; align-items: center; }
+    .sp-slide__text { order: 1; flex: 1 1 50%; max-width: none; }
+    .sp-slide__sym { order: 2; flex: 0 0 45%; width: 45%; max-width: none; padding: var(--space-5); }
+    .sp-slide__img { order: 2; flex: 0 0 45%; width: 45%; height: 26rem; padding: var(--space-5); }
+  }
+  .sp-steps { list-style: none; padding: 0; margin: var(--space-6) 0; display: grid; gap: 0; max-width: 40rem; counter-reset: s; position: relative; }
+  .sp-steps li { counter-increment: s; position: relative; padding: 0 0 var(--space-6) 4rem; }
+  .sp-steps li:last-child { padding-bottom: 0; }
+  .sp-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--gradient-brand); color: #fff; font-family: var(--font-heading); z-index: 1; }
+  .sp-steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.375rem - 1px); top: 2.75rem; bottom: 0; width: 2px; background: var(--color-line); }
+  .sp-steps h3 { margin: 0 0 var(--space-1); }
+  .sp-steps p { margin: 0; }
+  .sp-voices { display: grid; gap: var(--grid-gap); }
+  @media (min-width: 40rem) { .sp-voices { grid-template-columns: 1fr 1fr; } }
+  .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
+  .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { .photo { transition: none; } .photo:hover { transform: none; } }
+  .wl-form { display: grid; gap: var(--space-5); }
+  .wl-note { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .wl-note a { color: var(--color-link); text-decoration: underline; }
+  .wl-status { margin: 0; color: var(--color-error); min-height: 1.5em; }
+  .wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>

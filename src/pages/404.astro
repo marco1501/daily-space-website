@@ -1,7 +1,42 @@
 ---
+// 404-Seite · noindex, nicht in der Sitemap. Look wie die Danke-Seiten, Texte in src/texte/de/fehler404.json.
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import Button from '../components/Button.astro';
+import '@fontsource/comfortaa/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import home from '../texte/de/home.json';
+import t from '../texte/de/fehler404.json';
 ---
-<Base title="404" lang="de" noindex>
-  <h1>Seite nicht gefunden</h1>
-  <a href="/de/">Zur Startseite</a>
+<Base title={t.seiteTitel} lang="de" noindex>
+  <a class="skip" href="#inhalt">{home.skipLabel}</a>
+  <Header links={home.navigation} homeHref="/de/" current="" />
+
+  <main id="inhalt">
+    <PageHead title={t.kopf.titel} text={t.kopf.text} gradient />
+
+    <section class="section section--white">
+      <div class="container grid">
+        <div class="col" style="--span-d: 8; --span-t: 8">
+          <p>{t.weiter.text}</p>
+          <ul>
+            {t.weiter.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+          <Button href={t.weiter.href}>{t.weiter.button}</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
+
+<style is:global>
+  body { padding-bottom: 0; }
+</style>

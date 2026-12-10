@@ -4,7 +4,7 @@ Stand: 06.12.2026. Nur Skizze, gebaut wird die Seite später. **offen** = noch n
 
 **Angebot:** Free-Version von Daily Space, bis zum Release über die Warteliste (`/de/download/`). Premium kommt auf dieser Seite nicht als Kauf vor.
 **Hauptkeyword:** Notion Alternative kostenlos (Suchabsicht: kaufen, hier: eintragen)
-**Zielgruppe:** **offen.** Der Fahrplan will „Du an genau eine Zielgruppe“, der Brief hat drei gleich wichtige. Vorschlag: Arbeit (Solo-Selbständige mit mehreren Kunden), weil „Notion Alternative“ am ehesten von dort gesucht wird. Die Entscheidung liegt bei Marco. Bis dahin bleibt der Text für alle drei Gruppen (`start.json`).
+**Zielgruppe:** **Solo-Selbständige mit mehreren Kunden (Space Arbeit), entschieden von Marco am 10.12.2026.** Der Fahrplan will „Du an genau eine Zielgruppe“, der Brief hat drei gleich wichtige; die Sales-Page spricht nur diese eine an, weil „Notion Alternative“ am ehesten von dort gesucht wird. Privat und Studium bleiben auf Home und Angebot. Die Texte in `start.json` sind darauf geschrieben und gebaut (`start.astro`).
 **Haltung:** fokussiert, direkt, Du, verbindlich, nie marktschreierisch. Kein „Jetzt“-Druck, keine Verknappung.
 **Versprechen als H1 (Vorschlag):** „Notion Alternative kostenlos: fertig statt Baukasten“. Das Muster „[Ergebnis] in [Zeit] ohne [Schmerz]“ passt nicht, eine Zeitangabe ist **offen** und nicht belegt.
 **CTA (genau einer, wiederholt nach jedem zweiten Abschnitt):** „Auf die Warteliste“

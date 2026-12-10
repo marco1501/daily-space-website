@@ -3,34 +3,34 @@
   "beschreibung": "Du hast eine Frage zu Daily Space oder Feedback? Schreib uns über das Formular. Organisationen können einen Termin buchen.",
   "kopf": {
     "titel": "Daily Space Kontakt: Schreib uns",
-    "text": "Du schreibst direkt mir. [Platzhalter: Antwortzeit, zum Beispiel „innerhalb von … Werktagen“]"
+    "text": "Du schreibst direkt mir."
   },
   "kanal": {
     "titel": "So erreichst du uns",
-    "text": "[Platzhalter: Kontaktkanal (Formular oder Mail) ist noch nicht entschieden]"
+    "text": "Schreib uns über das Formular auf dieser Seite. Du schreibst direkt mir."
   },
   "feedback": {
     "titel": "Feedback zu Daily Space",
-    "text": "Sag mir, was dir fehlt, was nicht klar ist oder was dich stört. Ich lese mit. [Platzhalter: Kanal für Feedback]"
+    "text": "Sag mir, was dir fehlt, was nicht klar ist oder was dich stört. Ich lese mit. Schreib es ins Formular."
   },
   "support": {
     "titel": "Support",
-    "text": "Die App ist noch nicht erschienen. Fragen zur Warteliste und zum Start kannst du uns stellen. [Platzhalter: eigener Support-Kanal ist offen]"
+    "text": "Die App ist noch nicht erschienen. Fragen zur Warteliste und zum Start kannst du uns stellen."
   },
   "faq": {
     "titel": "Fragen zum Kontakt",
     "fragen": [
       {
         "frage": "Wie erreiche ich Daily Space?",
-        "antwort": "Über die Kontaktseite. [Platzhalter: Kanal, Formular oder Mail, noch nicht entschieden]"
+        "antwort": "Über das Formular auf dieser Seite."
       },
       {
         "frage": "Wo gebe ich Feedback zu Daily Space?",
-        "antwort": "Auf dieser Seite, ich lese mit. [Platzhalter: Kanal noch offen]"
+        "antwort": "Auf dieser Seite im Formular, ich lese mit."
       },
       {
         "frage": "Wo bekomme ich Support?",
-        "antwort": "Über diese Seite. [Platzhalter: eigener Support-Kanal noch offen]"
+        "antwort": "Über das Formular auf dieser Seite. Einen eigenen Support-Kanal gibt es noch nicht."
       }
     ]
   },
@@ -76,17 +76,17 @@
       },
       {
         "titel": "Ich antworte",
-        "text": "Du bekommst eine persönliche Antwort. [Platzhalter: Antwortzeit]"
+        "text": "Du bekommst eine persönliche Antwort."
       },
       {
         "titel": "Wie es weitergeht",
-        "text": "[Platzhalter: je nach Anliegen eine Lösung, ein Gespräch oder eine Notiz für die Entwicklung]"
+        "text": "Je nach Anliegen bekommst du eine Lösung, wir sprechen miteinander oder ich nehme deinen Wunsch für die Entwicklung auf."
       }
     ]
   },
   "ort": {
     "titel": "Wo wir sind",
-    "text": "[Platzhalter: Sitz und Erreichbarkeit, Angaben aus dem Impressum]"
+    "text": "Daily Space gibt es online. Persönlich erreichst du mich über das Formular oder per Termin."
   },
   "termin": {
     "titel": "Lieber direkt einen Termin?",

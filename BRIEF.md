@@ -57,7 +57,7 @@ Variante B, vier Hauptseiten. Sprachen Deutsch (`/de`) und Englisch (`/en`). `/`
 | 404 | Bringt verirrte Besucher zurück auf den Weg. | `/404` | **[offen]** |
 
 ### Technischer Stand
-Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live auf Vercel: https://daily-space-website.vercel.app. Domain: dailyspace.forestercraft.com (Subdomain von forestercraft.com, Entscheidung 09.12.2026; in `astro.config.mjs` eingetragen, noch mit Vercel verbinden; daily.space war nicht verfügbar).
+Astro 7, Routen für alle Seiten angelegt (leer bis auf Home-Wireframe), Filter in `astro.config.mjs`, `noindex` in `src/layouts/Base.astro`. Live unter https://dailyspace.forestercraft.com (Subdomain von forestercraft.com, Entscheidung 09.12.2026, seit 10.12.2026 mit Vercel verbunden; in `astro.config.mjs` eingetragen; daily.space war nicht verfügbar). Die frühere Vercel-Adresse https://daily-space-website.vercel.app liefert 404 (geprüft 10.12.2026).
 
 **Englisch:** Ob und wie die englische Version entsteht (Übersetzung, SEO und Geo-Konformität, eigene Texte statt Übersetzung), ist **[offen]**. Dieser Brief enthält deshalb nur deutsche Texte. Die Routen `/en` bleiben bestehen.
 
@@ -442,10 +442,64 @@ Warteliste → Beta-Einladung geschickt → Free aktiv → Premium Testmonat →
 
 ### Danke-Seiten (beide `noindex`, nicht im Menü)
 - **Nach der Warteliste** (`/de/danke/`): Überschrift „Du stehst auf der Liste.“ · Was jetzt passiert: „Wir schreiben dir, sobald die Free-Version bereit ist. Bis dahin schicken wir dir nichts.“ · CTA „Zum Angebot“.
-- **Nach dem Kontaktformular** (`/de/danke-kontakt/`): Überschrift „Danke für deine Nachricht.“ · Was jetzt passiert: „Wir antworten dir innerhalb von 2 Werktagen. **[Antwortzeit vorläufig]** Für Organisationen geht es schneller mit einem Gespräch.“ · CTA „Gespräch vereinbaren“ mit Terminbuchung.
+- **Nach dem Kontaktformular** (`/de/danke-kontakt/`): Überschrift „Danke für deine Nachricht.“ · Was jetzt passiert: „Wir melden uns bei dir. (Keine Zeitangabe, Entscheidung Marco 10.12.2026: kann nicht garantiert werden.) Für Organisationen geht es schneller mit einem Gespräch.“ · CTA „Gespräch vereinbaren“ mit Terminbuchung.
 
 ### Termin
 **„Beratungsgespräch für Organisationen“**, 30 Minuten, online (Video-Link). Erscheint als Button „Gespräch vereinbaren“ auf der Danke-Seite nach dem Kontaktformular und als zweite Option auf der Kontaktseite („Lieber direkt einen Termin?“). Buchungsformular: Vorname, Nachname, E-Mail. Testlauf am 09.12.2026 bestanden (Formular, Danke-Seite, Termin, Kontakt im CRM).
 
 ### Offen
-- Antwortzeit („2 Werktage“, vorläufig) und Kontaktkanal (Kontaktseite) · Datenschutz-Wortlaut rechtlich prüfen (Datenschutzerklärung muss HubSpot nennen, final am Freitag) · Pipeline-Status „Gewonnen“ in HubSpot korrigieren · Wann der Navigations-Button von „Warteliste“ auf „Download“ wechselt · Mail-Tool und Bestätigungsmail (Double-Opt-In).
+- Kontaktkanal (Kontaktseite); keine Antwortzeit-Zusage (entschieden 10.12.2026) · Datenschutz-Wortlaut rechtlich prüfen (Datenschutzerklärung muss HubSpot nennen, final am Freitag) · Pipeline-Status „Gewonnen“ in HubSpot korrigieren · Wann der Navigations-Button von „Warteliste“ auf „Download“ wechselt · Mail-Tool und Bestätigungsmail (Double-Opt-In).
+
+---
+
+## Sales-Page **[Stand 10.12.2026, Breakout 2, Schritt 1 Phase 1]**
+
+Seite: `/de/start/` (`noindex`, kein Menü). Skizze der zehn Sections: `sales-page-skizze.md`.
+
+### 1. Angebot
+- **Angebot:** Free-Version von Daily Space, bis zum Release der Eintrag auf die Warteliste. Premium kommt auf der Seite nicht als Kauf vor.
+- **Für wen genau:** Solo-Selbständige mit mehreren Kunden (Space Arbeit, Persona Sarah) **[entschieden Marco, 10.12.2026]**; die Persona selbst bleibt eine Annahme. Sie suchen am ehesten nach „Notion Alternative“. Privat und Studium bleiben auf Home und Angebot. **[entschieden 10.12.2026: genau eine Zielgruppe, Arbeit/Selbständige]**
+- **Preis (fest, Entscheidung Marco 10.12.2026):** Free **0 €** · Premium für Studierende **5 €/Monat** (49 €/Jahr) · Premium für Selbständige und Privatleute **9 €/Monat** (99 €/Jahr). Alle Preise inklusive Mehrwertsteuer. Premium gibt es erst ab App-Start zu kaufen, bis dahin ist der Weg die Warteliste.
+
+### 2. Quelle
+Woher Besucher später kommen, in dieser Reihenfolge:
+1. **Suche:** „Notion Alternative kostenlos“ (Hauptkeyword der Seite). ClickUp bietet auf denselben Begriff, hier brauchen wir eine klare Antwort.
+2. **Posts in der Community:** Reddit (r/Notion, Freelancer-Threads), LinkedIn, Freelancer-Gruppen (Zubringer aus Abschnitt 4.7).
+3. **Später / offen:** Newsletter (Kanal offen), Anzeigen (kein Budget festgelegt), QR (kein Anlass).
+
+### 3. Message Match
+Die Headline des Posts ist die Headline des Hero: **„Notion Alternative kostenlos: Baue dir deine Spaces, getrennt und doch verbunden.“** (Entscheidung Marco, 10.12.2026). Der frühere Vorschlag „fertig statt Baukasten“ ist **verworfen**, weil Daily Space selbst ein Baukasten ist. Die Headline trägt das Hauptkeyword „Notion Alternative kostenlos“.
+- Keine Zeitangabe („in 10 Minuten“), weil sie nicht belegt ist.
+- Folge: Die FAQ-Antwort „Fertig statt Baukasten“ (Home, Angebot, `start.json`, `sales-page-skizze.md`) muss auf derselben Linie neu gefasst werden.
+
+### 4. Einwände (drei Gründe für ein Nein, mit Antwort)
+| Einwand | Antwort |
+|---|---|
+| **Ist mir das Geld wert?** (Premium) | Die Free-Version kostet 0 €. Premium kostet 9 € im Monat (Studierende 5 €), jährlich 99 € bzw. 49 €. Du kannst Premium einen Monat kostenlos testen, ohne Zahlungsdaten **[Dauer angenommen, erst ab App-Start]**. Deine Daten kannst du jederzeit exportieren, du sitzt nicht fest. |
+| **Warum nicht einfach Notion?** | Auch Notion ist ein Baukasten. Daily Space baut auf getrennten Spaces für Arbeit, Privat und Studium auf, die ein gemeinsames „Heute“ verbindet. Notion hat diese Trennung nicht fest eingebaut. **[Entwurf, mit Marco prüfen]** Notion Plus ist für Studierende kostenlos, das darf die Antwort nicht verschweigen. |
+| **Was passiert mit meinen Daten?** | Du kannst sie jederzeit als JSON, Markdown oder CSV exportieren. Wo sie gespeichert werden: **[offen, Datenspeicherort nicht entschieden]**. Bis dahin kein Datenschutz-Versprechen. |
+
+Weitere Kandidaten für die FAQ: „Noch ein Tool, das ich pflegen muss?“ (Antwort: Vorlagen, Outlook bleibt) und „Wann kommt die App?“ (ehrlich: noch nicht fertig, deshalb Warteliste).
+
+### 5. CTA
+- **Button-Text:** „Auf die Warteliste“ (genau einer, nach jedem zweiten Abschnitt wiederholt)
+- **Umsetzung (10.12.2026):** Das Formular ist unten auf `/de/start/` eingebettet (gleiche HubSpot-Forms-API wie `/de/download/`, danach `/de/danke/`). Der Button steht dreimal (Hero, nach „So läuft es ab“, am Ende) und springt per Anker zum Formular. Deal „Sales-Page · Daily Space“ liegt in der Pipeline in der Phase Warteliste. Stand siehe `STATUS.md`.
+
+---
+
+## Snippets **[Stand 10.12.2026, Breakout 3, Schritt 2 Phase 1; Auswahl Marco]**
+
+Vorgabe: Title ca. 60 Zeichen (Keyword vorn, Marke mit `|` am Ende), Description ca. 155 Zeichen (Keyword, eine Handlung). Gewählt aus je fünf Title- und drei Description-Varianten. `/start` ist `noindex` und hat hier keinen Snippet.
+
+| Seite | Title | Z. | Description | Z. |
+|---|---|---|---|---|
+| Home | Organisations-App: Alltag, Arbeit und Studium \| Daily Space | 59 | Arbeit, Privates und Studium in einer App, aber nicht vermischt: eigene Spaces, ein gemeinsames „Heute“. Die Free-Version kostet 0 €. Zur Warteliste. | 149 |
+| Angebot | Aufgaben, Notizen und Projekte in einer App \| Daily Space | 57 | Projektakte, Mail zu Aufgabe, Spaces und „Heute“: Das kann Daily Space. Free 0 €, Premium 9 € im Monat, Studierende 5 €. Funktionen und Preise ansehen. | 151 |
+| Über uns | Über uns: Warum es Daily Space gibt \| Daily Space | 49 | Daily Space gibt Menschen einen ruhigen Ort für Arbeit und Alltag. Hier erfährst du, wer dahintersteht und warum es die App gibt. Mehr über uns. | 144 |
+| Kontakt | Daily Space Kontakt: Fragen und Feedback \| Daily Space | 54 | Du hast eine Frage zu Daily Space oder Feedback? Schreib uns über das Formular. Organisationen können einen Termin buchen. | 122 |
+
+- **Home:** Title auf 59 Zeichen gekürzt (vorher 62: „für“ durch Doppelpunkt ersetzt). Im Sistrix-Generator (Desktop und Mobile) prüfen. **[offen, Check Marco]**
+- **Kontakt:** Keine Antwortzeit im Snippet und auf der Danke-Seite (Entscheidung Marco 10.12.2026), weil sie nicht garantiert werden kann.
+- **Über uns:** Seite ist noch Platzhalter. Die Description nennt nur Mission aus dem Brief, keine Namen oder Geschichte.
+- **Angebot:** Premium ist erst ab App-Start kaufbar, die Preise stehen schon im Snippet.
+- **Ziel:** das Warteliste-Formular auf `/de/download/` (HubSpot, danach `/de/danke/`). **[vorläufig]**, nach dem App-Start „Free holen“.

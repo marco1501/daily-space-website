@@ -16,6 +16,9 @@ const { title, text, gradient = false } = Astro.props;
 <style>
   .ds-pagehead { padding-top: clamp(7rem, 5rem + 6vw, 10rem); }
   .ds-pagehead__lead { font-size: var(--text-lg); max-width: 60ch; }
+  /* Lange Wörter in Versalien (z. B. „DAHINTERSTECKT“) sprengen sonst die Spalte und die Seite scrollt seitlich */
+  .ds-pagehead h1 { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 480px) { .ds-pagehead h1 { font-size: 2rem; } }
   .ds-pagehead--gradient { background: var(--gradient-brand); color: #fff; padding-bottom: clamp(4.5rem, 3rem + 6vw, 7rem); }
   .ds-pagehead--gradient h1, .ds-pagehead--gradient .ds-pagehead__lead { color: #fff; }
 </style>

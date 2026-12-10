@@ -2,32 +2,50 @@
   "seiteTitel": "Über uns: Warum es Daily Space gibt | Daily Space",
   "beschreibung": "Daily Space gibt Menschen einen ruhigen Ort für Arbeit und Alltag. Hier erfährst du, wer dahintersteht und warum es die App gibt. Mehr über uns.",
   "kopf": {
-    "titel": "Daily Space: Wer dahintersteckt",
-    "text": "Ich bin Entwickler und betreue Daily Space. Du kannst mich direkt fragen. [Platzhalter: Name und ein Satz zu dir]"
+    "titel": "Daily Space: Ruhe für Alltag und Arbeit",
+    "text": "Ich bin Entwickler und betreue Daily Space. Du kannst mich direkt fragen."
   },
   "warum": {
     "titel": "Warum es Daily Space gibt",
-    "text": "Daily Space ist für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen: einen, an dem alles zusammenkommt, ohne zu verschwimmen. [Platzhalter: deine Geschichte, was dich dazu gebracht hat, Daily Space zu bauen]",
+    "text": "Daily Space ist für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen: einen, an dem alles zusammenkommt, ohne zu verschwimmen.",
     "bildAlt": "Marco, Entwickler von Daily Space, lehnt mit verschränkten Armen an einer Betonwand"
   },
   "haltung": {
     "titel": "Wofür ich stehe",
     "karten": [
-      { "titel": "Ruhig", "text": "Daily Space soll Ruhe in den Alltag bringen, nicht noch eine Baustelle sein. Ich arbeite ohne Countdowns und ohne Drängeln." },
-      { "titel": "Ehrlich", "text": "Ich sage dir, was feststeht und was nicht. Preise und Umfang sind ein erster Stand, und ich ändere sie nicht heimlich." },
-      { "titel": "Ordentlich", "text": "Jeder Bereich hat seinen Platz, und deine Daten gehören dir: Du kannst sie als JSON, Markdown oder CSV exportieren." }
+      {
+        "titel": "Ruhig",
+        "text": "Daily Space soll Ruhe in den Alltag bringen, nicht noch eine Baustelle sein. Ich arbeite ohne Countdowns und ohne Drängeln."
+      },
+      {
+        "titel": "Ehrlich",
+        "text": "Ich sage dir, was feststeht und was nicht. Preise und Umfang sind ein erster Stand, und ich ändere sie nicht heimlich."
+      },
+      {
+        "titel": "Ordentlich",
+        "text": "Jeder Bereich hat seinen Platz, und deine Daten gehören dir: Du kannst sie als JSON, Markdown oder CSV exportieren."
+      }
     ]
   },
   "erfahrungen": {
     "titel": "Erfahrungen mit Daily Space",
-    "text": "„Vor der Prüfungsphase sehe ich auf einen Blick, welche Abgabe zuerst dran ist, und mein Nebenjob steht trotzdem im selben Kalender.“ Lea M., Studentin im 5. Semester. „Ich habe für jeden Verein einen eigenen Space. Das Heute zeigt mir trotzdem, was diese Woche ansteht.“ Tobias R., Trainer im Sportverein. [DEMO: erfundene Stimmen nur für die Vorführung am 09.12.2026]"
+    "text": "„Vor der Prüfungsphase sehe ich auf einen Blick, welche Abgabe zuerst dran ist, und mein Nebenjob steht trotzdem im selben Kalender.“ Lea M., Studentin im 5. Semester. „Ich habe für jeden Verein einen eigenen Space. Das Heute zeigt mir trotzdem, was diese Woche ansteht.“ Tobias R., Trainer im Sportverein. Beispiele zur Vorführung, keine echten Rezensionen."
   },
   "faq": {
     "titel": "Fragen an mich",
     "fragen": [
-      { "frage": "Wer steckt hinter Daily Space?", "antwort": "Ein Entwickler, der das Projekt betreut. Du kannst mich direkt fragen. [Platzhalter: Name und Hintergrund]" },
-      { "frage": "Warum gibt es Daily Space?", "antwort": "Für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen. [Platzhalter: Geschichte]" },
-      { "frage": "Gibt es Erfahrungen mit Daily Space?", "antwort": "Ja, erste Rückmeldungen aus den Tests stehen weiter oben auf dieser Seite. [DEMO: erfundene Stimmen]" }
+      {
+        "frage": "Wer steckt hinter Daily Space?",
+        "antwort": "Ein Entwickler, der das Projekt betreut. Du kannst mich direkt fragen."
+      },
+      {
+        "frage": "Warum gibt es Daily Space?",
+        "antwort": "Für Menschen, die Arbeit und Alltag in einem Kopf tragen und einen ruhigen Ort dafür suchen."
+      },
+      {
+        "frage": "Gibt es Erfahrungen mit Daily Space?",
+        "antwort": "Noch nicht, die App ist noch nicht erschienen. Die Stimmen weiter oben sind Beispiele zur Vorführung, keine echten Rezensionen."
+      }
     ]
   },
   "abschluss": {

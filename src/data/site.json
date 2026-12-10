@@ -1,0 +1,10 @@
+{
+  "name": "Daily Space",
+  "url": "https://dailyspace.forestercraft.com",
+  "logo": "/apple-touch-icon.png",
+  "sprache": "de",
+  "kategorie": "ProductivityApplication",
+  "betriebssysteme": "Web, Windows, macOS",
+  "angebot": { "name": "Free", "preis": "0", "waehrung": "EUR" },
+  "sameAs": []
+}
