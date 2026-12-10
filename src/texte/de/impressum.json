@@ -1,0 +1,29 @@
+{
+  "seiteTitel": "Impressum",
+  "kopf": {
+    "titel": "Impressum",
+    "text": "Angaben zum Anbieter dieser Website."
+  },
+  "abschnitte": [
+    {
+      "titel": "Angaben nach § 5 DDG",
+      "absaetze": [
+        "Marco Förster",
+        "Anschrift: folgt"
+      ]
+    },
+    {
+      "titel": "Kontakt",
+      "absaetze": [
+        "E-Mail: info@marcofoerster.com",
+        "Du erreichst uns außerdem über das Formular auf der Kontaktseite."
+      ]
+    },
+    {
+      "titel": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+      "absaetze": [
+        "Marco Förster"
+      ]
+    }
+  ]
+}

@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Versteckte Seiten: nicht in sitemap.xml, zusätzlich noindex im Layout.
-// Die Root-Weiterleitung "/" fliegt ebenfalls raus. /en/* sind noch leere Platzhalter (noindex, nicht in der Sitemap, bis es englische Inhalte gibt).
-const HIDDEN = /^\/$|^\/en\/|\/(download|danke|danke-kontakt|thanks|start|404|tokentest|bausteine|hero-test|hero-test-2)\/?$/;
+// Die Root-Weiterleitung "/" fliegt ebenfalls raus. Impressum und Datenschutz sind vorläufige Fassungen (noindex, bis die endgültigen Angaben stehen; dann aus HIDDEN und noindex nehmen). /en/* sind noch leere Platzhalter (noindex, nicht in der Sitemap, bis es englische Inhalte gibt).
+const HIDDEN = /^\/$|^\/en\/|\/(download|danke|danke-kontakt|thanks|start|impressum|datenschutz|404|tokentest|bausteine|hero-test|hero-test-2)\/?$/;
 
 export default defineConfig({
   // Subdomain von forestercraft.com (Entscheidung 09.12.2026, daily.space war nicht verfügbar). Muss noch im Vercel-Projekt verbunden werden.
