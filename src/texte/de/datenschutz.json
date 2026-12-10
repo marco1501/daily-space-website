@@ -1,0 +1,51 @@
+{
+  "seiteTitel": "Datenschutz",
+  "kopf": {
+    "titel": "Datenschutz",
+    "text": "Hier steht, welche Daten wir verarbeiten und warum. Stand: Dezember 2026."
+  },
+  "abschnitte": [
+    {
+      "titel": "Verantwortlich",
+      "absaetze": [
+        "Verantwortlich für diese Website ist Marco Förster, E-Mail: info@marcofoerster.com. Die Anschrift folgt, siehe Impressum."
+      ]
+    },
+    {
+      "titel": "Hosting und Server-Logdateien",
+      "absaetze": [
+        "Diese Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf der Seite verarbeitet der Hoster technisch notwendige Daten, zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browser. Das dient dem sicheren Betrieb der Seite (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Schriften",
+      "absaetze": [
+        "Die Schriften (Comfortaa und Inter) liegen auf unserem eigenen Server. Beim Aufruf wird keine Verbindung zu Google Fonts aufgebaut."
+      ]
+    },
+    {
+      "titel": "Kontaktformular und Warteliste",
+      "absaetze": [
+        "Wenn du das Kontaktformular oder die Warteliste nutzt, speichern wir die Angaben aus dem Formular (zum Beispiel Name, E-Mail-Adresse, Gerät, Nachricht) und die Seite, von der du abgesendet hast. Wir nutzen sie nur, um dir zu antworten oder dir Bescheid zu geben, wenn die App startet (Art. 6 Abs. 1 lit. b und lit. a DSGVO). Die Formulardaten werden in unserem CRM bei HubSpot (HubSpot Ireland Limited, Rechenzentrum in der EU) gespeichert. Wir löschen die Daten, wenn der Zweck entfällt oder du es verlangst."
+      ]
+    },
+    {
+      "titel": "Terminbuchung",
+      "absaetze": [
+        "Für Beratungsgespräche verlinken wir auf die Terminbuchung von HubSpot. Mit dem Klick verlässt du diese Website, ab da gilt die Datenschutzerklärung von HubSpot."
+      ]
+    },
+    {
+      "titel": "Tracking und Cookies",
+      "absaetze": [
+        "Auf dieser Website setzen wir derzeit keine Analyse- oder Werbe-Dienste ein."
+      ]
+    },
+    {
+      "titel": "Deine Rechte",
+      "absaetze": [
+        "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Du kannst deine Einwilligung jederzeit widerrufen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Schreib uns dazu über das Formular auf der Kontaktseite."
+      ]
+    }
+  ]
+}
