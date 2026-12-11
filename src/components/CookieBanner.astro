@@ -1,0 +1,111 @@
+---
+// Einwilligungs-Banner (Vorbereitung): aktuell setzt die Website nur notwendigen Speicher (Design-Wahl),
+// deshalb gibt es eine Kategorie "Statistik" ohne Dienst dahinter. Wahl in localStorage "ds-consent".
+// Dienste, die eine Einwilligung brauchen, erst laden, wenn window.dsConsent.statistics === true
+// oder das Event "ds-consent" mit detail.statistics === true kommt.
+interface Props { lang: 'de' | 'en'; }
+const { lang } = Astro.props;
+const t = lang === 'en'
+  ? {
+      title: 'Your privacy', text: 'We only store what the site needs to work. Optional categories stay off until you allow them.',
+      more: 'Privacy policy', href: '/en/privacy/', accept: 'Accept all', reject: 'Reject all', settings: 'Settings', save: 'Save selection',
+      necessary: 'Necessary', necessaryText: 'Remembers your light or dark choice. Always on.',
+      statistics: 'Statistics', statisticsText: 'Google Analytics 4 measures how the site is used. Loads only if you allow it.',
+      marketing: 'Marketing', marketingText: 'Currently not used. We run no ads.',
+    }
+  : {
+      title: 'Deine Privatsphäre', text: 'Wir speichern nur, was die Seite zum Funktionieren braucht. Optionale Kategorien bleiben aus, bis du sie erlaubst.',
+      more: 'Datenschutzerklärung', href: '/datenschutz/', accept: 'Alle akzeptieren', reject: 'Alle ablehnen', settings: 'Einstellungen', save: 'Auswahl speichern',
+      necessary: 'Notwendig', necessaryText: 'Merkt sich deine Wahl zwischen hellem und dunklem Design. Immer aktiv.',
+      statistics: 'Statistik', statisticsText: 'Google Analytics 4 misst, wie die Seite genutzt wird. Lädt nur, wenn du zustimmst.',
+      marketing: 'Marketing', marketingText: 'Aktuell nicht im Einsatz. Wir schalten keine Werbung.',
+    };
+---
+<div class="cc" id="ds-cc" role="dialog" aria-modal="false" aria-labelledby="ds-cc-title" hidden>
+  <h2 class="cc__title" id="ds-cc-title">{t.title}</h2>
+  <p class="cc__text">{t.text} <a href={t.href}>{t.more}</a></p>
+  <div class="cc__details" id="ds-cc-details" hidden>
+    <label class="cc__row"><input type="checkbox" checked disabled /><span><strong>{t.necessary}</strong><small>{t.necessaryText}</small></span></label>
+    <label class="cc__row"><input type="checkbox" id="ds-cc-stats" /><span><strong>{t.statistics}</strong><small>{t.statisticsText}</small></span></label>
+    <label class="cc__row"><input type="checkbox" id="ds-cc-marketing" /><span><strong>{t.marketing}</strong><small>{t.marketingText}</small></span></label>
+  </div>
+  <div class="cc__actions">
+    <button type="button" class="btn btn--second btn--small" id="ds-cc-reject">{t.reject}</button>
+    <button type="button" class="btn btn--second btn--small" id="ds-cc-accept">{t.accept}</button>
+    <button type="button" class="cc__link" id="ds-cc-settings" aria-expanded="false" aria-controls="ds-cc-details" data-more={t.settings} data-save={t.save}>{t.settings}</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'ds-consent', box = document.getElementById('ds-cc');
+    if (!box) return;
+    var details = document.getElementById('ds-cc-details'), stats = document.getElementById('ds-cc-stats'), marketing = document.getElementById('ds-cc-marketing');
+    var settingsBtn = document.getElementById('ds-cc-settings'), lastFocus = null;
+    function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v.statistics === 'boolean' ? v : null; } catch (e) { return null; } }
+    var GA_ID = 'G-7K22D4KGWW', gaLoaded = false;
+    var LEAD_PATHS = ['/danke/', '/danke-kontakt/', '/en/thanks/'];
+    function loadGA() {
+      if (gaLoaded) return; gaLoaded = true;
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+      gtag('js', new Date()); gtag('config', GA_ID);
+      if (LEAD_PATHS.indexOf(location.pathname.replace(/\/?$/, '/')) !== -1) gtag('event', 'generate_lead');
+    }
+    function publish(v) {
+      window.dsConsent = v;
+      gtag('consent', 'update', { analytics_storage: v.statistics ? 'granted' : 'denied', ad_storage: v.marketing ? 'granted' : 'denied', ad_user_data: v.marketing ? 'granted' : 'denied', ad_personalization: v.marketing ? 'granted' : 'denied' });
+      if (v.statistics) loadGA();
+      document.dispatchEvent(new CustomEvent('ds-consent', { detail: v }));
+    }
+    function save(statistics, marketing) {
+      var v = { necessary: true, statistics: statistics, marketing: !!marketing, date: new Date().toISOString().slice(0, 10) };
+      try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+      publish(v); close();
+    }
+    function open(focus) {
+      var v = read(); stats.checked = !!(v && v.statistics); marketing.checked = !!(v && v.marketing);
+      lastFocus = document.activeElement; box.hidden = false;
+      if (focus) document.getElementById('ds-cc-accept').focus();
+    }
+    function close() { box.hidden = true; details.hidden = true; settingsBtn.setAttribute('aria-expanded', 'false'); settingsBtn.textContent = settingsBtn.dataset.more; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    document.getElementById('ds-cc-accept').addEventListener('click', function () { save(true, true); });
+    document.getElementById('ds-cc-reject').addEventListener('click', function () { save(false, false); });
+    settingsBtn.addEventListener('click', function () {
+      if (details.hidden) { details.hidden = false; settingsBtn.setAttribute('aria-expanded', 'true'); settingsBtn.textContent = settingsBtn.dataset.save; }
+      else save(stats.checked, marketing.checked);
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('[data-consent-open]');
+      if (el) { e.preventDefault(); open(true); }
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && read()) close(); });
+    var saved = read();
+    if (saved) publish(saved); else { window.dsConsent = { necessary: true, statistics: false }; open(false); }
+  })();
+</script>
+
+<style is:global>
+  .cc {
+    position: fixed; z-index: 1000; inset: auto var(--space-4) var(--space-4) var(--space-4);
+    max-width: 34rem; margin-inline: auto 0; padding: var(--space-5);
+    background: var(--color-surface); color: var(--color-ink);
+    border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+  }
+  .cc[hidden] { display: none; }
+  .cc__title { margin: 0 0 var(--space-2); font-size: var(--text-lg, 1.25rem); }
+  .cc__text { margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .cc__text a { color: var(--color-link); text-underline-offset: 0.2em; }
+  .cc__details { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .cc__details[hidden] { display: none; }
+  .cc__row { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); }
+  .cc__row input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--color-blue); flex: none; }
+  .cc__row small { display: block; color: var(--color-ink-muted); }
+  .cc__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .cc__actions .btn { flex: 1 1 8rem; border: 1px solid var(--color-line); }
+  .cc__link {
+    flex: 1 1 100%; min-height: var(--tap-min, 2.75rem); background: none; border: 0; cursor: pointer;
+    color: var(--color-link); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.2em;
+  }
+  @media (max-width: 40rem) { .cc { inset-inline: var(--space-3); inset-block-end: var(--space-3); max-width: none; } }
+</style>

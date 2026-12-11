@@ -81,9 +81,25 @@
       ]
     },
     {
-      "titel": "Tracking und Cookies",
+      "titel": "Einwilligungs-Banner (Cookies und Speicher)",
       "absaetze": [
-        "Auf dieser Website setzen wir keine Analyse-, Werbe- oder Tracking-Dienste ein und binden keine Inhalte von Drittanbietern wie Karten oder Videos ein. Auch Cookies von Drittanbietern setzen wir nicht."
+        "Beim ersten Besuch zeigen wir dir ein Banner, in dem du optionale Kategorien annehmen oder ablehnen kannst. „Notwendig“ ist immer aktiv, „Statistik“ und „Marketing“ sind standardmäßig aus. Wir nutzen derzeit nur „Statistik“. Werbung schalten wir nicht, deshalb ist „Marketing“ ohne Funktion.",
+        "Deine Auswahl speichern wir im Speicher deines Browsers (Local Storage, Eintrag „ds-consent“, mit Datum). Sie wird nicht an uns übertragen und ist für den Betrieb des Banners erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Über „Cookie-Einstellungen“ im Footer kannst du sie jederzeit ändern oder widerrufen. Formulare und Terminbuchung funktionieren auch, wenn du alles ablehnst."
+      ]
+    },
+    {
+      "titel": "Google Analytics 4 und Google Consent Mode",
+      "absaetze": [
+        "Wenn du in der Kategorie „Statistik“ zustimmst, nutzen wir Google Analytics 4, einen Webanalysedienst von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Er misst, wie die Website genutzt wird, zum Beispiel welche Seiten aufgerufen werden, über welchen Weg Besucher kommen und ob eine Anfrage abgeschickt wurde (Ereignis „generate_lead“). Dafür setzt Google Cookies oder nutzt vergleichbare Technologien und verarbeitet unter anderem Angaben zu Gerät, Browser und Seitenaufrufen sowie eine gekürzte IP-Adresse.",
+        "Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Du kannst sie jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ im Footer widerrufen. Ohne deine Zustimmung wird Google Analytics nicht geladen, und es geht keine Anfrage an Google.",
+        "Wir setzen Google Consent Mode v2 im Basis-Modus ein: Alle Einwilligungsstufen („analytics_storage“, „ad_storage“, „ad_user_data“, „ad_personalization“) stehen zunächst auf „verweigert“. Erst deine Zustimmung zu „Statistik“ setzt „analytics_storage“ auf „gewährt“. Die Werbe-Stufen bleiben verweigert.",
+        "Google Ireland Limited ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden. Weitere Informationen: https://policies.google.com/privacy?hl=de."
+      ]
+    },
+    {
+      "titel": "Weitere Cookies und Drittanbieter",
+      "absaetze": [
+        "Außer den oben beschriebenen Diensten binden wir derzeit keine Inhalte von Drittanbietern wie Karten oder Videos ein und setzen keine Werbe- oder Tracking-Dienste ein."
       ]
     },
     {

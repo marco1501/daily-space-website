@@ -6,6 +6,7 @@ import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
+import CookieBanner from '../components/CookieBanner.astro';
 interface Props {
   title: string;
   lang: 'de' | 'en';
@@ -41,6 +42,12 @@ const canonical = Astro.site && Astro.url.pathname !== '/404/' ? new URL(Astro.u
         document.documentElement.dataset.theme = t;
       })();
     </script>
+    <!-- Google Consent Mode v2, Basis-Modus: alles verweigert, gtag.js lädt erst nach Zustimmung zur Statistik (siehe CookieBanner.astro) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    </script>
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical} />}
@@ -59,6 +66,7 @@ const canonical = Astro.site && Astro.url.pathname !== '/404/' ? new URL(Astro.u
   </head>
   <body>
     <slot />
+    <CookieBanner lang={lang} />
     <!-- Scroll-Reveal: nur wenn Bewegung erlaubt ist; Elemente erscheinen einmal beim Eintreten (20 px hoch, gestaffelt 40 ms) -->
     <script is:inline>
       (function () {

@@ -22,6 +22,7 @@ const { homeHref, claim, links, copyright = '© Daily Space' } = Astro.props;
     <nav aria-label="Footer">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="#" data-consent-open>{homeHref.startsWith('/en') ? 'Cookie settings' : 'Cookie-Einstellungen'}</a></li>
       </ul>
     </nav>
     <p class="site-footer__copy">{copyright}</p>
