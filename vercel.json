@@ -6,8 +6,8 @@
       "permanent": true
     },
     {
-      "source": "/de/:path*",
-      "destination": "/:path*",
+      "source": "/de/(.*)",
+      "destination": "/$1",
       "permanent": true
     }
   ],
