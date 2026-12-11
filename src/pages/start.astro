@@ -1,29 +1,29 @@
 ---
-// Sales-Page /de/start/ · versteckt (noindex, nicht in der Sitemap, nirgends verlinkt), kein Menü.
+// Sales-Page /start/ · versteckt (noindex, nicht in der Sitemap, nirgends verlinkt), kein Menü.
 // Zehn Sections nach Leitfaden W3 T4: 1 Hero, 1b Auf einen Blick, 2 Problem, 3 Angebot, 4 Nutzen, 5 Ablauf (CTA), 6 Beweise, 7 Preise, 8 FAQ, 9 Wer, 10 Abschluss mit Formular.
-// Texte: src/texte/de/start.json. Alle drei Buttons springen zum Warteliste-Formular unten (HubSpot-Forms-API wie /de/download/).
-import Base from '../../layouts/Base.astro';
-import Footer from '../../components/Footer.astro';
-import Logo from '../../components/Logo.astro';
-import Hero from '../../components/Hero.astro';
-import AppMockup from '../../components/AppMockup.astro';
-import PhoneMockup from '../../components/PhoneMockup.astro';
-import Card from '../../components/Card.astro';
-import Button from '../../components/Button.astro';
-import Accordion from '../../components/Accordion.astro';
-import PriceCards from '../../components/PriceCards.astro';
-import Slideshow from '../../components/Slideshow.astro';
-import PhotoTestimonial from '../../components/PhotoTestimonial.astro';
-import SectionTextImage from '../../components/SectionTextImage.astro';
-import FormField from '../../components/FormField.astro';
+// Texte: src/texte/de/start.json. Alle drei Buttons springen zum Warteliste-Formular unten (HubSpot-Forms-API wie /download/).
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
+import Hero from '../components/Hero.astro';
+import AppMockup from '../components/AppMockup.astro';
+import PhoneMockup from '../components/PhoneMockup.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Accordion from '../components/Accordion.astro';
+import PriceCards from '../components/PriceCards.astro';
+import Slideshow from '../components/Slideshow.astro';
+import PhotoTestimonial from '../components/PhotoTestimonial.astro';
+import SectionTextImage from '../components/SectionTextImage.astro';
+import FormField from '../components/FormField.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
-import home from '../../texte/de/home.json';
-import t from '../../texte/de/start.json';
+import home from '../texte/de/home.json';
+import t from '../texte/de/start.json';
 
 const portalId = '149960283';
 const formId = 'cfe1e387-fab2-498c-a2f8-5af9a164dc52';
@@ -189,14 +189,14 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
           <p>{t.abschluss.text}</p>
         </div>
         <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
-          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke/">
+          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/danke/">
             <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
             <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
             <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
             <FormField label={t.formular.geraet.label} name="kontakte" type="select" options={t.formular.geraet.optionen} placeholder={t.formular.geraet.platzhalter} hint={t.formular.geraet.hinweis} />
             <div class="wl-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
             <Button type="submit">{t.formular.button}</Button>
-            <p class="wl-note">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zu. <a href="/de/datenschutz/">Datenschutz</a>.</p>
+            <p class="wl-note">Mit dem Absenden stimmst du der Verarbeitung deiner Daten zu. <a href="/datenschutz/">Datenschutz</a>.</p>
             <p class="wl-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -205,7 +205,7 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
   </main>
 
   <!-- Footer nur mit Impressum und Datenschutz -->
-  <Footer homeHref="/de/start/" claim={home.footer.claim} links={footerLinks} />
+  <Footer homeHref="/start/" claim={home.footer.claim} links={footerLinks} />
 
   <!-- Kampagnen-Varianten: ?v=selbststaendig tauscht Headline und Einleitung aus (feste Liste aus start.json, kein freier Text aus der Adresse). -->
   <script type="application/json" id="hero-varianten" set:html={JSON.stringify(t.hero.varianten)} />

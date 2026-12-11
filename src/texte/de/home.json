@@ -4,24 +4,24 @@
   "skipLabel": "Zum Inhalt springen",
   "cta": {
     "label": "Mich eintragen",
-    "href": "/de/download/"
+    "href": "/download/"
   },
   "navigation": [
     {
       "label": "Home",
-      "href": "/de/"
+      "href": "/"
     },
     {
       "label": "Angebot",
-      "href": "/de/angebot/"
+      "href": "/angebot/"
     },
     {
       "label": "Über mich",
-      "href": "/de/ueber-uns/"
+      "href": "/ueber-uns/"
     },
     {
       "label": "Kontakt",
-      "href": "/de/kontakt/"
+      "href": "/kontakt/"
     }
   ],
   "hero": {
@@ -212,23 +212,23 @@
     "links": [
       {
         "label": "Impressum",
-        "href": "/de/impressum/"
+        "href": "/impressum/"
       },
       {
         "label": "Datenschutz",
-        "href": "/de/datenschutz/"
+        "href": "/datenschutz/"
       },
       {
         "label": "Angebot",
-        "href": "/de/angebot/"
+        "href": "/angebot/"
       },
       {
         "label": "Über mich",
-        "href": "/de/ueber-uns/"
+        "href": "/ueber-uns/"
       },
       {
         "label": "Kontakt",
-        "href": "/de/kontakt/"
+        "href": "/kontakt/"
       }
     ]
   }

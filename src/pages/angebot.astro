@@ -1,25 +1,25 @@
 ---
-// Angebot /de/angebot/ · Texte in src/texte/de/angebot.json, Navigation und Footer aus home.json
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import PageHead from '../../components/PageHead.astro';
-import SectionCards from '../../components/SectionCards.astro';
-import SectionTextImage from '../../components/SectionTextImage.astro';
-import SectionCta from '../../components/SectionCta.astro';
-import ViewShowcase from '../../components/ViewShowcase.astro';
-import Card from '../../components/Card.astro';
-import SectionStack from '../../components/SectionStack.astro';
-import PriceCards from '../../components/PriceCards.astro';
-import Accordion from '../../components/Accordion.astro';
+// Angebot /angebot/ · Texte in src/texte/de/angebot.json, Navigation und Footer aus home.json
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionCards from '../components/SectionCards.astro';
+import SectionTextImage from '../components/SectionTextImage.astro';
+import SectionCta from '../components/SectionCta.astro';
+import ViewShowcase from '../components/ViewShowcase.astro';
+import Card from '../components/Card.astro';
+import SectionStack from '../components/SectionStack.astro';
+import PriceCards from '../components/PriceCards.astro';
+import Accordion from '../components/Accordion.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
-import home from '../../texte/de/home.json';
-import t from '../../texte/de/angebot.json';
+import home from '../texte/de/home.json';
+import t from '../texte/de/angebot.json';
 
 const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 type Sp = 'privat' | 'arbeit' | 'studium';
@@ -31,7 +31,7 @@ const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'j
 ---
 <Base title={t.seiteTitel} description={t.beschreibung} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
-  <Header links={home.navigation} homeHref="/de/" current="/de/angebot/" />
+  <Header links={home.navigation} homeHref="/" current="/angebot/" />
 
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
@@ -101,7 +101,7 @@ const punkte = (col: 1 | 2) => t.preise.tabelle.zeilen.map((z) => (z[col] === 'j
     <SectionCta title={t.abschluss.titel} text={t.abschluss.text} ctaLabel={home.cta.label} ctaHref={home.cta.href} />
   </main>
 
-  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <Footer homeHref="/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
 
 <style is:global>

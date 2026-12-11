@@ -1,9 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/",
-      "destination": "/de/",
-      "permanent": false
+      "source": "/de",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de/:path*",
+      "destination": "/:path*",
+      "permanent": true
     }
   ],
   "headers": [

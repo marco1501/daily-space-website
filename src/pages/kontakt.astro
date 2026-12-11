@@ -1,24 +1,24 @@
 ---
-// Kontakt /de/kontakt/ · Texte in src/texte/de/kontakt.json, Navigation und Footer aus home.json
-// Kontaktformular: HubSpot (Formular „Kontakt“) über eigenes Formular, nach dem Absenden Weiterleitung auf /de/danke-kontakt/.
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import PageHead from '../../components/PageHead.astro';
-import SectionCta from '../../components/SectionCta.astro';
-import SectionStack from '../../components/SectionStack.astro';
-import InfoTiles from '../../components/InfoTiles.astro';
-import Accordion from '../../components/Accordion.astro';
-import FormField from '../../components/FormField.astro';
-import Button from '../../components/Button.astro';
+// Kontakt /kontakt/ · Texte in src/texte/de/kontakt.json, Navigation und Footer aus home.json
+// Kontaktformular: HubSpot (Formular „Kontakt“) über eigenes Formular, nach dem Absenden Weiterleitung auf /danke-kontakt/.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionCta from '../components/SectionCta.astro';
+import SectionStack from '../components/SectionStack.astro';
+import InfoTiles from '../components/InfoTiles.astro';
+import Accordion from '../components/Accordion.astro';
+import FormField from '../components/FormField.astro';
+import Button from '../components/Button.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
-import home from '../../texte/de/home.json';
-import t from '../../texte/de/kontakt.json';
+import home from '../texte/de/home.json';
+import t from '../texte/de/kontakt.json';
 
 // HubSpot-Formular „Kontakt“ (Portal 149960283, EU), Absenden per fetch an die öffentliche Forms-API, keine HubSpot-Werbung
 const endpoint = 'https://api.hsforms.com/submissions/v3/integration/submit/149960283/cd35007e-29b0-4826-ac5a-701f681f639a';
@@ -29,7 +29,7 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
 ---
 <Base title={t.seiteTitel} description={t.beschreibung} lang="de">
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
-  <Header links={home.navigation} homeHref="/de/" current="/de/kontakt/" />
+  <Header links={home.navigation} homeHref="/" current="/kontakt/" />
 
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
@@ -46,7 +46,7 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
           <h2 id="formular-titel">{t.formular.titel}</h2>
         </div>
         <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
-          <form id="kontakt-formular" class="ct-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke-kontakt/">
+          <form id="kontakt-formular" class="ct-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/danke-kontakt/">
             <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
             <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
             <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
@@ -55,7 +55,7 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
             <!-- Spam-Schutz: Menschen sehen das Feld nicht und lassen es leer -->
             <div class="ct-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
             <Button type="submit">{t.formular.button}</Button>
-            <p class="ct-note">{t.formular.datenschutzText} <a href="/de/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
+            <p class="ct-note">{t.formular.datenschutzText} <a href="/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
             <p class="ct-status" role="status" aria-live="polite"></p>
           </form>
           <div class="ct-termin">
@@ -79,7 +79,7 @@ const danach = t.danach.schritte.map((s) => ({ title: s.titel, text: s.text }));
     <SectionCta title={t.abschluss.titel} text={t.abschluss.text} ctaLabel={t.abschluss.button} ctaHref="#formular" />
   </main>
 
-  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <Footer homeHref="/" claim={home.footer.claim} links={home.footer.links} />
   <script is:inline>
     (function () {
       var form = document.getElementById('kontakt-formular');

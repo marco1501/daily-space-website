@@ -7,7 +7,7 @@ Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständi
 
 ## Feste Entscheidungen
 - Sitemap Variante B: Home, Angebot, Über uns, Kontakt · Footer: Impressum, Datenschutz · versteckt: Download, Danke, Landingpage (`/start`), 404. Diagramm: `public/sitemap.html` (online unter /sitemap.html).
-- Sprachen: Deutsch und Englisch (`/de`, `/en`).
+- Sprachen: Deutsch und Englisch; Deutsch ohne Präfix (`/`, `/angebot/`), Englisch unter `/en/`.
 - Produkt: Desktop-App und Web-App, Download über die Website.
 - Design und Animation haben hohe Priorität, aber UX geht vor: klare Navigation, Download-CTA immer sichtbar, `prefers-reduced-motion` respektieren. Stärkste Animationen auf Home (Scroll-Story) und Angebot.
 - Tech: Astro geplant. Node.js ist installiert.

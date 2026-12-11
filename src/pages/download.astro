@@ -1,21 +1,21 @@
 ---
-// Download / Warteliste /de/download/ · versteckt (noindex, nicht in der Sitemap).
+// Download / Warteliste /download/ · versteckt (noindex, nicht in der Sitemap).
 // Eigenes Formular im Look der Seite, das per fetch an die öffentliche HubSpot-Forms-API sendet (Formular „Warteliste“, Portal 149960283, EU). Keine HubSpot-Werbung, kein Embed.
-// Nach dem Absenden Weiterleitung auf /de/danke/.
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import PageHead from '../../components/PageHead.astro';
-import FormField from '../../components/FormField.astro';
-import Button from '../../components/Button.astro';
+// Nach dem Absenden Weiterleitung auf /danke/.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
+import FormField from '../components/FormField.astro';
+import Button from '../components/Button.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
-import home from '../../texte/de/home.json';
-import t from '../../texte/de/download.json';
+import home from '../texte/de/home.json';
+import t from '../texte/de/download.json';
 
 const portalId = '149960283';
 const formId = 'cfe1e387-fab2-498c-a2f8-5af9a164dc52';
@@ -23,7 +23,7 @@ const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${po
 ---
 <Base title={t.seiteTitel} lang="de" noindex>
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
-  <Header links={home.navigation} homeHref="/de/" current="/de/download/" />
+  <Header links={home.navigation} homeHref="/" current="/download/" />
 
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} />
@@ -34,7 +34,7 @@ const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${po
           <h2 id="formular-titel">{t.formular.titel}</h2>
         </div>
         <div class="col" style="--span-d: 6; --span-t: 8; grid-column-end: -1">
-          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/de/danke/">
+          <form id="warteliste" class="wl-form" data-endpoint={endpoint} data-sending={t.formular.sendet} data-error={t.formular.fehler} data-redirect="/danke/">
             <FormField label={t.formular.vorname} name="firstname" required autocomplete="given-name" />
             <FormField label={t.formular.nachname} name="lastname" required autocomplete="family-name" />
             <FormField label={t.formular.mail.label} name="email" type="email" required autocomplete="email" hint={t.formular.mail.hinweis} />
@@ -42,7 +42,7 @@ const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${po
             <!-- Spam-Schutz: Menschen sehen das Feld nicht und lassen es leer -->
             <div class="wl-hp" aria-hidden="true"><label>Nicht ausfüllen <input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
             <Button type="submit">{t.formular.button}</Button>
-            <p class="wl-note">{t.formular.datenschutzText} <a href="/de/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
+            <p class="wl-note">{t.formular.datenschutzText} <a href="/datenschutz/">{t.formular.datenschutzLabel}</a>.</p>
             <p class="wl-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -50,7 +50,7 @@ const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${po
     </section>
   </main>
 
-  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <Footer homeHref="/" claim={home.footer.claim} links={home.footer.links} />
 
   <script is:inline>
     (function () {

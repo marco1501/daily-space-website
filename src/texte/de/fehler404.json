@@ -7,10 +7,10 @@
   "weiter": {
     "text": "Du suchst vielleicht eines davon:",
     "button": "Zur Startseite",
-    "href": "/de/",
+    "href": "/",
     "links": [
-      { "label": "Was Daily Space kann", "href": "/de/angebot/" },
-      { "label": "Kontakt aufnehmen", "href": "/de/kontakt/" }
+      { "label": "Was Daily Space kann", "href": "/angebot/" },
+      { "label": "Kontakt aufnehmen", "href": "/kontakt/" }
     ]
   }
 }

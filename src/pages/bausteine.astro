@@ -1,29 +1,29 @@
 ---
 // Stil-Board der Bausteine (DESIGN.md Abschnitt 8). Versteckt: noindex, nicht in der Sitemap.
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Button from '../../components/Button.astro';
-import Card from '../../components/Card.astro';
-import Accordion from '../../components/Accordion.astro';
-import Testimonial from '../../components/Testimonial.astro';
-import FormField from '../../components/FormField.astro';
-import Toast from '../../components/Toast.astro';
-import SectionTextImage from '../../components/SectionTextImage.astro';
-import SectionCards from '../../components/SectionCards.astro';
-import SectionQuote from '../../components/SectionQuote.astro';
-import SectionCta from '../../components/SectionCta.astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Accordion from '../components/Accordion.astro';
+import Testimonial from '../components/Testimonial.astro';
+import FormField from '../components/FormField.astro';
+import Toast from '../components/Toast.astro';
+import SectionTextImage from '../components/SectionTextImage.astro';
+import SectionCards from '../components/SectionCards.astro';
+import SectionQuote from '../components/SectionQuote.astro';
+import SectionCta from '../components/SectionCta.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
 const links = [
-  { label: 'Home', href: '/de/' },
-  { label: 'Angebot', href: '/de/angebot' },
-  { label: 'Über mich', href: '/de/ueber-uns' },
-  { label: 'Kontakt', href: '/de/kontakt' },
+  { label: 'Home', href: '/' },
+  { label: 'Angebot', href: '/angebot' },
+  { label: 'Über mich', href: '/ueber-uns' },
+  { label: 'Kontakt', href: '/kontakt' },
 ];
 const faq = [
   { question: 'Was kostet Daily Space?', answer: 'Beispieltext. Preise stehen noch nicht fest.' },
@@ -32,7 +32,7 @@ const faq = [
 ];
 ---
 <Base title="Bausteine" lang="de" noindex>
-  <Header links={links} homeHref="/de/" current="/de/" />
+  <Header links={links} homeHref="/" current="/" />
 
   <main>
     <section class="section section--bg">
@@ -90,10 +90,10 @@ const faq = [
 
     <SectionQuote quote="Beispieltext: Hier steht später eine echte Stimme aus der Warteliste." name="Name folgt" role="Rolle folgt" example />
 
-    <SectionCta title="Hol dir Ruhe in den Alltag." text="Free-Version laden, in zwei Minuten startklar." ctaLabel="Free-Version laden" ctaHref="/de/download" />
+    <SectionCta title="Hol dir Ruhe in den Alltag." text="Free-Version laden, in zwei Minuten startklar." ctaLabel="Free-Version laden" ctaHref="/download" />
   </main>
 
-  <Footer homeHref="/de/" claim="Getrennt, wo nötig. Verbunden, wo hilfreich." links={[{ label: 'Impressum', href: '/de/impressum' }, { label: 'Datenschutz', href: '/de/datenschutz' }]} />
+  <Footer homeHref="/" claim="Getrennt, wo nötig. Verbunden, wo hilfreich." links={[{ label: 'Impressum', href: '/impressum' }, { label: 'Datenschutz', href: '/datenschutz' }]} />
 
   <Toast open message="Danke, gesendet." />
 </Base>

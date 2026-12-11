@@ -16,7 +16,7 @@ import t from '../texte/de/fehler404.json';
 ---
 <Base title={t.seiteTitel} lang="de" noindex>
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
-  <Header links={home.navigation} homeHref="/de/" current="" />
+  <Header links={home.navigation} homeHref="/" current="" />
 
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} gradient />
@@ -34,7 +34,7 @@ import t from '../texte/de/fehler404.json';
     </section>
   </main>
 
-  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <Footer homeHref="/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
 
 <style is:global>

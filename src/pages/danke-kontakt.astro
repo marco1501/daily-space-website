@@ -1,22 +1,22 @@
 ---
-// Danke-Seite nach dem Kontaktformular /de/danke-kontakt/ · versteckt (noindex, nicht in der Sitemap). Texte in src/texte/de/danke-kontakt.json.
+// Danke-Seite nach dem Kontaktformular /danke-kontakt/ · versteckt (noindex, nicht in der Sitemap). Texte in src/texte/de/danke-kontakt.json.
 // Terminbuchung (Beratungsgespräch für Organisationen): Button öffnet die HubSpot-Buchungsseite in einem neuen Tab (keine Einbettung, damit keine HubSpot-Werbung auf der Seite steht).
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import PageHead from '../../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHead from '../components/PageHead.astro';
 import '@fontsource/comfortaa/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '../../styles/tokens.css';
-import '../../styles/base.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
-import home from '../../texte/de/home.json';
-import t from '../../texte/de/danke-kontakt.json';
+import home from '../texte/de/home.json';
+import t from '../texte/de/danke-kontakt.json';
 ---
 <Base title={t.seiteTitel} lang="de" noindex>
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
-  <Header links={home.navigation} homeHref="/de/" current="/de/kontakt/" />
+  <Header links={home.navigation} homeHref="/" current="/kontakt/" />
 
   <main id="inhalt">
     <PageHead title={t.kopf.titel} text={t.kopf.text} gradient />
@@ -32,7 +32,7 @@ import t from '../../texte/de/danke-kontakt.json';
     </section>
   </main>
 
-  <Footer homeHref="/de/" claim={home.footer.claim} links={home.footer.links} />
+  <Footer homeHref="/" claim={home.footer.claim} links={home.footer.links} />
 </Base>
 
 <style is:global>
