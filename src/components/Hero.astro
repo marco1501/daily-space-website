@@ -1,8 +1,9 @@
 ---
 // Hero Variante A: Markenverlauf als volle Fläche, Text links, App-Ansicht rechts daneben (ab 896 px), eine H1, ein Satz, ein Button.
 // Slot "media": App-Ansicht (AppMockup). Unterkante mit --radius-xl.
-interface Props { title: string; text: string; ctaLabel: string; ctaHref: string; }
-const { title, text, ctaLabel, ctaHref } = Astro.props;
+// wide: für lange Überschriften (Sales-Page): breitere Textspalte, weniger Zeilen
+interface Props { title: string; text: string; ctaLabel: string; ctaHref: string; wide?: boolean; }
+const { title, text, ctaLabel, ctaHref, wide = false } = Astro.props;
 
 const word = "DAILY.SPACE".split("");
 // driftende Punkte im Hintergrund: feste Werte statt Zufall
@@ -27,7 +28,7 @@ const dots = Array.from({ length: 16 }, (_, i) => ({
 </div>
 <noscript><style>.ds-intro { display: none !important; }</style></noscript>
 
-<section class="ds-hero on-gradient" aria-labelledby="hero-titel">
+<section class={`ds-hero on-gradient${wide ? " ds-hero--wide" : ""}`} aria-labelledby="hero-titel">
   <div class="ds-hero__bg" aria-hidden="true">
     {dots.map((d) => <span class="ds-hero__dot" style={`--x:${d.x}%;--y:${d.y}%;--s:${d.s}rem;--z:${d.z}px;--d:${d.d}s;--t:${d.t}s;--k:${d.k}`}></span>)}
   </div>
@@ -216,6 +217,8 @@ const dots = Array.from({ length: 16 }, (_, i) => ({
   @media (min-width: 40rem) and (max-width: 55.9375rem) {
     .ds-hero__media { right: 8%; width: min(54%, 26rem); }
   }
+  .ds-hero--wide h1 { max-width: 30ch; }
+  .ds-hero--wide .ds-hero__lead { max-width: 46ch; }
   .ds-hero__orb { display: none; }
   /* Ab 896 px steht die App neben dem Text, nicht darunter */
   @media (min-width: 56rem) {
@@ -233,6 +236,8 @@ const dots = Array.from({ length: 16 }, (_, i) => ({
     .ds-hero { --hero-pt: calc(var(--header-height) + var(--space-7)); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20vh); padding-block: var(--hero-pt) calc(var(--hero-pt) + 20svh); }
     .ds-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
     .ds-hero__media { margin-right: calc(var(--gutter) * -0.75); }
+    .ds-hero--wide .ds-hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+    .ds-hero--wide h1 { font-size: clamp(1.75rem, 1rem + 1.5vw, 2.4rem); }
     /* Saturn-Ringe hinter dem Mockup; neigen sich mit der Maus */
     .ds-hero__rings { display: block; position: absolute; z-index: -1; inset: 0; perspective: 1500px; pointer-events: none; }
     .ds-hero__world { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -3deg)); will-change: transform; }

@@ -151,8 +151,8 @@ Regeln: Zwei Sections mit gleichem Hintergrund stehen nie direkt untereinander. 
 Genau drei Bewegungsarten, zurückhaltend (Taste: Bewegung 5, Layout-Mut hoch, Dichte niedrig; UI UX Pro Max: nur `transform` und `opacity`).
 1. **Hero-Loop:** Mockup als CSS-Loop (6 s, `mock-anim.css`) plus leichter Parallax beim Scrollen. Am Desktop bewegen sich Text und App gleich (gleiche Richtung, 0,3 × Scrollweg, gleiches Ausblenden; Entscheidung Marco 06.12.2026: nichts darf in verschiedene Richtungen auseinanderfliegen), die Lichtkreise laufen in dieselbe Richtung etwas schneller. Am Handy schiebt sich das Handy-Mockup leicht nach oben. Kein Videoclip: Der Loop läuft live, das Standbild für „weniger Bewegung“ ist der Zustand ohne Animation (Freisteller `bilder/daily-space-app-freisteller-16x9.png`). Text auf dem Hero bleibt immer lesbar.
 2. **Scroll-Reveal:** ein einziges Muster für alle Seiten: 20 px nach oben, `opacity` 0 → 1, 350 ms, `--ease-soft`, einmalig beim Eintreten (IntersectionObserver). Listen und Flächen gestaffelt mit 40 ms Abstand. Ohne JavaScript und bei „weniger Bewegung“ steht alles sofort da.
-3. **Micro-Interactions:** Buttons (2 px hoch, `--shadow-lift`, `:active` 1 px), Karten, Space-Flächen (Hover-Wechsel 2,6 : 1, schon vorhanden), Akkordeon. Keine neuen Effekte darüber hinaus.
-- **Einheitlicher Hover (Regel, 06.12.2026):** Alle anhebbaren Flächen (Karten, Foto-Stimmen, Fotos, Buttons, Slideshow-Knöpfe, Social-Icons) heben sich genau 2 px mit `--shadow-lift`, 350 ms (Buttons 250 ms), ohne Zoom. Abweichungen gibt es nur auf ausdrücklichen Wunsch und werden hier mit Grund eingetragen. Ausnahmen nach Bauart: Space-Flächen (breiter statt höher), Akkordeon und Menüpunkte (Fläche bzw. Schriftstärke).
+3. **Micro-Interactions:** Buttons (Hover 104 %, `--shadow-lift`, `:active` 1 px), Karten, Space-Flächen (Hover-Wechsel 2,6 : 1, schon vorhanden), Akkordeon. Keine neuen Effekte darüber hinaus.
+- **Einheitlicher Hover (Regel, 06.12.2026, geändert 11.12.2026):** Karten, Foto-Stimmen, Fotos, Slideshow-Knöpfe und Social-Icons heben sich genau 2 px mit `--shadow-lift`, 350 ms, ohne Zoom. **Buttons und Bubbles** (Buttons, Chips, Reiter, Seiten-Chips im Space-Mockup) werden beim Hover **leicht größer, auf 104 %**, mit `--shadow-lift`, 250 ms (ausdrücklicher Wunsch von Marco, 11.12.2026, Grund: Buttons und Bubbles sollen spürbar auf den Mauszeiger reagieren). Ruhezustand von Karten ist überall `--shadow-soft`, auch bei Premium auf dem Verlauf, damit alle Karten gleich wirken. Abweichungen gibt es nur auf ausdrücklichen Wunsch und werden hier mit Grund eingetragen. Ausnahmen nach Bauart: Space-Flächen (breiter statt höher), Akkordeon und Menüpunkte (Fläche bzw. Schriftstärke).
 - **Hero mittig (06.12.2026):** Der Hero ist 120 % der Bildschirmhöhe hoch, unten kommen 20 % Innenabstand dazu; dadurch liegt der Inhalt auf allen Breiten in der Mitte des ersten Bildschirms (gemessen 49 bis 50 %).
 - **Weniger Bewegung bei Space-Flächen (06.12.2026):** Text und Themen stehen immer sichtbar da; auf dem Handy sind die Flächen so hoch wie ihr Inhalt.
 - **Platzhalter bleiben (Entscheidung Marco 06.12.2026):** „[Platzhalter: …]“ in den Stimmen und anderswo bleibt live, die Seite ist noch nicht fertig.
@@ -216,7 +216,7 @@ Details: `referenzen.md`. Farben und Schriften stammen aus dem Markenhandbuch.
 - Primär auf Verlaufsfläche (Hero, Abschluss): weißer Button, dunkle Schrift `#16181C`, sonst gleich. Ein Verlaufsbutton auf Verlauf wäre unsichtbar.
 - Space (z. B. Space-Karten): Fläche in der Space-Farbe (Blau, Violett, Himbeere), weiße Schrift.
 - Sekundär: weiße oder graue Fläche (`#EEEEF0`), Text `#16181C`.
-- Hover: Anheben um 2 px und `--shadow-lift`, 250 ms. Fokusring: 2 px Blau `#0D4390` mit 2 px Abstand.
+- Hover: Größer auf 104 % und `--shadow-lift`, 250 ms (seit 11.12.2026). Fokusring: 2 px Blau `#0D4390` mit 2 px Abstand.
 
 **Karten:** Fläche weiß oder `#EEEEF0`, 28 px Radius, Innenabstand 24 bis 32 px. Titel H3, darunter maximal 40 Wörter. Space-Karten tragen ihre Space-Farbe als Tag, Fläche oder Icon.
 
@@ -271,7 +271,7 @@ Stand: 04.12.2026. Aus diesen Bausteinen werden alle Seiten gebaut. Sie ergänze
 
 **Button primär und sekundär** (`Button.astro`, Anhang A gilt weiter)
 - Aussehen: Primär Markenverlauf mit weißer Schrift Inter 500, Sekundär weiße Fläche mit `--shadow-soft` und Fast-Schwarz; 48 px hoch, 12 px Radius, kein Rand. Auf Verlaufsflächen ist der Primärbutton weiß. Pro Section ein Primärbutton, der Sekundärbutton steht rechts daneben (z. B. „Free laden“ und „Angebot ansehen“).
-- Hover: 2 px nach oben und `--shadow-lift`, 250 ms; Fokusring 2 px Blau. Handy: auf dem Handy stehen die Buttons untereinander, Abstand 16 px, jeder mindestens 48 px hoch.
+- Hover: auf 104 % vergrößert und `--shadow-lift`, 250 ms; Fokusring 2 px Blau. Handy: auf dem Handy stehen die Buttons untereinander, Abstand 16 px, jeder mindestens 48 px hoch.
 
 **Karte** (`Card.astro`)
 - Aussehen: weiß mit `--shadow-soft` oder `#EEEEF0` ohne Schatten, 28 px Radius, Innenabstand 24 px (ab 640 px 32 px). Aufbau: Tag, Titel in Comfortaa H3, höchstens 40 Wörter in Zweittext, am Ende ein Link mit Pfeil in Blau 500. Space-Karten tragen ihre Farbe als Tag.
@@ -311,7 +311,7 @@ Reihenfolge und Hintergründe wechseln (Abschnitt 5); jede Section hat eine Auss
 
 **CTA-Band** (`SectionCta.astro`)
 - Aussehen: volle Verlaufsfläche (135°), H2 in Weiß, ein Satz, ein weißer Button mit Fast-Schwarz. Letzte Section vor dem Footer, linksbündig, 8 von 12 Spalten.
-- Hover: Button hebt sich 2 px mit `--shadow-lift`. Handy: Button in voller Breite, Text linksbündig, Fokusring in Weiß.
+- Hover: Button wird auf 104 % größer mit `--shadow-lift`. Handy: Button in voller Breite, Text linksbündig, Fokusring in Weiß.
 
 ### 8.4 Was neu ist
 

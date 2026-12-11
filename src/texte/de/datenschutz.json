@@ -14,7 +14,13 @@
     {
       "titel": "Hosting und Server-Logdateien",
       "absaetze": [
-        "Diese Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf der Seite verarbeitet der Hoster technisch notwendige Daten, zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browser. Das dient dem sicheren Betrieb der Seite (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden."
+        "Diese Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf der Seite verarbeitet der Hoster technisch notwendige Daten, zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browser. Das dient dem sicheren und stabilen Betrieb der Seite (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Domain und E-Mail",
+      "absaetze": [
+        "Die Domain verwalten wir bei Strato AG, Otto-Ostrowski-Straße 7, 10249 Berlin. Wenn du uns per E-Mail schreibst, verarbeitet unser E-Mail-Anbieter die Nachricht und die Adressangaben, um sie zuzustellen und zu beantworten (Art. 6 Abs. 1 lit. b und lit. f DSGVO)."
       ]
     },
     {
@@ -24,9 +30,48 @@
       ]
     },
     {
-      "titel": "Kontaktformular und Warteliste",
+      "titel": "Google Fonts (falls künftig eingebunden)",
       "absaetze": [
-        "Wenn du das Kontaktformular oder die Warteliste nutzt, speichern wir die Angaben aus dem Formular (zum Beispiel Name, E-Mail-Adresse, Gerät, Nachricht) und die Seite, von der du abgesendet hast. Wir nutzen sie nur, um dir zu antworten oder dir Bescheid zu geben, wenn die App startet (Art. 6 Abs. 1 lit. b und lit. a DSGVO). Die Formulardaten werden in unserem CRM bei HubSpot (HubSpot Ireland Limited, Rechenzentrum in der EU) gespeichert. Wir löschen die Daten, wenn der Zweck entfällt oder du es verlangst."
+        "Derzeit liegen unsere Schriften auf unserem eigenen Server, und es entsteht keine Verbindung zu Google. Falls wir Google Fonts künftig einbinden, lädt dein Browser die Schriften von Google. Dabei erfährt Google deine IP-Adresse. Die Einbindung erfolgt im berechtigten Interesse an einer einheitlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO) bzw. nach deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Weitere Informationen: https://policies.google.com/privacy?hl=de. Google Ireland Limited ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Karten (falls künftig eingebunden)",
+      "absaetze": [
+        "Falls wir künftig Karten einbinden, etwa Google Maps oder OpenStreetMap, muss dein Browser dafür eine Verbindung zu den Servern des Anbieters aufbauen. Dabei werden insbesondere deine IP-Adresse und Angaben zu deinem Aufruf übertragen. Die Verarbeitung erfolgt nur nach deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG), die du jederzeit widerrufen kannst. Anbieter: Google Ireland Limited (Google Maps) bzw. OpenStreetMap Foundation (OpenStreetMap). Google ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden. Die OpenStreetMap Foundation sitzt in Großbritannien, das als datenschutzrechtlich sicherer Drittstaat gilt."
+      ]
+    },
+    {
+      "titel": "Google reCAPTCHA (falls künftig eingebunden)",
+      "absaetze": [
+        "Falls wir künftig Formulare mit Google reCAPTCHA absichern, prüft der Dienst, ob eine Eingabe von einem Menschen stammt. Dabei werden Informationen wie deine IP-Adresse und dein Verhalten auf der Seite an Google Ireland Limited übertragen. Die Nutzung erfolgt nur nach deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Weitere Informationen: https://policies.google.com/privacy?hl=de. Google Ireland Limited ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Eingebettete Videos (falls künftig eingebunden)",
+      "absaetze": [
+        "Falls wir Videos von YouTube einbetten, wird beim Abspielen eine Verbindung zu den Servern von Google Ireland Limited hergestellt. YouTube kann dabei Cookies setzen oder vergleichbare Technologien nutzen. Die Einbettung erfolgt nur nach deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Weitere Informationen: https://policies.google.com/privacy?hl=de. Google Ireland Limited ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Social-Media-Profile und Einbettungen",
+      "absaetze": [
+        "Auf unserer Website können Links zu unseren Profilen bei Netzwerken wie Facebook, Instagram, YouTube, Reddit, TikTok, XING und LinkedIn stehen. Diese Links sind einfache Verweise. Beim bloßen Aufruf der Seite werden noch keine Daten an das Netzwerk übertragen. Erst wenn du einem Link folgst, gelten die Datenschutzbestimmungen des jeweiligen Netzwerks, und dort werden die Daten verarbeitet, die du dort angibst oder die beim Aufruf anfallen.",
+        "Falls wir künftig Beiträge oder Inhalte der Netzwerke direkt auf unserer Website einbetten (zum Beispiel Instagram-Beiträge), baut dein Browser beim Laden eine Verbindung zum Netzwerk auf, und das Netzwerk erfährt, dass du diese Seite besucht hast. Dafür holen wir vorher deine Einwilligung ein (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Der Betreiber des Netzwerks ist für die Verarbeitung nach der Verbindung verantwortlich, zum Beispiel Meta Platforms Ireland Limited für Facebook und Instagram oder Google Ireland Limited für YouTube. Bei Einbettungen von Meta (Facebook, Instagram) sind wir mit Meta für das Erfassen und Weitergeben der Daten gemeinsam verantwortlich (Art. 26 DSGVO). Meta Platforms Ireland Limited ist nach dem EU-US Data Privacy Framework zertifiziert, Daten können dabei in die USA übermittelt werden."
+      ]
+    },
+    {
+      "titel": "Speicherung deiner Einstellung im Browser",
+      "absaetze": [
+        "Wenn du zwischen hellem und dunklem Design wechselst, merken wir uns deine Wahl im Speicher deines Browsers (Local Storage). Diese Angabe wird nicht an uns übertragen und ist kein Cookie. Sie dient nur dazu, dir dein gewähltes Design anzuzeigen, und ist deshalb ohne Einwilligung zulässig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie in deinem Browser jederzeit löschen."
+      ]
+    },
+    {
+      "titel": "Kontaktformular, Warteliste und Anmeldeseite",
+      "absaetze": [
+        "Wenn du das Kontaktformular, die Warteliste oder die Anmeldung auf einer Aktionsseite nutzt, speichern wir die Angaben aus dem Formular (zum Beispiel Name, E-Mail-Adresse, Gerät, Nachricht) und die Seite, von der du abgesendet hast. Wir nutzen sie nur, um dir zu antworten oder dir Bescheid zu geben, wenn die App startet (Art. 6 Abs. 1 lit. b und lit. a DSGVO).",
+        "Kommst du über einen Link mit Kampagnenangaben (zum Beispiel ?utm_source=… und ?utm_campaign=…) auf die Seite, übermitteln wir diese Angaben zusammen mit dem Formular. So sehen wir, über welchen Weg sich Interessierte angemeldet haben. Die Angaben werden zusammen mit deinem Eintrag in HubSpot gespeichert.",
+        "Die Formulardaten werden in unserem CRM bei HubSpot (HubSpot Ireland Limited, Rechenzentrum in der EU) gespeichert. Wir löschen die Daten, wenn der Zweck entfällt oder du es verlangst."
       ]
     },
     {
@@ -38,13 +83,13 @@
     {
       "titel": "Tracking und Cookies",
       "absaetze": [
-        "Auf dieser Website setzen wir derzeit keine Analyse- oder Werbe-Dienste ein."
+        "Auf dieser Website setzen wir keine Analyse-, Werbe- oder Tracking-Dienste ein und binden keine Inhalte von Drittanbietern wie Karten oder Videos ein. Auch Cookies von Drittanbietern setzen wir nicht."
       ]
     },
     {
       "titel": "Deine Rechte",
       "absaetze": [
-        "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Du kannst deine Einwilligung jederzeit widerrufen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Schreib uns dazu über das Formular auf der Kontaktseite."
+        "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Du kannst deine Einwilligung jederzeit widerrufen. Du kannst der Verarbeitung, die auf unseren berechtigten Interessen beruht, widersprechen (Art. 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Schreib uns dazu über das Formular auf der Kontaktseite."
       ]
     }
   ]

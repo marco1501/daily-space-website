@@ -79,7 +79,7 @@ a { color: var(--color-link); }
   text-decoration: none; cursor: pointer; text-align: center;
   transition: transform var(--duration-fast) var(--ease-soft), box-shadow var(--duration-fast) var(--ease-soft), background-color var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.btn:hover { transform: scale(1.04); box-shadow: var(--shadow-lift); }
 .btn--primary { background: var(--gradient-brand); color: #fff; }
 .btn--small { min-height: 2.75rem; padding: 0 var(--space-4); }
 .btn--on-gradient { background: #fff; color: var(--color-on-light); }

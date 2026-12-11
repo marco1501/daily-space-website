@@ -4,7 +4,6 @@
   "hero": {
     "titel": "Notion Alternative kostenlos: Baue dir deine Spaces, getrennt und doch verbunden.",
     "text": "Daily Space gibt Kunden, Privatem und Studium je einen eigenen Space und führt sie in einem gemeinsamen „Heute“ zusammen. Die Free-Version kostet 0 €.",
-    "hinweis": "Die App ist noch in Arbeit. Du trägst dich ein und bekommst Bescheid, wenn es losgeht.",
     "button": "Auf die Warteliste",
     "varianten": {
       "selbststaendig": {
@@ -22,15 +21,18 @@
     "punkte": [
       {
         "titel": "Free",
-        "text": "0 €. Der genaue Umfang ist noch nicht festgelegt."
+        "wert": "0 €",
+        "text": "Der genaue Umfang ist noch nicht festgelegt."
       },
       {
         "titel": "Premium",
-        "text": "9 € im Monat, Studierende 5 €. Alle Preise inklusive Mehrwertsteuer."
+        "wert": "9 € im Monat",
+        "text": "Studierende 5 € im Monat. Alle Preise inklusive Mehrwertsteuer."
       },
       {
         "titel": "Start",
-        "text": "Zuerst die Warteliste. Premium gibt es ab dem Start der App."
+        "wert": "Warteliste",
+        "text": "Premium gibt es ab dem Start der App."
       }
     ]
   },
@@ -55,8 +57,89 @@
     "titel": "Ein Ort. Getrennte Spaces.",
     "text": "Du baust dir Spaces für Arbeit, Privat und Studium. Jeder hat seinen Platz, und du verlinkst nur, was zusammengehört. Das „Heute“ zeigt dir morgens, was über alle Spaces hinweg ansteht.",
     "text2": "Wie Notion ist Daily Space ein Baukasten. Neu ist die feste Trennung in Spaces, damit Kundenarbeit und Privates nicht in einer Liste landen.",
-    "bild": "/app/desktop-hell.webp",
-    "bildAlt": "Desktop-Ansicht von Daily Space: Projektseite „Angebot Müller“ mit nächsten Schritten, Preis und Aufwand sowie Zeit und Kosten"
+    "mock": {
+      "label": "Beispiel-Spaces zum Anklicken",
+      "hinweis": "Beispiel zum Ausprobieren: Klick dich durch die Spaces.",
+      "items": [
+        {
+          "id": "heute",
+          "name": "Heute",
+          "untertitel": "Alles, was heute ansteht, aus allen Spaces",
+          "seiten": [
+            "Tagesplan",
+            "Wochenrückblick"
+          ],
+          "aufgaben": [
+            {
+              "titel": "Angebot freigeben",
+              "space": "arbeit"
+            },
+            {
+              "titel": "Elternabend vorbereiten",
+              "space": "privat"
+            },
+            {
+              "titel": "Lernplan: Kapitel 3",
+              "space": "studium"
+            }
+          ]
+        },
+        {
+          "id": "privat",
+          "name": "Privat",
+          "untertitel": "Familie, Haushalt, Urlaub",
+          "seiten": [
+            "Familienkalender",
+            "Urlaub 2027",
+            "Haushaltsbuch"
+          ],
+          "aufgaben": [
+            {
+              "titel": "Elternabend vorbereiten"
+            },
+            {
+              "titel": "Geschenk für Oma besorgen"
+            }
+          ]
+        },
+        {
+          "id": "arbeit",
+          "name": "Arbeit",
+          "untertitel": "Kunden und Projekte, getrennt von Privatem",
+          "seiten": [
+            "Kunde Müller",
+            "Angebot Müller",
+            "Projekt Relaunch"
+          ],
+          "aufgaben": [
+            {
+              "titel": "Angebot freigeben"
+            },
+            {
+              "titel": "Rechnung schicken"
+            }
+          ]
+        },
+        {
+          "id": "studium",
+          "name": "Studium",
+          "untertitel": "Kurse, Lernpläne, Prüfungen",
+          "seiten": [
+            "Lernplan",
+            "Prüfungstermine",
+            "Literatur"
+          ],
+          "aufgaben": [
+            {
+              "titel": "Lernplan: Kapitel 3"
+            },
+            {
+              "titel": "Literatur für Hausarbeit sammeln"
+            }
+          ]
+        }
+      ]
+    }
   },
   "nutzen": {
     "titel": "Was du davon hast",
@@ -103,10 +186,6 @@
       }
     ],
     "button": "Auf die Warteliste"
-  },
-  "beweise": {
-    "titel": "Was andere sagen",
-    "text": "Daily Space ist noch nicht gestartet. Die Stimmen rechts sind Beispiele zur Vorführung und keine echten Rezensionen. Echte Stimmen zeigen wir hier, sobald es welche gibt."
   },
   "preise": {
     "titel": "Was drin ist und was es kostet",
@@ -156,7 +235,7 @@
   },
   "wer": {
     "titel": "Wer dahintersteht",
-    "text": "Ich bin Entwickler und betreue Daily Space. Du kannst mich direkt fragen."
+    "text": "Ich bin Marco und komme aus Magdeburg. Ich habe Daily Space gebaut, um meinen eigenen Alltag zu organisieren. Genau das möchte ich dir auch ermöglichen."
   },
   "abschluss": {
     "titel": "Trag dich ein, dann melden wir uns.",

@@ -1,6 +1,6 @@
 ---
 // Sales-Page /start/ · versteckt (noindex, nicht in der Sitemap, nirgends verlinkt), kein Menü.
-// Zehn Sections nach Leitfaden W3 T4: 1 Hero, 1b Auf einen Blick, 2 Problem, 3 Angebot, 4 Nutzen, 5 Ablauf (CTA), 6 Beweise, 7 Preise, 8 FAQ, 9 Wer, 10 Abschluss mit Formular.
+// Sections nach Leitfaden W3 T4 (ohne Beweise): 1 Hero, 1b Auf einen Blick, 2 Problem, 3 Angebot, 4 Nutzen, 5 Ablauf (CTA), 6 Preise, 7 FAQ, 8 Wer, 9 Abschluss mit Formular.
 // Texte: src/texte/de/start.json. Alle drei Buttons springen zum Warteliste-Formular unten (HubSpot-Forms-API wie /download/).
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
@@ -12,8 +12,8 @@ import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import Accordion from '../components/Accordion.astro';
 import PriceCards from '../components/PriceCards.astro';
+import SpaceSwitchMock from '../components/SpaceSwitchMock.astro';
 import Slideshow from '../components/Slideshow.astro';
-import PhotoTestimonial from '../components/PhotoTestimonial.astro';
 import SectionTextImage from '../components/SectionTextImage.astro';
 import FormField from '../components/FormField.astro';
 import '@fontsource/comfortaa/700.css';
@@ -32,18 +32,14 @@ const faq = t.faq.fragen.map((f) => ({ question: f.frage, answer: f.antwort }));
 const footerLinks = home.footer.links.filter((l) => l.href.includes('impressum') || l.href.includes('datenschutz'));
 const ziel = '#warteliste';
 const tileColors = ['blue', 'violet', 'raspberry'];
+// Pastell-Töne der Space-Farben (20 % Farbe auf Weiß) plus Himmelblau aus der App-Palette; Schrift dunkel
+// Vier Pastell-Töne, die vom Markenblau zum Markenrot laufen (20 % Farbe auf Weiß), Schrift dunkel
 const slideBg = [
-  'linear-gradient(135deg, #0d4390 0%, #623170 100%)',
-  'linear-gradient(135deg, #623170 0%, #b61f50 100%)',
-  'linear-gradient(135deg, #15418d 0%, #ae2153 100%)',
-  'linear-gradient(135deg, #0d4390 0%, #b61f50 100%)',
+  '#cfd9e9', // Blau
+  '#dad7e5',
+  '#e5d5e0',
+  '#f0d2dc', // Himbeere
 ];
-// Beispielstimmen von der Startseite, Bildausschnitt wie dort
-const stimmenLayout = [
-  { src: "/images/stimme-frau.jpg", fx: "60%", fy: "100%", zoom: 1.7, tint: "blue" as const, width: 900, height: 1350 },
-  { src: "/images/stimme-mann.jpg", fx: "54%", fy: "30%", zoom: 1.25, shiftY: "-10%", tint: "raspberry" as const, width: 1100, height: 733 },
-];
-const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x.bildAlt, quote: x.zitat, name: x.name, role: x.rolle }));
 ---
 <Base title={t.seiteTitel} lang="de" noindex>
   <a class="skip" href="#inhalt">{home.skipLabel}</a>
@@ -53,7 +49,7 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
 
   <main id="inhalt">
     <!-- 1 · Hero mit Message Match und CTA 1 -->
-    <Hero title={t.hero.titel} text={t.hero.text} ctaLabel={t.hero.button} ctaHref={ziel}>
+    <Hero wide title={t.hero.titel} text={t.hero.text} ctaLabel={t.hero.button} ctaHref={ziel}>
       <Fragment slot="media">
         <AppMockup />
         <PhoneMockup />
@@ -64,15 +60,15 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
     <section class="section section--white" aria-labelledby="blick-titel">
       <div class="container">
         <h2 id="blick-titel">{t.blick.titel}</h2>
-        <div class="sp-cards sp-cards--3">
-          {t.blick.punkte.map((p, i) => (
-            <article class={`sp-tile sp-tile--${tileColors[i]}`}>
-              <h3>{p.titel}</h3>
-              <p>{p.text}</p>
-            </article>
+        <ul class="sp-facts">
+          {t.blick.punkte.map((p) => (
+            <li class="sp-fact">
+              <span class="sp-fact__label">{p.titel}</span>
+              <span class="sp-fact__value">{p.wert}</span>
+              <span class="sp-fact__text">{p.text}</span>
+            </li>
           ))}
-        </div>
-        <p class="sp-note">{t.hero.hinweis}</p>
+        </ul>
       </div>
     </section>
 
@@ -80,9 +76,17 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
     <section class="section section--bg" aria-labelledby="problem-titel">
       <div class="container">
         <h2 id="problem-titel">{t.problem.titel}</h2>
-        <div class="sp-cards sp-cards--3">
-          {t.problem.karten.map((k) => <Card title={k.titel}><p>{k.text}</p></Card>)}
-        </div>
+        <ol class="sp-rows">
+          {t.problem.karten.map((k, i) => (
+            <li class="sp-row">
+              <span class="sp-row__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="sp-row__body">
+                <h3>{k.titel}</h3>
+                <p>{k.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -94,16 +98,14 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
           <p class="sp-lead">{t.angebot.text}</p>
           <p>{t.angebot.text2}</p>
         </div>
-        {t.angebot.bild && (
-          <div class="col sp-angebot-bild" style="--span-d: 6; --span-t: 8">
-            <img src={t.angebot.bild} alt={t.angebot.bildAlt} width="1362" height="1040" loading="lazy" />
-          </div>
-        )}
+        <div class="col sp-angebot-bild" style="--span-d: 6; --span-t: 8">
+          <SpaceSwitchMock items={t.angebot.mock.items} label={t.angebot.mock.label} hinweis={t.angebot.mock.hinweis} />
+        </div>
       </div>
     </section>
 
     <!-- 4 · Nutzen als Slideshow -->
-    <section class="section section--bg" aria-labelledby="nutzen-titel">
+    <section class="section section--white" aria-labelledby="nutzen-titel">
       <div class="container">
         <h2 id="nutzen-titel">{t.nutzen.titel}</h2>
         <Slideshow label={t.nutzen.titel}>
@@ -119,7 +121,7 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
                 <svg class="sp-slide__sym" viewBox="0 0 360 140" role="presentation" aria-hidden="true" focusable="false">
                   <rect x="10" y="30" width="110" height="80" rx="12" fill="#fff" />
                   <path d="M18 42 L65 78 L112 42" fill="none" stroke="#623170" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M150 70 H210 M192 52 L210 70 L192 88" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M150 70 H210 M192 52 L210 70 L192 88" fill="none" stroke="#623170" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
                   <rect x="240" y="30" width="110" height="80" rx="12" fill="#fff" />
                   <circle cx="268" cy="58" r="11" fill="#623170" />
                   <path d="M262.500 58 L267 62.500 L274.500 54" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" />
@@ -134,26 +136,13 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
     </section>
 
     <!-- 5 · So läuft es ab, CTA 2 -->
-    <section class="section section--white" aria-labelledby="ablauf-titel">
+    <section class="section section--bg" aria-labelledby="ablauf-titel">
       <div class="container">
         <h2 id="ablauf-titel">{t.ablauf.titel}</h2>
         <ol class="sp-steps">
           {t.ablauf.schritte.map((s) => <li><h3>{s.titel}</h3><p>{s.text}</p></li>)}
         </ol>
         <Button href={ziel}>{t.ablauf.button}</Button>
-      </div>
-    </section>
-
-    <!-- 6 · Beweise: ehrlich leer, bis es echte Stimmen gibt -->
-    <section class="section section--bg" aria-labelledby="beweise-titel">
-      <div class="container grid">
-        <div class="col" style="--span-d: 4; --span-t: 8">
-          <h2 id="beweise-titel">{t.beweise.titel}</h2>
-          <p>{t.beweise.text}</p>
-        </div>
-        <div class="col sp-voices" style="--span-d: 8; --span-t: 8">
-          {stimmen.map((x) => <PhotoTestimonial {...x} />)}
-        </div>
       </div>
     </section>
 
@@ -176,8 +165,8 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
     </section>
 
     <!-- 9 · Wer dahintersteht -->
-    <SectionTextImage title={home.ueberUns.titel} bg="white">
-      <p>{home.ueberUns.text}</p>
+    <SectionTextImage title={t.wer.titel} bg="white">
+      <p class="sp-lead">{t.wer.text}</p>
       <img slot="media" class="photo photo--portrait" src="/images/gruender.jpg" alt={home.ueberUns.bildAlt} width="1200" height="1200" loading="lazy" />
     </SectionTextImage>
 
@@ -278,6 +267,32 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
     .sp-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sp-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+  /* Auf einen Blick: Fakten-Leiste statt Kacheln, Trennlinien dünn */
+  .sp-facts { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sp-fact { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-5) 0; border-top: 1px solid var(--color-line); }
+  .sp-fact:first-child { border-top: 0; padding-top: 0; }
+  .sp-fact__label { font-size: var(--text-sm, 0.875rem); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-muted); }
+  .sp-fact__value { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-xl); line-height: 1.15; background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .sp-fact__text { color: var(--color-ink-muted); max-width: 28ch; }
+  @media (min-width: 48rem) {
+    .sp-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sp-fact { padding: 0 var(--space-6); border-top: 0; border-left: 1px solid var(--color-line); }
+    .sp-fact:first-child { padding-left: 0; border-left: 0; }
+  }
+  /* Kennst du das: nummerierte Zeilen, wechselnde Seite */
+  .sp-rows { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-6); }
+  .sp-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-5); align-items: start; padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+  .sp-row__nr { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-2xl); line-height: 1; background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sp-row__body h3 { margin: 0 0 var(--space-2); }
+  .sp-row__body p { margin: 0; max-width: 40ch; }
+  @media (min-width: 48rem) {
+    .sp-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .sp-row__nr { order: 2; }
+    .sp-row:nth-child(even) { grid-template-columns: auto minmax(0, 1fr); }
+    .sp-row:nth-child(even) .sp-row__nr { order: 0; }
+    .sp-row:nth-child(even) .sp-row__body { margin-left: auto; text-align: right; }
+    .sp-row:nth-child(even) .sp-row__body p { margin-left: auto; }
+  }
   .sp-note { margin-top: var(--space-5); color: var(--color-ink-muted); }
   .sp-lead { font-size: var(--text-lg); }
   .sp-cards--stack { max-width: 44rem; }
@@ -290,10 +305,9 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
   .sp-gradient { background: var(--gradient-brand); color: #fff; }
   .sp-gradient h2, .sp-gradient p { color: #fff; }
   .sp-angebot-bild { align-self: center; }
-  .sp-angebot-bild img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: 0 16px 40px rgb(22 24 28 / 0.35); }
-  .sp-slide { color: #fff; min-height: 18rem; }
-  .sp-slide__text h3, .sp-slide__text p { color: #fff; }
-  .sp-slide__text .tag { background: rgba(255,255,255,.2); color: #fff; }
+  .sp-slide { color: var(--color-ink); min-height: 18rem; }
+  .sp-slide__text h3, .sp-slide__text p { color: var(--color-ink); }
+  .sp-slide__text .tag { background: rgb(255 255 255 / 0.7); color: var(--color-ink); }
   /* Folien mit App-Bild: Text links, Bild rechts (am Handy Bild darunter), Bild auf dem Verlauf */
   .sp-slide { flex-direction: column; align-items: stretch; }
   .sp-slide__sym { width: 100%; max-width: 22rem; height: auto; align-self: center; padding: 0 var(--space-4) var(--space-4); box-sizing: border-box; filter: drop-shadow(0 10px 24px rgb(22 24 28 / 0.28)); }
@@ -311,8 +325,6 @@ const stimmen = home.belege.stimmen.map((x, i) => ({ ...stimmenLayout[i], alt: x
   .sp-steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.375rem - 1px); top: 2.75rem; bottom: 0; width: 2px; background: var(--color-line); }
   .sp-steps h3 { margin: 0 0 var(--space-1); }
   .sp-steps p { margin: 0; }
-  .sp-voices { display: grid; gap: var(--grid-gap); }
-  @media (min-width: 40rem) { .sp-voices { grid-template-columns: 1fr 1fr; } }
   .photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
   .photo:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
   .photo--portrait { max-width: 32rem; aspect-ratio: 1 / 1; object-fit: cover; }

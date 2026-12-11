@@ -1,0 +1,187 @@
+---
+// Klick-Mockup: Seitenleiste mit Spaces, jeder Space ist aufklappbar und hat eigene (leere) Beispielseiten.
+// Zeigt, dass Spaces getrennt sind und nur das "Heute" sie zusammenführt. Beispieldaten (HTML, keine Bilder).
+// Bedienung: Space anklicken = Übersicht zeigen und auf-/zuklappen, Seite anklicken = leere Beispielseite. Alles sind echte Buttons (Tastatur).
+interface Item { id: 'heute' | 'privat' | 'arbeit' | 'studium'; name: string; untertitel: string; seiten: string[]; aufgaben: { titel: string; space?: string }[]; }
+interface Props { items: Item[]; label?: string; hinweis?: string; start?: string; leereSeite?: string; zurueck?: string; }
+const { items, label = 'Beispiel-Spaces', hinweis, start = 'arbeit', leereSeite = 'Leere Beispielseite', zurueck = 'Zurück zu' } = Astro.props;
+const spaceName: Record<string, string> = Object.fromEntries(items.map((i) => [i.id, i.name]));
+---
+<div class="sm" data-spacemock>
+  <div class="sm__window">
+    <div class="sm__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="sm__body">
+      <nav class="sm__side" aria-label={label}>
+        {items.map((it) => (
+          <div class="sm__group">
+            <button type="button" class={`sm__tab${it.id === start ? ' is-open' : ''}`} data-view={it.id} aria-current={it.id === start ? 'true' : undefined} aria-expanded={it.id !== 'heute' ? String(it.id === start) : undefined}>
+              <span class={`sm__dot sm__dot--${it.id}`} aria-hidden="true"></span><span class="sm__name">{it.name}</span>
+              {it.id !== 'heute' && <span class="sm__chev" aria-hidden="true"></span>}
+            </button>
+            {it.id !== 'heute' && (
+              <ul class="sm__sub" hidden={it.id !== start}>
+                {it.seiten.map((s, i) => (
+                  <li><button type="button" class="sm__page" data-view={`${it.id}:${i}`}><span class="sm__doc" aria-hidden="true"></span>{s}</button></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </nav>
+      <div class="sm__main">
+        {items.map((it) => (
+          <>
+            <section class="sm__view" data-panel={it.id} hidden={it.id !== start}>
+              <header class="sm__head">
+                <h3 class={`sm__title sm__title--${it.id}`}>{it.name}</h3>
+                <p>{it.untertitel}</p>
+              </header>
+              {it.id !== 'heute' && (
+                <div class="sm__pages-wrap">
+                  <p class="sm__h">Seiten</p>
+                  <ul class="sm__pages">
+                    {it.seiten.map((s, i) => <li><button type="button" data-view={`${it.id}:${i}`}><span class="sm__doc" aria-hidden="true"></span>{s}</button></li>)}
+                  </ul>
+                </div>
+              )}
+              <div>
+                <p class="sm__h">{it.id === 'heute' ? 'Heute aus allen Spaces' : 'Aufgaben'}</p>
+                <ul class="sm__tasks">
+                  {it.aufgaben.map((a) => (
+                    <li>
+                      <span class="sm__check" aria-hidden="true"></span>
+                      <span>{a.titel}</span>
+                      {a.space && <span class={`sm__tag sm__tag--${a.space}`}>{spaceName[a.space]}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+            {it.id !== 'heute' && it.seiten.map((s, i) => (
+              <section class="sm__view" data-panel={`${it.id}:${i}`} hidden>
+                <button type="button" class="sm__back" data-view={it.id}>← {zurueck} {it.name}</button>
+                <h3 class={`sm__title sm__title--${it.id}`}>{s}</h3>
+                <p class="sm__empty-label">{leereSeite}</p>
+                <div class="sm__skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+              </section>
+            ))}
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+  {hinweis && <p class="sm__note">{hinweis}</p>}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spacemock]').forEach((root) => {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const navItems = Array.from(root.querySelectorAll<HTMLButtonElement>('.sm__side [data-view]'));
+    const spaces = Array.from(root.querySelectorAll<HTMLButtonElement>('.sm__tab'));
+    const show = (view: string) => {
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== view; });
+      const space = view.split(':')[0];
+      navItems.forEach((b) => {
+        if (b.dataset.view === view) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      // Bei einer geöffneten Seite bleibt ihr Space hervorgehoben, ohne selbst die aktuelle Ansicht zu sein
+      spaces.forEach((b) => b.classList.toggle('is-open', b.dataset.view === space));
+    };
+    const setOpen = (btn: HTMLButtonElement, open: boolean) => {
+      const list = btn.parentElement?.querySelector<HTMLElement>('.sm__sub');
+      if (!list) return;
+      list.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-view]');
+      if (!btn || !root.contains(btn)) return;
+      const view = btn.dataset.view!;
+      if (btn.classList.contains('sm__tab')) {
+        const current = panels.find((p) => !p.hidden)?.dataset.panel;
+        const hasSub = btn.hasAttribute('aria-expanded');
+        // Space ist schon sichtbar: auf-/zuklappen. Sonst zeigen und aufklappen.
+        if (current === view && hasSub) setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+        else { show(view); if (hasSub) setOpen(btn, true); }
+      } else {
+        show(view);
+        const sBtn = spaces.find((b) => b.dataset.view === view.split(':')[0]);
+        if (sBtn) setOpen(sBtn, true);
+      }
+    });
+  });
+</script>
+
+<style>
+  .sm { color: var(--color-ink); }
+  .sm__window { background: #fff; border-radius: var(--radius-lg); box-shadow: 0 16px 40px rgb(22 24 28 / 0.35); overflow: hidden; }
+  .sm__bar { display: flex; gap: .4rem; padding: .6rem .9rem; background: #f0f0f2; }
+  .sm__bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #d4d4d8; }
+  .sm__body { display: grid; grid-template-columns: 1fr; min-height: 24rem; }
+  .sm__side { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; padding: .6rem; background: #f6f6f7; border-bottom: 1px solid var(--color-line); align-content: start; }
+  .sm__group { display: contents; }
+  .sm__tab { display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .55rem .3rem; border: 0; border-radius: .6rem; background: transparent; font: 500 .9rem var(--font-body); color: var(--color-ink-muted); cursor: pointer; white-space: nowrap; text-align: left; }
+  .sm__tab, .sm__page, .sm__pages button { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease; }
+  /* Hover der Bubbles und Reiter: leicht größer (1,04) mit --shadow-lift (DESIGN.md) */
+  .sm__tab:hover { background: #fff; color: var(--color-ink); transform: scale(1.04); box-shadow: var(--shadow-lift); }
+  .sm__tab.is-open { color: var(--color-ink); }
+  .sm__tab[aria-current="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 1px 3px rgb(22 24 28 / 0.12); }
+  .sm__tab:focus-visible, .sm__page:focus-visible, .sm__pages button:focus-visible, .sm__back:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+  .sm__dot { width: .65rem; height: .65rem; border-radius: 50%; flex: none; }
+  .sm__dot--heute { background: var(--gradient-brand); }
+  .sm__dot--privat { background: var(--color-blue); }
+  .sm__dot--arbeit { background: var(--color-violet); }
+  .sm__dot--studium { background: var(--color-raspberry); }
+  .sm__chev { display: none; }
+  .sm__sub { display: none; }
+  .sm__main { padding: 1.25rem; min-width: 0; }
+  .sm__view:not([hidden]) { animation: sm-in .28s ease; }
+  @keyframes sm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .sm__head { margin-bottom: 1rem; }
+  .sm__head p { margin: .2rem 0 0; font-size: .9rem; color: var(--color-ink-muted); }
+  .sm__title { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 1.35rem; text-transform: none; letter-spacing: 0; line-height: 1.2; }
+  .sm__title--heute { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .sm__title--privat { color: var(--color-blue); }
+  .sm__title--arbeit { color: var(--color-violet); }
+  .sm__title--studium { color: var(--color-raspberry); }
+  .sm__h { margin: 0 0 .5rem; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-muted); }
+  .sm__pages-wrap { margin-bottom: 1.25rem; }
+  .sm__pages, .sm__tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .sm__pages { display: flex; flex-wrap: wrap; }
+  .sm__pages button { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 0; border-radius: .5rem; background: #f6f6f7; font: 400 .9rem var(--font-body); color: var(--color-ink); cursor: pointer; }
+  .sm__pages button:hover { background: #fff; transform: scale(1.04); box-shadow: var(--shadow-lift); }
+  .sm__tasks li { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border-radius: .5rem; background: #f6f6f7; font-size: .9rem; }
+  .sm__doc { width: .8rem; height: 1rem; flex: none; border: 1.5px solid var(--color-ink-muted); border-radius: .15rem; }
+  .sm__check { width: .9rem; height: .9rem; flex: none; border: 1.5px solid var(--color-ink-muted); border-radius: 50%; }
+  .sm__tag { margin-left: auto; padding: .1rem .5rem; border-radius: 999px; color: #fff; font-size: .72rem; font-weight: 500; }
+  .sm__tag--privat { background: var(--color-blue); }
+  .sm__tag--arbeit { background: var(--color-violet); }
+  .sm__tag--studium { background: var(--color-raspberry); }
+  .sm__back { margin: 0 0 1rem; padding: .2rem 0; border: 0; background: none; color: var(--color-ink-muted); font: 500 .85rem var(--font-body); cursor: pointer; }
+  .sm__back:hover { color: var(--color-ink); }
+  .sm__empty-label { margin: .3rem 0 1.25rem; font-size: .85rem; color: var(--color-ink-muted); }
+  .sm__skeleton { display: grid; gap: .7rem; }
+  .sm__skeleton i { display: block; height: .7rem; border-radius: 999px; background: #eeeef0; }
+  .sm__skeleton i:nth-child(1) { width: 92%; }
+  .sm__skeleton i:nth-child(2) { width: 78%; }
+  .sm__skeleton i:nth-child(3) { width: 55%; }
+  .sm__note { margin: .75rem 0 0; font-size: .85rem; opacity: .85; text-align: center; }
+  @media (min-width: 40rem) {
+    .sm__body { grid-template-columns: 12.5rem minmax(0, 1fr); }
+    .sm__side { display: flex; flex-direction: column; gap: .15rem; border-bottom: 0; border-right: 1px solid var(--color-line); padding: 1rem .6rem; }
+    .sm__group { display: block; }
+    .sm__tab { width: 100%; justify-content: flex-start; gap: .55rem; padding: .55rem .7rem; }
+    .sm__name { flex: 1; }
+    .sm__chev { display: block; width: .45rem; height: .45rem; margin-right: .15rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s ease; }
+    .sm__tab[aria-expanded="true"] .sm__chev { transform: rotate(45deg); }
+    .sm__sub { display: grid; gap: .1rem; list-style: none; margin: .1rem 0 .35rem; padding: 0 0 0 1.4rem; }
+    .sm__sub[hidden] { display: none; }
+    .sm__page { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .4rem .6rem; border: 0; border-radius: .5rem; background: transparent; font: 400 .85rem var(--font-body); color: var(--color-ink-muted); cursor: pointer; text-align: left; }
+    .sm__page:hover { background: #fff; color: var(--color-ink); transform: scale(1.04); box-shadow: var(--shadow-lift); }
+    .sm__page[aria-current="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 1px 3px rgb(22 24 28 / 0.12); }
+    .sm__page .sm__doc { width: .65rem; height: .8rem; }
+    .sm__main { padding: 1.5rem; }
+    .sm__pages-wrap { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sm__view:not([hidden]) { animation: none; } .sm__chev, .sm__tab, .sm__page, .sm__pages button { transition: none; } .sm__tab:hover, .sm__page:hover, .sm__pages button:hover { transform: none; } }
+</style>

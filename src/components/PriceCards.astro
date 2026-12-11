@@ -26,7 +26,11 @@ const cards = [{ ...free, kind: 'free' }, { ...premium, kind: 'premium' }];
   .pc__card { padding: var(--space-6); border-radius: var(--radius-lg); display: grid; gap: var(--space-3); align-content: start; }
   .pc__card h3 { margin: 0; }
   .pc__card--free { background: var(--color-surface); box-shadow: var(--shadow-soft); }
-  .pc__card--premium { background: var(--gradient-brand); color: #fff; box-shadow: var(--shadow-lift); }
+  .pc__card--premium { background: var(--gradient-brand); color: #fff; box-shadow: var(--shadow-soft); }
+  /* Einheitlicher Hover für Karten (DESIGN.md): 2 px anheben mit --shadow-lift */
+  .pc__card { transition: transform var(--duration-base) var(--ease-soft), box-shadow var(--duration-base) var(--ease-soft); }
+  .pc__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  @media (prefers-reduced-motion: reduce) { .pc__card { transition: none; } .pc__card:hover { transform: none; } }
   .pc__price { margin: 0; display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
   .pc__num { font: var(--weight-heading) clamp(3.5rem, 2.5rem + 4vw, 5.5rem)/1 var(--font-heading); }
   .pc__card--free .pc__num { background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
