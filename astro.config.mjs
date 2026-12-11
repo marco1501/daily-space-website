@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Versteckte Seiten: nicht in sitemap.xml, zusätzlich noindex im Layout.
 // Deutsch liegt ohne Sprachpräfix ("/", "/angebot/"), Englisch unter "/en/". Alte "/de/…"-Adressen leitet vercel.json weiter.Impressum und Datenschutz sind vorläufige Fassungen (noindex, bis die endgültigen Angaben stehen; dann aus HIDDEN und noindex nehmen). /en/* sind noch leere Platzhalter (noindex, nicht in der Sitemap, bis es englische Inhalte gibt).
-const HIDDEN = /^\/en\/|\/(download|danke|danke-kontakt|thanks|start|impressum|datenschutz|404|tokentest|bausteine|hero-test|hero-test-2)\/?$/;
+const HIDDEN = /^\/en\/|\/(download|danke|danke-kontakt|thanks|start|impressum|datenschutz|widerruf|agb|404|tokentest|bausteine|hero-test|hero-test-2)\/?$/;
 
 export default defineConfig({
   // Subdomain von forestercraft.com (Entscheidung 09.12.2026, daily.space war nicht verfügbar). Muss noch im Vercel-Projekt verbunden werden.

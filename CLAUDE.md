@@ -25,3 +25,12 @@ Erklärt drei gleich wichtigen Zielgruppen (Privat, Arbeit inklusive Selbständi
 
 ## Offen
 Preise, Umfang Free vs. Premium, Datenspeicherort, Screenshots/Demo.
+
+## Token-Sparregeln (verbindlich, seit 11.12.2026)
+
+- Kleine Änderungen (Farben, Texte, Werte) direkt: gezielt mit Grep suchen, dann Edit. Keine Skills, Subagents, Workflows oder Brainstorming dafür.
+- Dateien nur gezielt lesen (Grep, `offset`/`limit`), nichts doppelt lesen. PDFs/große Dateien nie komplett lesen: erst Marco fragen, welche Seiten/Abschnitte.
+- Playwright, Chrome-DevTools, Screenshots, Build- und Dev-Server-Läufe nur nach ausdrücklicher Freigabe von Marco.
+- Keine MCP-Tools (Adobe, Canva, Notion, HubSpot usw.) ohne ausdrückliche Anfrage.
+- Antworten kurz: Ergebnis in 1–3 Sätzen, kein Diff wiederholen, keine Optionslisten, keine ungefragten Vorschläge.
+- Bei Themenwechsel auf `/clear` hinweisen.

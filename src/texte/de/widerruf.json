@@ -1,0 +1,45 @@
+{
+  "seiteTitel": "Widerrufsbelehrung",
+  "kopf": {
+    "titel": "Widerrufsbelehrung",
+    "text": "Entwurf, noch nicht gültig und nicht rechtlich geprüft. Gilt erst, wenn Premium verkauft wird."
+  },
+  "abschnitte": [
+    {
+      "titel": "Widerrufsrecht",
+      "absaetze": [
+        "Wenn du Verbraucher bist, kannst du deinen Vertrag über Daily Space Premium innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen.",
+        "Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsschlusses.",
+        "Um dein Widerrufsrecht auszuüben, musst du uns (Marco Förster, [Anschrift wie im Impressum], E-Mail: info@marcofoerster.com) mit einer eindeutigen Erklärung über deinen Entschluss informieren, den Vertrag zu widerrufen. Das kann zum Beispiel ein Brief oder eine E-Mail sein. Du kannst dafür das Muster-Widerrufsformular unten verwenden, du musst es aber nicht.",
+        "Zur Wahrung der Frist reicht es, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest."
+      ]
+    },
+    {
+      "titel": "Folgen des Widerrufs",
+      "absaetze": [
+        "Wenn du den Vertrag widerrufst, zahlen wir dir alle Zahlungen, die wir von dir erhalten haben, unverzüglich und spätestens binnen 14 Tagen zurück. Die Frist beginnt mit dem Tag, an dem uns deine Mitteilung über den Widerruf erreicht.",
+        "Für die Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der Zahlung eingesetzt hast. Dafür berechnen wir dir keine Entgelte."
+      ]
+    },
+    {
+      "titel": "Vorzeitiger Beginn der Leistung",
+      "absaetze": [
+        "Wenn du verlangt hast, dass wir mit Premium schon während der Widerrufsfrist beginnen, zahlst du uns für den Zeitraum bis zum Widerruf einen angemessenen Betrag. Er entspricht dem Anteil der bis dahin genutzten Leistung im Verhältnis zum gesamten Leistungsumfang des Vertrags.",
+        "[Hinweis für die Rechtsprüfung: Ob und wie das Widerrufsrecht bei digitalen Inhalten und Diensten vorzeitig erlischt (§ 356 Abs. 4 und 5 BGB), hängt davon ab, wie der Bezahlvorgang und die Zustimmung im Checkout gestaltet werden. Der Text wird danach angepasst. Der Checkout braucht eine ausdrückliche Zustimmung zum vorzeitigen Beginn und die Kenntnisnahme vom möglichen Erlöschen des Widerrufsrechts.]"
+      ]
+    },
+    {
+      "titel": "Kein Widerrufsrecht für Selbständige",
+      "absaetze": [
+        "Das Widerrufsrecht gilt nur für Verbraucher, also für Verträge, die du zu privaten Zwecken schließt. Wenn du Daily Space für deine selbständige oder gewerbliche Tätigkeit nutzt, gilt es nicht. Eine Kündigung ist trotzdem jederzeit nach den AGB möglich."
+      ]
+    },
+    {
+      "titel": "Muster-Widerrufsformular",
+      "absaetze": [
+        "Wenn du den Vertrag widerrufen willst, fülle dieses Formular aus und sende es an uns zurück.",
+        "An: Marco Förster, [Anschrift wie im Impressum], E-Mail: info@marcofoerster.com\n\nHiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Dienstleistung: Daily Space Premium (monatlich / jährlich).\n\nBestellt am: ________\nName des Verbrauchers: ________\nAnschrift des Verbrauchers: ________\nDatum: ________\n\n(Unterschrift nur bei Mitteilung auf Papier)"
+      ]
+    }
+  ]
+}

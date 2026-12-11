@@ -1,0 +1,100 @@
+{
+  "seiteTitel": "AGB",
+  "kopf": {
+    "titel": "Allgemeine Geschäftsbedingungen",
+    "text": "Entwurf, noch nicht gültig und nicht rechtlich geprüft. Gilt erst, wenn Premium verkauft wird."
+  },
+  "abschnitte": [
+    {
+      "titel": "1. Geltungsbereich und Anbieter",
+      "absaetze": [
+        "Diese Bedingungen gelten für die Nutzung von Daily Space, einer Desktop- und Web-App für Wissen, Projekte und Alltag. Anbieter ist Marco Förster, Anschrift und Kontakt stehen im Impressum.",
+        "Sie gelten für Verbraucher und für Selbständige, soweit nichts anderes steht. Abweichende Bedingungen von dir gelten nicht."
+      ]
+    },
+    {
+      "titel": "2. Leistung",
+      "absaetze": [
+        "Daily Space gibt es in zwei Stufen: Free (kostenlos) und Premium (kostenpflichtig). Was in welcher Stufe steckt, steht auf der Angebotsseite. [Aufteilung und Grenzen von Free sind noch offen.]",
+        "Wir entwickeln Daily Space weiter. Wir dürfen Funktionen ändern, ergänzen oder entfernen, wenn das für dich zumutbar ist und der Kern von Premium erhalten bleibt. Wesentliche Einschränkungen kündigen wir vorher an."
+      ]
+    },
+    {
+      "titel": "3. Vertragsschluss und Konto",
+      "absaetze": [
+        "Den Vertrag schließt du, indem du im Bestellvorgang auf den Button zum kostenpflichtigen Abschluss klickst. Davor kannst du deine Angaben prüfen und korrigieren. Wir bestätigen den Vertragsschluss per E-Mail.",
+        "Du brauchst für Premium ein Konto. Deine Zugangsdaten hältst du geheim. Du bist 18 Jahre oder älter, oder deine Erziehungsberechtigten stimmen zu."
+      ]
+    },
+    {
+      "titel": "4. Preise und Zahlung",
+      "absaetze": [
+        "Premium kostet 9 € pro Monat oder 99 € pro Jahr. [Preise vorläufig. Angabe zur Umsatzsteuer und Zahlungsanbieter offen.] Die Preise stehen bei der Bestellung als Endpreise.",
+        "Die Zahlung ist im Voraus für den jeweiligen Abrechnungszeitraum fällig. Wir bieten die Zahlungsarten an, die im Bestellvorgang angezeigt werden."
+      ]
+    },
+    {
+      "titel": "5. Laufzeit und Kündigung",
+      "absaetze": [
+        "Premium läuft für den gewählten Zeitraum (ein Monat oder ein Jahr) und verlängert sich jeweils um denselben Zeitraum, wenn du nicht vorher kündigst. Es gibt keine Lifetime-Zahlung.",
+        "Du kannst jederzeit zum Ende des laufenden Zeitraums kündigen. Dafür gibt es im Konto und auf unserer Website eine Schaltfläche „Verträge hier kündigen“. Nach der Kündigung nutzt du Premium bis zum Ende des bezahlten Zeitraums und behältst deine Daten (siehe Abschnitt 8).",
+        "Das Recht zur Kündigung aus wichtigem Grund bleibt für beide Seiten bestehen."
+      ]
+    },
+    {
+      "titel": "6. Preisänderungen",
+      "absaetze": [
+        "Wenn wir Preise erhöhen, teilen wir dir das mindestens 6 Wochen vor Ende des laufenden Zeitraums in Textform mit. Du kannst bis dahin kündigen. Tust du das nicht, gilt der neue Preis ab der nächsten Verlängerung. Wir weisen dich in der Mitteilung darauf hin."
+      ]
+    },
+    {
+      "titel": "7. Widerrufsrecht",
+      "absaetze": [
+        "Als Verbraucher hast du ein Widerrufsrecht. Die Einzelheiten stehen in der Widerrufsbelehrung."
+      ]
+    },
+    {
+      "titel": "8. Deine Inhalte, Export und Löschung",
+      "absaetze": [
+        "Deine Inhalte gehören dir. Wir bekommen nur die Rechte, die wir brauchen, um sie für dich zu speichern und anzuzeigen.",
+        "Du kannst deine Daten jederzeit als JSON, Markdown oder CSV exportieren, auch nach einer Kündigung. Nach Vertragsende löschen wir deine Daten nach einer Frist von [offen] Tagen, wenn du dein Konto nicht vorher selbst löschst. [Speicherort der Daten ist noch nicht entschieden.]"
+      ]
+    },
+    {
+      "titel": "9. Nutzungsrechte an Daily Space",
+      "absaetze": [
+        "Du bekommst ein einfaches, nicht übertragbares Recht, Daily Space für deine eigenen Zwecke zu nutzen, solange dein Vertrag läuft. Du darfst die App nicht kopieren, weiterverkaufen oder in einer Weise nutzen, die den Betrieb stört oder Rechte anderer verletzt."
+      ]
+    },
+    {
+      "titel": "10. Verfügbarkeit",
+      "absaetze": [
+        "Wir bemühen uns um eine hohe Verfügbarkeit, schulden aber keine ununterbrochene. Wartungen kündigen wir nach Möglichkeit vorher an."
+      ]
+    },
+    {
+      "titel": "11. Haftung",
+      "absaetze": [
+        "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper und Gesundheit und nach dem Produkthaftungsgesetz.",
+        "Bei leichter Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Vertragspflichten, also solcher, auf die du dich beim Vertrag verlassen darfst. Dann ist die Haftung auf den vorhersehbaren, typischen Schaden begrenzt. Das gilt auch für Selbständige.",
+        "Sichere deine wichtigen Daten zusätzlich selbst, zum Beispiel mit dem Export."
+      ]
+    },
+    {
+      "titel": "12. Datenschutz",
+      "absaetze": [
+        "Wie wir personenbezogene Daten verarbeiten, steht in der Datenschutzerklärung."
+      ]
+    },
+    {
+      "titel": "13. Schlussbestimmungen",
+      "absaetze": [
+        "Es gilt deutsches Recht. Bei Verbrauchern gilt das nur, soweit dir dadurch nicht der Schutz zwingender Vorschriften deines Wohnsitzstaates entzogen wird.",
+        "Wenn du Kaufmann bist, ist Gerichtsstand [Magdeburg, offen zu prüfen]. Für Verbraucher gelten die gesetzlichen Gerichtsstände.",
+        "[Hinweis zur Verbraucherschlichtung (VSBG): offen, ob wir teilnehmen. Eine Aussage dazu muss rein.]",
+        "Sollte eine Regelung unwirksam sein, bleiben die übrigen wirksam.",
+        "Stand: Dezember 2026 (Entwurf)."
+      ]
+    }
+  ]
+}

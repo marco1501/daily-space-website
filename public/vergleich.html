@@ -21,13 +21,15 @@
     select { font: inherit; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; min-height: 40px; }
     .hint { margin-left: auto; font-size: 13px; color: #5B5F66; }
     .stage { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 16px; padding: 16px; overflow: hidden; }
-    .pane { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; max-width: 100%; transition: max-width .25s ease; }
-    .stage[data-device="handy"] .pane { max-width: 390px; flex: 0 1 390px; }
+    .pane { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; max-width: 100%; }
+    .stage:not([data-full]) .pane { flex: 0 1 var(--w, 390px); }
+    .range { display: inline-flex; align-items: center; gap: 10px; }
+    .range input[type="range"] { width: 220px; accent-color: var(--blau); min-height: 40px; }
+    .range output { min-width: 5.5ch; font-variant-numeric: tabular-nums; font-weight: 600; }
     .pane header { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: none; }
     .stage[data-mode="beide"] .pane header { display: block; }
     iframe { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 6px 24px rgb(22 24 28 / .08); }
     .stage[data-mode="alt"] .pane--neu, .stage[data-mode="neu"] .pane--alt { display: none; }
-    @media (prefers-reduced-motion: reduce) { .pane { transition: none; } }
   </style>
 </head>
 <body>
@@ -49,16 +51,21 @@
         <option value="de/download/">Download</option>
       </select>
     </label>
-    <div class="group" role="group" aria-label="Gerät">
+    <div class="group" role="group" aria-label="Breite">
       <div class="seg">
-        <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
-        <button type="button" data-device="handy" aria-pressed="false">Handy</button>
+        <button type="button" data-w="390" aria-pressed="false">Handy</button>
+        <button type="button" data-w="768" aria-pressed="false">Tablet</button>
+        <button type="button" data-w="full" aria-pressed="true">Desktop</button>
       </div>
+      <span class="range">
+        <input type="range" id="breite" min="320" max="1600" step="10" value="1600" aria-label="Breite der Vorschau in Pixeln">
+        <output id="wert" for="breite">Voll</output>
+      </span>
     </div>
     <span class="hint">Taste <kbd>Leertaste</kbd> oder <kbd>←</kbd> <kbd>→</kbd> wechselt zwischen Vorher und Nachher</span>
   </div>
 
-  <main class="stage" id="stage" data-mode="neu" data-device="desktop">
+  <main class="stage" id="stage" data-mode="neu" data-full>
     <section class="pane pane--alt" aria-label="Vorher">
       <header>Vorher</header>
       <iframe id="alt" title="Website vorher" src="/vorher/de/index.html"></iframe>
@@ -77,11 +84,23 @@
     const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
 
     function setMode(m) { stage.dataset.mode = m; press('[data-mode]', 'mode', m); }
-    function setDevice(d) { stage.dataset.device = d; press('[data-device]', 'device', d); }
+    const breite = document.getElementById('breite');
+    const wert = document.getElementById('wert');
+    const MAX = Number(breite.max);
+    function setWidth(w) {
+      const full = w === 'full' || Number(w) >= MAX;
+      breite.value = full ? MAX : w;
+      stage.toggleAttribute('data-full', full);
+      stage.style.setProperty('--w', breite.value + 'px');
+      wert.textContent = full ? 'Voll' : breite.value + ' px';
+      const aktiv = full ? 'full' : String(breite.value);
+      document.querySelectorAll('button[data-w]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === aktiv)));
+    }
     function load() { alt.src = '/vorher/' + seite.value + 'index.html'; neu.src = '/' + seite.value; }
 
     document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-    document.querySelectorAll('button[data-device]').forEach(b => b.addEventListener('click', () => setDevice(b.dataset.device)));
+    document.querySelectorAll('button[data-w]').forEach(b => b.addEventListener('click', () => setWidth(b.dataset.w)));
+    breite.addEventListener('input', () => setWidth(breite.value));
     seite.addEventListener('change', load);
 
     // Leertaste und Pfeile schalten um (nicht, wenn gerade ein Auswahlfeld aktiv ist)
